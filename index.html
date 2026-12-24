@@ -278,12 +278,40 @@
       margin-top: 32px;
     }
 
+    .tutor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tutor-stage {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .tutor-context {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
     .tutor-prompt {
       background: var(--black);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 13px 14px;
-      font-size: 14px;
+      padding: 14px 15px;
+      font-size: 15px;
       margin-bottom: 12px;
       color: var(--text);
     }
@@ -326,11 +354,32 @@
     }
 
     .tutor-feedback {
-      margin-top: 11px;
+      margin-top: 12px;
       font-size: 13px;
       font-weight: 600;
       color: var(--amber-bright);
-      min-height: 20px;
+      min-height: 22px;
+    }
+
+    .tutor-hint-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-link {
+      background: transparent;
+      border: none;
+      color: var(--amber-bright);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
     }
 
     /* Modal */
@@ -533,16 +582,26 @@
     <div id="lessons-container"></div>
 
     <div class="tutor-box">
-      <div class="section-title" style="margin-top:0;">Prática Rápida — Texto ou Voz</div>
-      <div class="tutor-prompt" id="tutor-prompt">
-        Como você diz <strong>"Quanto custa isso?"</strong> em inglês? Escreva abaixo ou use o microfone.
+      <div class="tutor-header">
+        <div class="section-title" style="margin:0;">Prática Progressiva — Texto ou Voz</div>
+        <div class="tutor-stage" id="tutor-stage">Etapa 1 / 10 • Sobrevivência</div>
       </div>
+      <div class="tutor-context" id="tutor-context">Traduzir para sobreviver</div>
+      <div class="tutor-prompt" id="tutor-prompt"></div>
       <div class="tutor-controls">
-        <input id="tutor-input" class="tutor-input" type="text" placeholder="Digite sua resposta em inglês..." />
+        <input id="tutor-input" class="tutor-input" type="text" placeholder="Digite ou fale sua resposta em inglês..." onkeydown="if(event.key==='Enter') verificarResposta()" />
         <button class="btn-sm" type="button" onclick="ouvirMicrofone()">Falar</button>
         <button class="btn-primary" type="button" onclick="verificarResposta()">Verificar</button>
       </div>
       <div class="tutor-feedback" id="tutor-feedback"></div>
+      <div class="tutor-hint-row">
+        <span id="tutor-streak">Acertos seguidos: 0</span>
+        <div>
+          <button class="btn-link" type="button" onclick="mostrarDica()">Ver dica</button>
+          &nbsp;•&nbsp;
+          <button class="btn-link" type="button" onclick="reiniciarPratica()">Reiniciar trilha</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -664,7 +723,93 @@
       }
     ];
 
+    const trilhaPratica = [
+      {
+        nivel: "Sobrevivência",
+        contexto: "Traduzir para sobreviver",
+        pergunta: 'Como você diz <strong>"Quanto custa isso?"</strong> em inglês?',
+        aceita: ["how much is this", "how much is it"],
+        respostaPadrao: "How much is this?",
+        dica: "Começa com 'How much is...'"
+      },
+      {
+        nivel: "Sobrevivência",
+        contexto: "Pedir ajuda rápido",
+        pergunta: 'Como você pede <strong>"Você pode me ajudar?"</strong> em inglês?',
+        aceita: ["can you help me", "could you help me"],
+        respostaPadrao: "Can you help me?",
+        dica: "Use 'Can you help me?'"
+      },
+      {
+        nivel: "Sobrevivência",
+        contexto: "Quando não entende",
+        pergunta: 'Como você diz <strong>"Eu não entendi"</strong> em inglês?',
+        aceita: ["i don't understand", "i do not understand"],
+        respostaPadrao: "I don't understand.",
+        dica: "Começa com 'I don't...'"
+      },
+      {
+        nivel: "Dia a Dia",
+        contexto: "Encontro com amigos",
+        pergunta: 'Seu amigo diz: <em>"Hey! Long time no see! How have you been?"</em> Como você responde <strong>"Estou bem, e você?"</strong>?',
+        aceita: ["i'm good and you", "i am good and you", "i'm good what about you", "good and you", "i'm doing good and you"],
+        respostaPadrao: "I'm good, and you?",
+        dica: "Responda curto e natural: 'I'm good, and you?'"
+      },
+      {
+        nivel: "Dia a Dia",
+        contexto: "Combinando um rolê com amigos",
+        pergunta: 'Amigos combinam sair. Como você pergunta <strong>"Que horas a gente se encontra?"</strong>?',
+        aceita: ["what time are we meeting", "what time do we meet", "what time should we meet"],
+        respostaPadrao: "What time are we meeting?",
+        dica: "Use 'What time are we meeting?'"
+      },
+      {
+        nivel: "Conversa com Amigos",
+        contexto: "Papo casual no café",
+        pergunta: 'Seu amigo pergunta: <em>"Are you hungry?"</em> Como você diz <strong>"Estou com fome, bora comer algo"</strong> de forma natural?',
+        aceita: ["i'm hungry let's grab something to eat", "i am hungry let's eat", "yes let's grab food", "i'm hungry let's eat something"],
+        respostaPadrao: "I'm hungry, let's grab something to eat.",
+        dica: "Nativos adoram 'let's grab something to eat'."
+      },
+      {
+        nivel: "Conversa com Amigos",
+        contexto: "Reagindo a uma história",
+        pergunta: 'Um amigo conta uma novidade louca. Como você diz <strong>"Sério mesmo? Não acredito!"</strong>?',
+        aceita: ["seriously i can't believe it", "for real i can't believe it", "no way i can't believe it", "seriously"],
+        respostaPadrao: "Seriously? I can't believe it!",
+        dica: "Use 'Seriously?' ou 'No way!' + 'I can't believe it!'."
+      },
+      {
+        nivel: "Conversa com Amigos",
+        contexto: "Pedindo opinião do grupo",
+        pergunta: 'Na roda de amigos, você quer saber: <strong>"O que vocês acham disso?"</strong>',
+        aceita: ["what do you guys think", "what do you think about this", "what do you guys think about this"],
+        respostaPadrao: "What do you guys think?",
+        dica: "Em grupo de amigos, 'you guys' soa super natural."
+      },
+      {
+        nivel: "Conversa com Amigos",
+        contexto: "Recusando com educação",
+        pergunta: 'Convidam você para mais uma rodada. Como você diz <strong>"Talvez na próxima"</strong>?',
+        aceita: ["maybe next time", "maybe another time", "i'll pass next time"],
+        respostaPadrao: "Maybe next time.",
+        dica: "Simples e direto: 'Maybe next time.'"
+      },
+      {
+        nivel: "Vida Real / Fluência",
+        contexto: "Despedida natural",
+        pergunta: 'Hora de ir embora. Como você diz <strong>"Falamos depois, cuida-se!"</strong>?',
+        aceita: ["talk to you later take care", "see you later take care", "catch you later take care", "talk later take care"],
+        respostaPadrao: "Talk to you later, take care!",
+        dica: "Combine 'Talk to you later' com 'take care!'."
+      }
+    ];
+
     let aprendidas = JSON.parse(localStorage.getItem("instintogo_aprendidas") || "[]");
+    let indicePergunta = 0;
+    let acertosSeguidos = 0;
+    let avancoTimer = null;
 
     function renderizar() {
       const container = document.getElementById("lessons-container");
@@ -682,6 +827,7 @@
           const isDone = aprendidas.includes(f.id);
           const card = document.createElement("div");
           card.className = "phrase-card" + (isDone ? " learned" : "");
+          const safeEn = f.en.replace(/'/g, "\'");
           card.innerHTML = `
             <div>
               <div class="en-text">${f.en}</div>
@@ -689,8 +835,8 @@
               <div class="pt-text">${f.pt}</div>
             </div>
             <div class="card-actions">
-              <button class="btn-sm" type="button" onclick="falar('${f.en.replace(/'/g, "\'")}', 1)">Normal</button>
-              <button class="btn-sm" type="button" onclick="falar('${f.en.replace(/'/g, "\'")}', 0.65)">Lento</button>
+              <button class="btn-sm" type="button" onclick="falar('${safeEn}', 'normal')">Normal</button>
+              <button class="btn-sm" type="button" onclick="falar('${safeEn}', 'slow')">Lento</button>
               <button class="btn-sm ${isDone ? 'done' : ''}" type="button" onclick="marcarAprendida(${f.id})">
                 ${isDone ? "Aprendida" : "Marcar"}
               </button>
@@ -703,18 +849,58 @@
       });
 
       atualizarProgresso();
+      renderizarPergunta();
     }
 
-    function falar(texto, rate = 1) {
+    function escolherVozIngles() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return (
+        voices.find(v => /en[-_](US|GB)/i.test(v.lang) && /natural|neural|google|samantha|daniel/i.test(v.name)) ||
+        voices.find(v => /^en[-_]/i.test(v.lang)) ||
+        null
+      );
+    }
+
+    function falar(texto, modo = "normal") {
       if (!("speechSynthesis" in window)) {
         alert("Seu navegador não suporta leitura em áudio.");
         return;
       }
       window.speechSynthesis.cancel();
+
+      if (modo === "slow") {
+        // Alguns navegadores ignoram rate < 0.65; pausas curtas entre palavras garantem fala realmente lenta.
+        const palavras = texto.split(/\s+/);
+        let idx = 0;
+        const voz = escolherVozIngles();
+        const falarProxima = () => {
+          if (idx >= palavras.length) return;
+          const utter = new SpeechSynthesisUtterance(palavras[idx]);
+          utter.lang = "en-US";
+          if (voz) utter.voice = voz;
+          utter.rate = 0.58;
+          utter.pitch = 0.96;
+          idx++;
+          utter.onend = () => {
+            setTimeout(falarProxima, 220);
+          };
+          window.speechSynthesis.speak(utter);
+        };
+        falarProxima();
+        return;
+      }
+
       const utter = new SpeechSynthesisUtterance(texto);
       utter.lang = "en-US";
-      utter.rate = rate;
+      const voz = escolherVozIngles();
+      if (voz) utter.voice = voz;
+      utter.rate = 1.0;
       window.speechSynthesis.speak(utter);
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => escolherVozIngles();
     }
 
     function marcarAprendida(id) {
@@ -734,6 +920,78 @@
       document.getElementById("progress-fill").style.width = `${pct}%`;
     }
 
+    function renderizarPergunta() {
+      const item = trilhaPratica[indicePergunta];
+      document.getElementById("tutor-stage").textContent =
+        `Etapa ${indicePergunta + 1} / ${trilhaPratica.length} • ${item.nivel}`;
+      document.getElementById("tutor-context").textContent = item.contexto;
+      document.getElementById("tutor-prompt").innerHTML = item.pergunta;
+      document.getElementById("tutor-streak").textContent = `Acertos seguidos: ${acertosSeguidos}`;
+    }
+
+    function normalizar(texto) {
+      return texto
+        .toLowerCase()
+        .replace(/[.,!?'"“”‘’]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function verificarResposta() {
+      const input = document.getElementById("tutor-input");
+      const val = normalizar(input.value);
+      const fb = document.getElementById("tutor-feedback");
+      const item = trilhaPratica[indicePergunta];
+
+      if (!val) {
+        fb.textContent = "Escreva ou fale uma resposta em inglês primeiro.";
+        return;
+      }
+
+      const acertou = item.aceita.some(op => val === normalizar(op) || val.includes(normalizar(op)));
+
+      if (acertou) {
+        acertosSeguidos++;
+        clearTimeout(avancoTimer);
+        input.value = "";
+
+        if (indicePergunta < trilhaPratica.length - 1) {
+          fb.textContent = `Correto! "${item.respostaPadrao}" — avançando para a próxima situação...`;
+          falar(item.respostaPadrao, "normal");
+          avancoTimer = setTimeout(() => {
+            indicePergunta++;
+            fb.textContent = "";
+            renderizarPergunta();
+          }, 1200);
+        } else {
+          fb.textContent = `Mandou bem! "${item.respostaPadrao}" — você concluiu a trilha de conversa com amigos! Reiniciando do início...`;
+          falar(item.respostaPadrao, "normal");
+          avancoTimer = setTimeout(() => {
+            indicePergunta = 0;
+            renderizarPergunta();
+          }, 2200);
+        }
+      } else {
+        acertosSeguidos = 0;
+        document.getElementById("tutor-streak").textContent = `Acertos seguidos: ${acertosSeguidos}`;
+        fb.textContent = `Quase lá! Exemplo natural: "${item.respostaPadrao}"`;
+      }
+    }
+
+    function mostrarDica() {
+      const item = trilhaPratica[indicePergunta];
+      document.getElementById("tutor-feedback").textContent = `Dica: ${item.dica}`;
+    }
+
+    function reiniciarPratica() {
+      clearTimeout(avancoTimer);
+      indicePergunta = 0;
+      acertosSeguidos = 0;
+      document.getElementById("tutor-input").value = "";
+      document.getElementById("tutor-feedback").textContent = "Trilha reiniciada.";
+      renderizarPergunta();
+    }
+
     function abrirModal() {
       document.getElementById("paywall-modal").classList.add("open");
     }
@@ -749,21 +1007,6 @@
         btn.textContent = "Copiado!";
         setTimeout(() => { btn.textContent = original; }, 2000);
       });
-    }
-
-    function verificarResposta() {
-      const val = document.getElementById("tutor-input").value.trim().toLowerCase();
-      const fb = document.getElementById("tutor-feedback");
-      if (!val) {
-        fb.textContent = "Escreva ou fale uma frase primeiro.";
-        return;
-      }
-      if (val.includes("how much")) {
-        fb.textContent = "Excelente! 'How much is this?' está certíssimo.";
-        falar("How much is this?", 0.95);
-      } else {
-        fb.textContent = "Quase lá! Tente: 'How much is this?'";
-      }
     }
 
     function ouvirMicrofone() {
