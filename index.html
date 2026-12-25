@@ -10,13 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #081a33;
-      --bg-bright: #0d2b52;
-      --bg-dark: #030a14;
-      --surface: #121212;
-      --surface-elevated: #1c1c1e;
-      --surface-hover: #26262a;
-      --border: #2e2e33;
+      --bg: #131f24;
+      --bg-bright: #182830;
+      --bg-dark: #0f191d;
+      --surface: #1a2c35;
+      --surface-elevated: #203642;
+      --surface-hover: #27414f;
+      --border: #37464f;
 
       --duo-green: #58cc02;
       --duo-green-dark: #46a302;
@@ -24,12 +24,12 @@
       --duo-blue-dark: #1899d6;
       --duo-yellow: #ffc800;
       --duo-red: #ff4b4b;
-      --duo-red-dark: #c92a2a;
+      --duo-red-dark: #ea2b2b;
       --duo-purple: #ce82ff;
       --duo-white: #ffffff;
       --duo-muted: #afafaf;
 
-      --red-glow: rgba(0, 0, 0, 0.55);
+      --red-glow: rgba(15, 25, 29, 0.55);
       --green-glow: rgba(88, 204, 2, 0.22);
     }
 
@@ -143,7 +143,7 @@
     .progress-bar {
       width: 100%;
       height: 12px;
-      background: #000000;
+      background: var(--bg-dark);
       border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
@@ -157,20 +157,25 @@
     }
 
     .btn-reset-top {
-      background: #000000;
+      background: var(--duo-red);
       border: 2px solid var(--duo-red);
-      border-bottom: 3px solid var(--duo-red-dark);
-      color: #ff9c9c;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.8rem;
+      border-bottom: 4px solid var(--duo-red-dark);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
       font-weight: 900;
       cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
     }
 
     .btn-reset-top:hover {
-      background: var(--duo-red);
-      color: #ffffff;
+      filter: brightness(1.06);
+    }
+
+    .btn-reset-top:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
     }
 
     .levels-nav {
@@ -183,7 +188,7 @@
     .level-btn {
       background: var(--surface);
       border: 2px solid var(--border);
-      border-bottom: 4px solid #000000;
+      border-bottom: 4px solid #0b1316;
       color: var(--duo-white);
       padding: 13px 14px;
       border-radius: 14px;
@@ -204,7 +209,7 @@
     }
 
     .level-btn.active {
-      background: #000000;
+      background: var(--bg-dark);
       border-color: var(--duo-green);
       border-bottom-color: var(--duo-green-dark);
       box-shadow: 0 8px 22px var(--green-glow);
@@ -235,7 +240,7 @@
     }
 
     .level-btn.locked {
-      border-color: #3d2c00;
+      border-color: #5a4a12;
     }
 
     .level-banner {
@@ -273,7 +278,7 @@
     }
 
     .badge {
-      background: #000000;
+      background: var(--bg-dark);
       border: 2px solid var(--duo-blue);
       padding: 6px 12px;
       border-radius: 999px;
@@ -353,7 +358,7 @@
     .card {
       background: var(--surface);
       border: 2px solid var(--border);
-      border-bottom: 4px solid #000000;
+      border-bottom: 4px solid #0b1316;
       border-radius: 16px;
       padding: 18px;
       display: flex;
@@ -419,7 +424,7 @@
     }
 
     .btn-action {
-      background: #000000;
+      background: var(--bg-dark);
       border: 2px solid var(--border);
       border-bottom: 3px solid var(--border);
       color: var(--duo-blue);
@@ -449,7 +454,7 @@
     .quiz-shell {
       background: var(--surface);
       border: 2px solid var(--border);
-      border-bottom: 5px solid #000000;
+      border-bottom: 5px solid #0b1316;
       border-radius: 20px;
       padding: 24px;
       box-shadow: 0 12px 32px var(--red-glow);
@@ -499,7 +504,7 @@
     }
 
     .option-btn {
-      background: #000000;
+      background: var(--bg-dark);
       border: 2px solid var(--border);
       border-bottom: 4px solid #222226;
       color: var(--duo-white);
@@ -544,7 +549,7 @@
     .quiz-input {
       flex: 1;
       min-width: 220px;
-      background: #000000;
+      background: var(--bg-dark);
       border: 2px solid var(--duo-blue);
       color: var(--duo-white);
       padding: 13px 16px;
@@ -596,7 +601,7 @@
     }
 
     .btn-secondary {
-      background: #000000;
+      background: var(--bg-dark);
       border: 2px solid var(--border);
       color: var(--duo-white);
       padding: 11px 16px;
@@ -619,7 +624,7 @@
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      background: #000000;
+      background: var(--bg-dark);
       border: 1px solid var(--border);
       color: var(--duo-muted);
       font-size: 0.78rem;
@@ -659,7 +664,7 @@
       bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: #000000;
+      background: var(--bg-dark);
       border: 2px solid var(--duo-blue);
       color: var(--duo-white);
       padding: 10px 18px;
@@ -740,7 +745,7 @@
     }
 
     .price-box {
-      background: #000000;
+      background: var(--bg-dark);
       border: 2px solid var(--border);
       border-left: 5px solid var(--duo-yellow);
       border-radius: 14px;
@@ -784,7 +789,7 @@
     .benefits li { margin-bottom: 5px; }
 
     .emola-box {
-      background: #000000;
+      background: var(--bg-dark);
       border: 2px solid var(--duo-blue);
       border-radius: 14px;
       padding: 13px 15px;
@@ -812,7 +817,7 @@
     }
 
     .unlock-box {
-      background: #000000;
+      background: var(--bg-dark);
       border: 2px solid var(--border);
       border-radius: 14px;
       padding: 12px 14px;
@@ -868,7 +873,7 @@
     .btn-close-modal {
       width: 100%;
       margin-top: 10px;
-      background: #000000;
+      background: var(--bg-dark);
       border: 2px solid var(--border);
       color: var(--duo-muted);
       border-radius: 12px;
@@ -1014,12 +1019,13 @@
         </a>
 
         <div class="unlock-box">
-          <div style="font-size:12px; color:var(--duo-yellow); font-weight:900;">Já pagou? Ative com chave mensal</div>
+          <div style="font-size:12px; color:var(--duo-yellow); font-weight:900;">Chave sujeita à sua aprovação manual</div>
           <div class="unlock-row">
-            <input type="text" id="unlock-key-input" class="unlock-input" placeholder="Ex: INSTINTO397" />
+            <input type="text" id="unlock-key-input" class="unlock-input" placeholder="Digite a chave do aluno" />
             <button type="button" class="btn-unlock" id="btn-unlock-submit">Ativar</button>
           </div>
           <div id="unlock-msg" style="font-size:12px; margin-top:6px; font-weight:800;"></div>
+          <div id="pending-approvals-box" style="margin-top:8px;"></div>
         </div>
       </div>
 
@@ -1648,23 +1654,96 @@
       showToast("Progresso resetado.");
     });
 
+    const APPROVAL_STORAGE = "instintogo_pending_approvals_v1";
+
+    function getPendingApprovals() {
+      try {
+        return JSON.parse(localStorage.getItem(APPROVAL_STORAGE) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function savePendingApprovals(list) {
+      localStorage.setItem(APPROVAL_STORAGE, JSON.stringify(list));
+    }
+
+    function renderPendingApprovals() {
+      const box = document.getElementById("pending-approvals-box");
+      if (!box) return;
+      const pending = getPendingApprovals();
+      if (!pending.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `
+        <div style="font-size:11.5px; color:var(--duo-muted); font-weight:800; margin-bottom:4px;">
+          Solicitações pendentes da sua aprovação (${pending.length}):
+        </div>
+        ${pending.map(item => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--surface-elevated); border:1px solid var(--border); border-radius:8px; padding:6px 10px; margin-bottom:5px; font-size:12px;">
+            <span><strong>${item.code}</strong> • <span style="color:var(--duo-yellow);">Aguardando aprovação</span></span>
+            <button type="button" data-approve-code="${item.code}" style="background:var(--duo-green); color:#fff; border:none; border-radius:6px; padding:4px 9px; font-size:11px; font-weight:900; cursor:pointer;">Aprovar</button>
+          </div>
+        `).join("")}
+      `;
+      box.querySelectorAll("[data-approve-code]").forEach(btn => {
+        btn.onclick = () => {
+          const approvedCode = btn.getAttribute("data-approve-code");
+          const current = JSON.parse(localStorage.getItem("instintogo_approved_keys_v1") || "[]");
+          if (!current.includes(approvedCode)) {
+            current.push(approvedCode);
+            localStorage.setItem("instintogo_approved_keys_v1", JSON.stringify(current));
+          }
+          const remaining = getPendingApprovals().filter(x => x.code !== approvedCode);
+          savePendingApprovals(remaining);
+          renderPendingApprovals();
+          showToast(`Chave ${approvedCode} aprovada.`);
+        };
+      });
+    }
+
+    function isKeyApprovedByOwner(code) {
+      try {
+        const approved = JSON.parse(localStorage.getItem("instintogo_approved_keys_v1") || "[]");
+        return approved.includes(code);
+      } catch (_) {
+        return false;
+      }
+    }
+
     document.getElementById("btn-unlock-submit").addEventListener("click", () => {
       const code = (document.getElementById("unlock-key-input").value || "").trim().toUpperCase();
       const msgEl = document.getElementById("unlock-msg");
-      if (UNLOCK_KEYS.includes(code)) {
+      if (!code) {
+        msgEl.style.color = "var(--duo-red)";
+        msgEl.textContent = "Digite uma chave para solicitar aprovação.";
+        return;
+      }
+
+      if (isKeyApprovedByOwner(code)) {
         localStorage.setItem(UNLOCK_STORAGE, "true");
         applyUnlockState();
         renderLevelsNav();
         updateProgressUI();
         msgEl.style.color = "var(--duo-green)";
-        msgEl.textContent = "Acesso VIP mensal (397/mês) ativado! Níveis 2 a 5 desbloqueados.";
+        msgEl.textContent = "Acesso VIP mensal (397/mês) aprovado e ativado! Níveis 2 a 5 desbloqueados.";
         showToast("Níveis 2 a 5 desbloqueados!");
         setTimeout(() => fecharModal(), 900);
       } else {
-        msgEl.style.color = "var(--duo-red)";
-        msgEl.textContent = "Chave inválida. Envie o comprovativo no WhatsApp para receber a chave.";
+        const pending = getPendingApprovals();
+        if (!pending.some(x => x.code === code)) {
+          pending.push({ code, requestedAt: new Date().toISOString() });
+          savePendingApprovals(pending);
+        }
+        renderPendingApprovals();
+        msgEl.style.color = "var(--duo-yellow)";
+        msgEl.textContent = "Chave enviada para aprovação manual. Nenhuma senha é aceita automaticamente sem a sua aprovação.";
+        showToast("Aguardando a sua aprovação.");
       }
     });
+
+    renderPendingApprovals();
 
     applyUnlockState();
     renderLevelsNav();
