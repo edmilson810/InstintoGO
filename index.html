@@ -6,20 +6,21 @@
   <title>InstintoGO — Inglês de Sobrevivência (Níveis 1 a 5)</title>
   <style>
     :root {
-      --bg: #faf5eb;              /* chocolate branco / leite */
-      --surface: #f2eadc;         /* creme suave */
-      --surface-elevated: #e8decb;/* tom leite tostado */
-      --surface-hover: #dfd3bc;
-      --border: #d5c7af;
-      --border-strong: #9e1b1b;
-      --text: #141210;
-      --text-inverted: #faf5eb;
-      --muted: #5c5346;
-      --red: #b91c1c;             /* vermelho psicológico de atenção/retenção */
-      --red-bright: #dc2626;
-      --red-dark: #7f1d1d;
-      --red-soft: rgba(185, 28, 28, 0.09);
-      --red-glow: rgba(185, 28, 28, 0.24);
+      --bg: #7f0000;              /* fundo vermelho intenso (inspirado no wallpaper) */
+      --bg-bright: #a30000;       /* vermelho vivo para profundidade */
+      --bg-dark: #4a0000;         /* vermelho escuro nas bordas */
+      --surface: #121212;         /* preto dos cartões (estilo ícones dark mode) */
+      --surface-elevated: #1c1c1e;/* preto elevado */
+      --surface-hover: #26262a;
+      --border: #2e2e33;
+      --border-strong: #38bdf8;
+      --text: #60a5fa;            /* azul principal legível sobre preto */
+      --text-bright: #38bdf8;     /* azul vibrante para títulos e destaques */
+      --muted: #93c5fd;           /* azul claro suave para textos secundários */
+      --accent: #2563eb;          /* azul de ação */
+      --accent-hover: #1d4ed8;
+      --red-glow: rgba(0, 0, 0, 0.55);
+      --blue-glow: rgba(56, 189, 248, 0.25);
     }
 
     * {
@@ -30,13 +31,14 @@
 
     body {
       background:
-        radial-gradient(circle at top, rgba(185, 28, 28, 0.08), transparent 48%),
-        var(--bg);
+        radial-gradient(circle at top center, var(--bg-bright) 0%, var(--bg) 52%, var(--bg-dark) 100%);
+      background-attachment: fixed;
       color: var(--text);
       font-family: "Times New Roman", Times, Georgia, serif;
       line-height: 1.58;
       padding-bottom: 72px;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
     h1, h2, .brand-name, .en-text, .level-btn .lvl-title, .price-value, button, input, a {
@@ -52,27 +54,32 @@
     header {
       text-align: center;
       padding: 34px 18px 26px;
-      border-bottom: 2px solid var(--red);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: 2px solid var(--text-bright);
+      border-radius: 18px;
       margin-bottom: 26px;
+      box-shadow: 0 12px 32px var(--red-glow);
     }
 
     .brand-lockup {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--red);
-      color: var(--text-inverted);
+      background: #000000;
+      border: 1px solid var(--text-bright);
+      color: var(--text-bright);
       padding: 7px 16px;
       border-radius: 999px;
       margin-bottom: 14px;
-      box-shadow: 0 6px 20px var(--red-glow);
+      box-shadow: 0 4px 16px var(--blue-glow);
     }
 
     .brand-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--text-inverted);
+      background: var(--text-bright);
       animation: pulseDot 1.8s infinite ease-in-out;
     }
 
@@ -91,12 +98,12 @@
     h1 {
       font-size: clamp(30px, 5vw, 40px);
       font-weight: 700;
-      color: var(--text);
+      color: var(--text-bright);
       margin-bottom: 10px;
     }
 
     h1 span {
-      color: var(--red);
+      color: var(--accent);
     }
 
     header p {
@@ -109,10 +116,11 @@
     .progress-bar-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--red);
+      border-left: 4px solid var(--text-bright);
       border-radius: 14px;
       padding: 16px 20px;
       margin-bottom: 24px;
+      box-shadow: 0 8px 24px var(--red-glow);
     }
 
     .progress-top {
@@ -125,20 +133,21 @@
     }
 
     #progress-label {
-      color: var(--red);
+      color: var(--text-bright);
     }
 
     .progress-track {
       height: 9px;
-      background: var(--surface-hover);
+      background: #000000;
       border-radius: 999px;
       overflow: hidden;
+      border: 1px solid var(--border);
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--red-dark), var(--red-bright));
+      background: linear-gradient(90deg, var(--accent), var(--text-bright));
       transition: width 0.35s ease;
     }
 
@@ -150,7 +159,7 @@
     }
 
     .level-btn {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 13px 14px;
@@ -158,19 +167,20 @@
       text-align: left;
       cursor: pointer;
       transition: all 0.2s ease;
+      box-shadow: 0 6px 18px var(--red-glow);
     }
 
     .level-btn:hover {
-      background: var(--surface);
-      border-color: var(--red);
+      background: var(--surface-elevated);
+      border-color: var(--text-bright);
       transform: translateY(-1px);
     }
 
     .level-btn.active {
-      border-color: var(--red-dark);
-      background: linear-gradient(135deg, var(--red), var(--red-dark));
-      color: var(--text-inverted);
-      box-shadow: 0 8px 22px var(--red-glow);
+      border-color: var(--text-bright);
+      background: #000000;
+      color: var(--text-bright);
+      box-shadow: 0 8px 22px var(--blue-glow);
     }
 
     .level-btn .lvl-title {
@@ -179,11 +189,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: var(--text);
-    }
-
-    .level-btn.active .lvl-title {
-      color: var(--text-inverted);
+      color: var(--text-bright);
     }
 
     .level-btn .lvl-sub {
@@ -192,27 +198,28 @@
       margin-top: 4px;
     }
 
-    .level-btn.active .lvl-sub {
-      color: #f8e6e6;
-    }
-
     .section-title {
       font-size: 15px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin: 26px 0 12px;
-      color: var(--red-dark);
-      display: flex;
+      color: var(--text-bright);
+      background: var(--surface);
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px var(--red-glow);
     }
 
     .section-title::before {
       content: "";
-      width: 10px;
-      height: 10px;
-      background: var(--red);
+      width: 8px;
+      height: 8px;
+      background: var(--text-bright);
       display: inline-block;
       transform: rotate(45deg);
     }
@@ -233,27 +240,28 @@
       justify-content: space-between;
       gap: 14px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 22px var(--red-glow);
     }
 
     .phrase-card:hover {
-      border-color: var(--red);
-      box-shadow: 0 8px 24px var(--red-soft);
+      border-color: var(--text-bright);
+      box-shadow: 0 8px 24px var(--blue-glow);
     }
 
     .phrase-card.learned {
-      border-color: var(--red);
-      background: linear-gradient(180deg, var(--surface-elevated), rgba(185, 28, 28, 0.06));
+      border-color: var(--text-bright);
+      background: linear-gradient(180deg, var(--surface-elevated), #0a1929);
     }
 
     .en-text {
       font-size: 20px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--text-bright);
     }
 
     .pron-text {
       font-size: 14px;
-      color: var(--red-dark);
+      color: var(--text);
       margin-top: 4px;
       font-style: italic;
     }
@@ -271,9 +279,9 @@
     }
 
     .btn-sm {
-      background: var(--bg);
+      background: #000000;
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--text-bright);
       padding: 8px 10px;
       border-radius: 8px;
       font-size: 13px;
@@ -285,25 +293,24 @@
     }
 
     .btn-sm:hover {
-      border-color: var(--red);
-      background: var(--red-soft);
-      color: var(--red-dark);
+      border-color: var(--text-bright);
+      background: var(--surface-hover);
     }
 
     .btn-sm.done {
-      background: var(--red);
-      color: var(--text-inverted);
-      border-color: var(--red-dark);
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--text-bright);
     }
 
     /* Tutor box */
     .tutor-box {
       background: var(--surface);
-      border: 2px solid var(--red);
+      border: 2px solid var(--text-bright);
       border-radius: 16px;
       padding: 20px;
       margin-top: 32px;
-      box-shadow: 0 12px 30px var(--red-soft);
+      box-shadow: 0 12px 32px var(--red-glow);
     }
 
     .tutor-header {
@@ -316,8 +323,8 @@
     }
 
     .tutor-stage {
-      background: var(--red);
-      color: var(--text-inverted);
+      background: var(--accent);
+      color: #ffffff;
       font-size: 13px;
       font-weight: 700;
       padding: 5px 12px;
@@ -326,7 +333,7 @@
 
     .tutor-context {
       font-size: 12px;
-      color: var(--red-dark);
+      color: var(--text-bright);
       margin-bottom: 6px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -334,14 +341,14 @@
     }
 
     .tutor-prompt {
-      background: var(--bg);
+      background: #000000;
       border: 1px solid var(--border);
-      border-left: 3px solid var(--red);
+      border-left: 3px solid var(--text-bright);
       border-radius: 10px;
       padding: 14px 15px;
       font-size: 16px;
       margin-bottom: 12px;
-      color: var(--text);
+      color: var(--text-bright);
     }
 
     .tutor-controls {
@@ -353,41 +360,45 @@
     .tutor-input {
       flex: 1;
       min-width: 210px;
-      background: var(--bg);
+      background: #000000;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 11px 13px;
-      color: var(--text);
+      color: var(--text-bright);
       font-size: 15px;
       outline: none;
     }
 
+    .tutor-input::placeholder {
+      color: #4b6c94;
+    }
+
     .tutor-input:focus {
-      border-color: var(--red);
-      box-shadow: 0 0 0 3px var(--red-soft);
+      border-color: var(--text-bright);
+      box-shadow: 0 0 0 3px var(--blue-glow);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--red-bright), var(--red-dark));
-      color: var(--text-inverted);
-      border: none;
+      background: linear-gradient(135deg, var(--accent), #1e40af);
+      color: #e0f2fe;
+      border: 1px solid var(--text-bright);
       border-radius: 10px;
       padding: 11px 18px;
       font-weight: 700;
       font-size: 15px;
       cursor: pointer;
-      box-shadow: 0 6px 16px var(--red-glow);
+      box-shadow: 0 6px 16px var(--blue-glow);
     }
 
     .btn-primary:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.1);
     }
 
     .tutor-feedback {
       margin-top: 12px;
       font-size: 14px;
       font-weight: 700;
-      color: var(--red-dark);
+      color: var(--text-bright);
       min-height: 22px;
     }
 
@@ -405,7 +416,7 @@
     .btn-link {
       background: transparent;
       border: none;
-      color: var(--red-dark);
+      color: var(--text-bright);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -416,7 +427,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(20, 18, 16, 0.68);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -430,14 +441,14 @@
     }
 
     .modal {
-      background: var(--bg);
-      border: 2px solid var(--red);
+      background: var(--surface);
+      border: 2px solid var(--text-bright);
       border-radius: 18px;
       max-width: 446px;
       width: 100%;
       padding: 24px;
       position: relative;
-      box-shadow: 0 24px 64px rgba(127, 29, 29, 0.35);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
 
     .modal-close {
@@ -452,11 +463,11 @@
     }
 
     .modal-close:hover {
-      color: var(--red);
+      color: var(--text-bright);
     }
 
     .modal-tag {
-      color: var(--red);
+      color: var(--text-bright);
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -466,7 +477,7 @@
     .modal h2 {
       font-size: 24px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--text-bright);
       margin: 6px 0 4px;
     }
 
@@ -477,9 +488,9 @@
     }
 
     .price-box {
-      background: var(--surface);
+      background: #000000;
       border: 1px solid var(--border);
-      border-left: 4px solid var(--red);
+      border-left: 4px solid var(--text-bright);
       border-radius: 12px;
       padding: 14px 16px;
       display: flex;
@@ -491,7 +502,7 @@
     .price-value {
       font-size: 28px;
       font-weight: 700;
-      color: var(--red-dark);
+      color: var(--text-bright);
     }
 
     .price-value span {
@@ -501,8 +512,8 @@
     }
 
     .pill-dark {
-      background: var(--red);
-      color: var(--text-inverted);
+      background: var(--accent);
+      color: #ffffff;
       font-size: 12px;
       font-weight: 700;
       padding: 4px 10px;
@@ -521,8 +532,8 @@
     }
 
     .emola-box {
-      background: var(--surface);
-      border: 1px solid var(--red);
+      background: #000000;
+      border: 1px solid var(--text-bright);
       border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 12px;
@@ -539,27 +550,28 @@
       display: block;
       width: 100%;
       text-align: center;
-      background: linear-gradient(135deg, var(--red-bright), var(--red-dark));
-      color: var(--text-inverted);
+      background: linear-gradient(135deg, var(--accent), #1e40af);
+      color: #e0f2fe;
+      border: 1px solid var(--text-bright);
       font-weight: 700;
       padding: 13px 16px;
       border-radius: 10px;
       text-decoration: none;
       font-size: 15px;
       margin-top: 12px;
-      box-shadow: 0 8px 20px var(--red-glow);
+      box-shadow: 0 8px 20px var(--blue-glow);
     }
 
     .btn-wa:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.1);
     }
 
     .btn-close-modal {
       width: 100%;
       margin-top: 10px;
-      background: var(--bg);
+      background: #000000;
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--muted);
       border-radius: 10px;
       padding: 11px;
       font-weight: 700;
@@ -567,8 +579,8 @@
     }
 
     .btn-close-modal:hover {
-      border-color: var(--red);
-      color: var(--red-dark);
+      border-color: var(--text-bright);
+      color: var(--text-bright);
     }
   </style>
 </head>
@@ -620,7 +632,7 @@
 
     <div class="tutor-box">
       <div class="tutor-header">
-        <div class="section-title" style="margin:0;">Prática Progressiva — Texto ou Voz</div>
+        <div class="section-title" style="margin:0; border:none; box-shadow:none; padding:0;">Prática Progressiva — Texto ou Voz</div>
         <div class="tutor-stage" id="tutor-stage">Etapa 1 / 10 • Sobrevivência</div>
       </div>
       <div class="tutor-context" id="tutor-context">Traduzir para sobreviver</div>
@@ -666,7 +678,7 @@
       </ul>
 
       <div style="margin-top: 12px;">
-        <p style="font-size: 13px; color: var(--red-dark); margin-bottom: 10px; font-weight: 700; letter-spacing: 0.06em;">
+        <p style="font-size: 13px; color: var(--text-bright); margin-bottom: 10px; font-weight: 700; letter-spacing: 0.06em;">
           PAGAMENTO EXCLUSIVO VIA E-MOLA
         </p>
 
@@ -674,11 +686,11 @@
           <div class="emola-row">
             <div>
               <div style="font-size: 13px; color: var(--muted);">Número e-Mola</div>
-              <div id="emola-number" style="font-size: 22px; font-weight: 700; color: var(--red-dark); letter-spacing: 0.04em;">
+              <div id="emola-number" style="font-size: 22px; font-weight: 700; color: var(--text-bright); letter-spacing: 0.04em;">
                 870799410
               </div>
               <div style="font-size: 14px; color: var(--muted); margin-top: 4px;">
-                Titular: <strong style="color:var(--text);">Edmilson Elias Tauringana</strong>
+                Titular: <strong style="color:var(--text-bright);">Edmilson Elias Tauringana</strong>
               </div>
               <div style="font-size: 14px; color: var(--text); margin-top: 2px; font-weight: 700;">
                 Valor: 590 MT / mês
@@ -689,9 +701,9 @@
               type="button"
               onclick="copiarEmola(this)"
               style="
-                background: var(--red);
-                color: var(--text-inverted);
-                border: none;
+                background: var(--accent);
+                color: #ffffff;
+                border: 1px solid var(--text-bright);
                 border-radius: 8px;
                 padding: 10px 14px;
                 font-weight: 700;
@@ -706,8 +718,8 @@
         </div>
 
         <p style="font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0;">
-          Transfira <strong style="color:var(--text);">590 MT</strong> para o número e-Mola acima e confirme o titular
-          <strong style="color:var(--text);">Edmilson Elias Tauringana</strong> antes de concluir.
+          Transfira <strong style="color:var(--text-bright);">590 MT</strong> para o número e-Mola acima e confirme o titular
+          <strong style="color:var(--text-bright);">Edmilson Elias Tauringana</strong> antes de concluir.
         </p>
 
         <a
