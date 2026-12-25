@@ -3,47 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InstintoGO — Inglês de Sobrevivência (5 Níveis)</title>
+  <title>InstintoGO — Inglês de Sobrevivência (Acesso Vitalício)</title>
+  <!-- Fonte estilo Duolingo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #070b14;
-      --bg-card: #0e1626;
-      --bg-card-hover: #131e34;
-      --border: #1e2d4a;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #2563eb;
-      --accent-light: #3b82f6;
-      --accent-glow: rgba(37, 99, 235, 0.25);
-      --success: #10b981;
-      --success-bg: rgba(16, 185, 129, 0.14);
-      --warning: #f59e0b;
-      --radius: 14px;
+      --bg: #7f0000;
+      --bg-bright: #a30000;
+      --bg-dark: #4a0000;
+      --surface: #121212;
+      --surface-elevated: #1c1c1e;
+      --surface-hover: #26262a;
+      --border: #2e2e33;
+
+      --duo-green: #58cc02;
+      --duo-green-dark: #46a302;
+      --duo-blue: #1cb0f6;
+      --duo-blue-dark: #1899d6;
+      --duo-yellow: #ffc800;
+      --duo-red: #ff4b4b;
+      --duo-red-dark: #c92a2a;
+      --duo-purple: #ce82ff;
+      --duo-white: #ffffff;
+      --duo-muted: #afafaf;
+
+      --red-glow: rgba(0, 0, 0, 0.55);
+      --green-glow: rgba(88, 204, 2, 0.22);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: "Nunito", "DIN Round Pro", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 60px;
+      background: radial-gradient(circle at top center, var(--bg-bright) 0%, var(--bg) 52%, var(--bg-dark) 100%);
+      background-attachment: fixed;
+      color: var(--duo-white);
+      font-weight: 700;
       line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 72px;
+      -webkit-font-smoothing: antialiased;
     }
 
     header {
-      background: linear-gradient(135deg, #0b1324 0%, #0f1d3a 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 16px;
+      background: var(--surface);
+      border-bottom: 4px solid var(--duo-green);
+      padding: 18px 16px;
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px var(--red-glow);
     }
 
     .container {
@@ -57,46 +72,48 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--duo-green);
+      border-bottom: 4px solid var(--duo-green-dark);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
+      font-weight: 900;
+      font-size: 20px;
       color: #fff;
-      box-shadow: 0 0 16px var(--accent-glow);
     }
 
     .brand h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-size: 1.55rem;
+      font-weight: 900;
       letter-spacing: -0.02em;
+      color: var(--duo-white);
     }
 
-    .brand span {
-      color: var(--accent-light);
+    .brand h1 span {
+      color: var(--duo-green);
     }
 
     .brand p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 0.82rem;
+      color: var(--duo-yellow);
+      font-weight: 800;
     }
 
     .global-progress {
-      min-width: 200px;
+      min-width: 210px;
       flex: 1;
       max-width: 280px;
     }
@@ -104,103 +121,141 @@
     .progress-label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 5px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--duo-muted);
+      margin-bottom: 6px;
+    }
+
+    #global-progress-text {
+      color: var(--duo-yellow);
     }
 
     .progress-bar {
       width: 100%;
-      height: 8px;
-      background: #17223a;
+      height: 12px;
+      background: #000000;
+      border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      background: linear-gradient(90deg, var(--duo-green), var(--duo-yellow));
       width: 0%;
-      transition: width 0.3s ease;
+      transition: width 0.35s ease;
     }
 
-    /* Level Selector */
     .levels-nav {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 18px 0 10px;
-      scrollbar-width: none;
-    }
-    .levels-nav::-webkit-scrollbar {
-      display: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 22px 0 18px;
     }
 
     .level-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 10px 16px;
-      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #000000;
+      color: var(--duo-white);
+      padding: 13px 14px;
+      border-radius: 14px;
       cursor: pointer;
-      white-space: nowrap;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
+      text-align: left;
+      transition: all 0.18s ease;
+      box-shadow: 0 6px 18px var(--red-glow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .level-btn:hover {
-      border-color: var(--accent-light);
-      color: var(--text);
+      background: var(--surface-elevated);
+      border-color: var(--duo-blue);
+      transform: translateY(-1px);
     }
 
     .level-btn.active {
-      background: var(--accent);
-      border-color: var(--accent-light);
-      color: #fff;
-      box-shadow: 0 4px 14px var(--accent-glow);
+      background: #000000;
+      border-color: var(--duo-green);
+      border-bottom-color: var(--duo-green-dark);
+      box-shadow: 0 8px 22px var(--green-glow);
     }
 
-    /* Level Banner */
+    .level-btn .lvl-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .level-btn .lvl-name {
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .level-btn .lvl-sub {
+      font-size: 0.74rem;
+      color: var(--duo-muted);
+      font-weight: 800;
+    }
+
+    .level-btn.active .lvl-sub {
+      color: var(--duo-green);
+    }
+
+    .level-btn .lvl-status {
+      font-size: 1.05rem;
+    }
+
+    .level-btn.locked {
+      border-color: #3d2c00;
+    }
+
     .level-banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--duo-yellow);
+      border-radius: 16px;
       padding: 18px 20px;
-      margin: 12px 0 18px;
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
+      box-shadow: 0 8px 24px var(--red-glow);
     }
 
     .level-banner h2 {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--duo-yellow);
       margin-bottom: 4px;
     }
 
     .level-banner p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      font-size: 0.92rem;
+      color: var(--duo-muted);
+      font-weight: 700;
     }
 
     .stats-badges {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge {
-      background: #142038;
-      border: 1px solid var(--border);
+      background: #000000;
+      border: 2px solid var(--duo-blue);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      color: var(--text);
-      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--duo-blue);
+      font-weight: 900;
     }
 
-    /* Controls: Tabs + Search */
     .controls {
       display: flex;
       justify-content: space-between;
@@ -212,28 +267,29 @@
 
     .tabs {
       display: flex;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
       padding: 4px;
-      gap: 4px;
+      gap: 6px;
     }
 
     .tab-btn {
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      padding: 8px 16px;
-      border-radius: 8px;
+      color: var(--duo-muted);
+      padding: 9px 18px;
+      border-radius: 10px;
       cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 900;
       transition: all 0.2s;
     }
 
     .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
+      background: var(--duo-green);
+      border-bottom: 3px solid var(--duo-green-dark);
+      color: #ffffff;
     }
 
     .search-box {
@@ -244,159 +300,502 @@
 
     .search-box input {
       width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--duo-white);
+      padding: 11px 14px;
       border-radius: 12px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 700;
       outline: none;
-      transition: border-color 0.2s;
+    }
+
+    .search-box input::placeholder {
+      color: var(--duo-muted);
     }
 
     .search-box input:focus {
-      border-color: var(--accent-light);
+      border-color: var(--duo-blue);
     }
 
-    /* List Cards */
+    /* Cards de Frases */
     .cards-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      transition: border-color 0.2s, background 0.2s;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #000000;
+      border-radius: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 10px;
+      box-shadow: 0 8px 22px var(--red-glow);
+      transition: border-color 0.2s, transform 0.15s;
     }
 
     .card:hover {
-      background: var(--bg-card-hover);
-      border-color: #2c4370;
+      border-color: var(--duo-blue);
+      transform: translateY(-1px);
     }
 
     .card.completed {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.06), var(--bg-card));
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      border-color: var(--duo-green);
+      border-bottom-color: var(--duo-green-dark);
+      background: linear-gradient(180deg, var(--surface-elevated), #122409);
     }
 
     .card-index {
       font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent-light);
-      background: rgba(59, 130, 246, 0.14);
-      padding: 3px 8px;
-      border-radius: 6px;
+      font-weight: 900;
+      color: #1f1f1f;
+      background: var(--duo-purple);
+      padding: 3px 9px;
+      border-radius: 999px;
       text-transform: uppercase;
     }
 
     .card-context {
-      font-size: 0.75rem;
-      color: var(--text-muted);
+      font-size: 0.76rem;
+      color: var(--duo-yellow);
+      font-weight: 800;
       margin-left: 6px;
     }
 
     .phrase-en {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-      margin-top: 4px;
-    }
-
-    .phrase-pt {
-      font-size: 0.95rem;
-      color: #cbd5e1;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--duo-white);
+      margin-top: 8px;
     }
 
     .phrase-pron {
-      font-size: 0.85rem;
-      color: #60a5fa;
-      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--duo-blue);
+      font-weight: 800;
+    }
+
+    .phrase-pt {
+      font-size: 0.94rem;
+      color: var(--duo-muted);
+      font-weight: 700;
     }
 
     .card-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
+      gap: 7px;
+      margin-top: 6px;
     }
 
     .btn-action {
-      background: #142038;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 8px;
+      background: #000000;
+      border: 2px solid var(--border);
+      border-bottom: 3px solid var(--border);
+      color: var(--duo-blue);
+      padding: 8px 11px;
+      border-radius: 10px;
       cursor: pointer;
       font-size: 0.82rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
+      font-weight: 800;
+      flex: 1;
+      min-width: 78px;
+      transition: all 0.15s;
     }
 
     .btn-action:hover {
-      border-color: var(--accent-light);
-      background: #1a2a4a;
+      border-color: var(--duo-blue);
+      color: var(--duo-white);
+      background: var(--surface-hover);
     }
 
     .btn-action.done {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: #34d399;
+      background: var(--duo-green);
+      border-color: var(--duo-green-dark);
+      border-bottom-color: #368000;
+      color: #ffffff;
     }
 
-    .step-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-      margin-top: 4px;
+    /* Arena Interativa de Etapas (Perguntas Progressivas) */
+    .quiz-shell {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 5px solid #000000;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 32px var(--red-glow);
     }
 
-    .step-desc {
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .diff-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .diff-facil { background: rgba(88, 204, 2, 0.2); color: var(--duo-green); border: 1px solid var(--duo-green); }
+    .diff-medio { background: rgba(255, 200, 0, 0.2); color: var(--duo-yellow); border: 1px solid var(--duo-yellow); }
+    .diff-dificil { background: rgba(28, 176, 246, 0.2); color: var(--duo-blue); border: 1px solid var(--duo-blue); }
+    .diff-extremo { background: rgba(206, 130, 255, 0.22); color: var(--duo-purple); border: 1px solid var(--duo-purple); }
+
+    .quiz-question {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--duo-white);
+      margin-bottom: 6px;
+    }
+
+    .quiz-hint {
       font-size: 0.9rem;
-      color: #cbd5e1;
+      color: var(--duo-muted);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      background: #000000;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #222226;
+      color: var(--duo-white);
+      padding: 15px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--duo-blue);
+      background: var(--surface-elevated);
+    }
+
+    .option-btn.selected {
+      border-color: var(--duo-blue);
+      background: rgba(28, 176, 246, 0.16);
+    }
+
+    .option-btn.correct {
+      border-color: var(--duo-green);
+      background: rgba(88, 204, 2, 0.2);
+      color: #b7ff7a;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--duo-red);
+      background: rgba(255, 75, 75, 0.2);
+      color: #ff9c9c;
+    }
+
+    .quiz-input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .quiz-input {
+      flex: 1;
+      min-width: 220px;
+      background: #000000;
+      border: 2px solid var(--duo-blue);
+      color: var(--duo-white);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .feedback-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-weight: 800;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok {
+      background: rgba(88, 204, 2, 0.16);
+      border: 2px solid var(--duo-green);
+      color: #b7ff7a;
+    }
+    .feedback-box.err {
+      background: rgba(255, 75, 75, 0.16);
+      border: 2px solid var(--duo-red);
+      color: #ffb3b3;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--duo-green);
+      border: none;
+      border-bottom: 4px solid var(--duo-green-dark);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .btn-secondary {
+      background: #000000;
+      border: 2px solid var(--border);
+      color: var(--duo-white);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stage-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stage-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #000000;
+      border: 1px solid var(--border);
+      color: var(--duo-muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .stage-dot.current {
+      border-color: var(--duo-blue);
+      color: var(--duo-blue);
+    }
+
+    .stage-dot.passed {
+      background: var(--duo-green);
+      border-color: var(--duo-green-dark);
+      color: #ffffff;
     }
 
     .empty-state {
-      background: var(--bg-card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 40px 20px;
+      background: var(--surface);
+      border: 2px dashed var(--duo-yellow);
+      border-radius: 16px;
+      padding: 36px 20px;
       text-align: center;
-      color: var(--text-muted);
+      color: var(--duo-muted);
     }
 
     .empty-state h3 {
-      color: var(--text);
+      color: var(--duo-yellow);
+      font-weight: 900;
       margin-bottom: 6px;
+    }
+
+    /* Modal Vitalício e-Mola */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 2px solid var(--duo-green);
+      border-bottom: 5px solid var(--duo-green-dark);
+      border-radius: 20px;
+      max-width: 450px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--duo-muted);
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-tag {
+      color: var(--duo-green);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .modal h2 {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--duo-white);
+      margin: 6px 0 4px;
+    }
+
+    .modal-sub {
+      color: var(--duo-muted);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .price-box {
+      background: #000000;
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--duo-yellow);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .price-value {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--duo-yellow);
+    }
+
+    .price-value span {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--duo-green);
+    }
+
+    .pill-vitalicio {
+      background: var(--duo-blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .benefits {
+      list-style: none;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--duo-white);
+      margin-bottom: 16px;
+    }
+
+    .benefits li { margin-bottom: 6px; }
+
+    .emola-box {
+      background: #000000;
+      border: 2px solid var(--duo-blue);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .emola-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy {
+      background: var(--duo-blue);
+      color: #ffffff;
+      border: none;
+      border-bottom: 3px solid var(--duo-blue-dark);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--duo-green);
+      color: #ffffff;
+      border-bottom: 4px solid var(--duo-green-dark);
+      font-weight: 900;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 15px;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    .btn-close-modal {
+      width: 100%;
+      margin-top: 10px;
+      background: #000000;
+      border: 2px solid var(--border);
+      color: var(--duo-muted);
+      border-radius: 12px;
+      padding: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     footer {
       text-align: center;
       margin-top: 40px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    @media (max-width: 600px) {
-      .phrase-en { font-size: 1.05rem; }
-      .header-top { flex-direction: column; align-items: flex-start; }
-      .global-progress { max-width: 100%; width: 100%; }
+      font-size: 0.85rem;
+      color: var(--duo-muted);
+      font-weight: 700;
     }
   </style>
 </head>
@@ -409,12 +808,12 @@
           <div class="brand-logo">IG</div>
           <div>
             <h1>Instinto<span>GO</span></h1>
-            <p>Inglês de Sobrevivência • 5 Níveis • 50 Frases + 50 Etapas por Nível</p>
+            <p>Inglês de Sobrevivência • 50 Frases + 50 Etapas Interativas</p>
           </div>
         </div>
         <div class="global-progress">
           <div class="progress-label">
-            <span>Progresso Total</span>
+            <span>Progresso Nível 1</span>
             <span id="global-progress-text">0%</span>
           </div>
           <div class="progress-bar">
@@ -442,28 +841,92 @@
     <section class="controls">
       <div class="tabs">
         <button class="tab-btn active" data-tab="phrases" id="tab-phrases">Frases (50)</button>
-        <button class="tab-btn" data-tab="steps" id="tab-steps">Etapas (50)</button>
+        <button class="tab-btn" data-tab="steps" id="tab-steps">Etapas / Perguntas (50)</button>
       </div>
-      <div class="search-box">
-        <input type="text" id="search-input" placeholder="Pesquisar frase, tradução ou etapa..." />
+      <div class="search-box" id="search-box-wrap">
+        <input type="text" id="search-input" placeholder="Pesquisar frase, tradução ou contexto..." />
       </div>
     </section>
 
-    <section class="cards-grid" id="content-list"></section>
+    <section id="content-area"></section>
   </main>
 
+  <!-- Modal de Desbloqueio Vitalício via e-Mola -->
+  <div class="modal-overlay" id="paywall-modal">
+    <div class="modal">
+      <button class="modal-close" type="button" onclick="fecharModal()">✕</button>
+      <div class="modal-tag">InstintoGO • Pagamento Único</div>
+      <h2>Desbloqueie os Níveis 2 a 5 🔒</h2>
+      <div class="modal-sub">Pague uma única vez e tenha acesso vitalício para sempre — sem mensalidades.</div>
+
+      <div class="price-box">
+        <div>
+          <div style="font-size:12px; color:var(--duo-muted); font-weight:800;">Acesso Completo para Sempre</div>
+          <div class="price-value">397 MT <span>VITALÍCIO</span></div>
+        </div>
+        <div class="pill-vitalicio">Pagamento Único</div>
+      </div>
+
+      <ul class="benefits">
+        <li>✅ Nível 2: Rotina, Comida e Transporte</li>
+        <li>✅ Nível 3: Conexão Social e Trabalho</li>
+        <li>✅ Nível 4: Resolução de Problemas</li>
+        <li>✅ Nível 5: Fluência de Rua e Expressões Naturais</li>
+      </ul>
+
+      <div style="margin-top: 10px;">
+        <p style="font-size: 13px; color: var(--duo-green); margin-bottom: 8px; font-weight: 900; letter-spacing: 0.05em;">
+          PAGAMENTO EXCLUSIVO VIA E-MOLA
+        </p>
+
+        <div class="emola-box">
+          <div class="emola-row">
+            <div>
+              <div style="font-size: 12px; color: var(--duo-muted); font-weight: 800;">Número e-Mola</div>
+              <div id="emola-number" style="font-size: 24px; font-weight: 900; color: var(--duo-white); letter-spacing: 0.04em;">
+                870799410
+              </div>
+              <div style="font-size: 14px; color: var(--duo-muted); margin-top: 3px; font-weight: 700;">
+                Titular: <strong style="color:var(--duo-white);">Edmilson Elias Tauringana</strong>
+              </div>
+              <div style="font-size: 14px; color: var(--duo-yellow); margin-top: 2px; font-weight: 900;">
+                Valor único: 397 MT (Vitalício)
+              </div>
+            </div>
+            <button type="button" class="btn-copy" onclick="copiarEmola(this)">Copiar número</button>
+          </div>
+        </div>
+
+        <p style="font-size: 13px; color: var(--duo-muted); line-height: 1.45; font-weight: 700;">
+          Transfira <strong style="color:var(--duo-yellow);">397 MT</strong> para o número e-Mola acima e confirme o titular
+          <strong style="color:var(--duo-white);">Edmilson Elias Tauringana</strong> antes de enviar o comprovativo.
+        </p>
+
+        <a
+          href="https://wa.me/258870799410?text=Ol%C3%A1%20Edmilson%2C%20acabei%20de%20transferir%20397%20MT%20por%20e-Mola%20(870799410)%20para%20o%20acesso%20VITAL%C3%8DCIO%20do%20InstintoGO%20(N%C3%ADveis%202%20a%205).%20Segue%20o%20comprovativo%3A"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-wa"
+        >
+          Enviar comprovativo no WhatsApp
+        </a>
+      </div>
+
+      <button class="btn-close-modal" type="button" onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
+
   <footer>
-    InstintoGO — Áudio integrado via Web Speech API (pronto para ElevenLabs) • Progresso salvo localmente no navegador.
+    InstintoGO — Áudio integrado via Web Speech API • Etapas com dificuldade progressiva (1 a 50).
   </footer>
 
   <script>
-    // =========================================================================
-    // BASE DE DADOS — 5 NÍVEIS (Nível 1 completo: 50 Frases + 50 Etapas)
-    // =========================================================================
     const levelsData = [
       {
         id: 1,
         name: "Nível 1",
+        sub: "Grátis • Ativo",
+        locked: false,
         title: "Nível 1: Sobrevivência Imediata",
         description: "Chegada, cumprimentos, direções, números, emergências e aeroporto.",
         phrases: [
@@ -518,98 +981,95 @@
           { en: "Can I charge my phone here?", pt: "Posso carregar o meu telemóvel aqui?", pron: "Kén ai chárdj mai fôun rír?", ctx: "Tecnologia" },
           { en: "See you later!", pt: "Até logo!", pron: "Sí iú lêi-ter!", ctx: "Despedida" }
         ],
-        steps: [
-          { title: "Domine os 4 cumprimentos principais", desc: "Use 'Good morning', 'Good afternoon', 'Good evening' e 'Hello' com segurança em qualquer entrada." },
-          { title: "Pratique o 'Excuse me' para abrir portas", desc: "Antes de pedir ajuda ou passar por alguém, diga sempre 'Excuse me' em tom calmo." },
-          { title: "Memorize a sua apresentação de 10 segundos", desc: "Repita em voz alta: 'Hello, my name is [Seu Nome]. I am from Mozambique. Nice to meet you.'" },
-          { title: "Aprenda a travar a velocidade da conversa", desc: "Não tenha vergonha de dizer 'Please speak slowly' logo no início de uma conversa difícil." },
-          { title: "Peça repetição sem pânico", desc: "Treine a frase 'Can you repeat that, please?' até sair automaticamente." },
-          { title: "Identifique a saída de emergência e wc", desc: "Procure sempre placas com 'Exit', 'Entrance', 'Restroom' ou 'Bathroom'." },
-          { title: "Tenha o passaporte e reserva à mão", desc: "No controlo, diga 'Here is my passport' e 'I have a reservation'." },
-          { title: "Localize a zona de bagagens", desc: "Siga as placas 'Baggage Claim' ou pergunte 'Where do I get my luggage?'." },
-          { title: "Saiba como pedir um táxi oficial", desc: "Dirija-se à fila oficial e diga 'I need a taxi, please'." },
-          { title: "Mostre o destino escrito se necessário", desc: "Tenha o endereço salvo no telemóvel para mostrar junto com a frase 'Take me here, please'." },
-          { title: "Saiba dizer o seu número de telefone", desc: "Pratique os números de 0 a 9 em inglês para ditar o seu contacto em cadastros." },
-          { title: "Memorize os números de 10 a 100", desc: "Essencial para entender preços, portas de embarque e horários." },
-          { title: "Diferencie 'Good evening' de 'Good night'", desc: "Use 'Good evening' ao chegar à noite e 'Good night' apenas ao despedir-se." },
-          { title: "Peça água em qualquer lugar", desc: "Uma palavra-chave salva vidas: 'Water, please'." },
-          { title: "Aprenda a perguntar as horas", desc: "Use 'What time is it?' e pratique ler horas exatas e meias horas." },
-          { title: "Entenda as 3 direções vitais", desc: "Associe gestos com as mãos: 'Turn left' (esquerda), 'Turn right' (direita), 'Go straight' (em frente)." },
-          { title: "Use 'I am lost' com um mapa", desc: "Se se perder, abra o mapa no telemóvel e diga 'Excuse me, I am lost. Can you help me?'." },
-          { title: "Saiba pedir ajuda médica imediata", desc: "Em caso de mal-estar, diga diretamente 'I need a doctor' ou 'I feel sick'." },
-          { title: "Localize a farmácia mais próxima", desc: "Pergunte 'Where is the pharmacy?' para necessidades rápidas de saúde." },
-          { title: "Reconheça placas de emergência", desc: "Fique atento às palavras 'Emergency', 'Hospital', 'Police' e 'Help'." },
-          { title: "Garanta ligação à internet", desc: "No café ou hotel, pergunte imediatamente 'What is the Wi-Fi password?'." },
-          { title: "Mantenha o telemóvel carregado", desc: "Pergunte 'Can I charge my phone here?' perto de balcões ou mesas com tomada." },
-          { title: "Saiba perguntar o preço antes de pagar", desc: "Aponte para o item e diga 'How much is this?'." },
-          { title: "Use 'Yes, please' e 'No, thank you'", desc: "Nunca responda apenas 'Yes' ou 'No' seco; adicione sempre a palavra de educação." },
-          { title: "Reconheça o seu nome soletrado", desc: "Pratique o alfabeto em inglês para soletrar o seu nome e e-mail." },
-          { title: "Peça um momento para pensar", desc: "Ganhe tempo numa conversa dizendo 'Wait a moment, please'." },
-          { title: "Confirme se alguém fala português", desc: "Em locais turísticos, vale sempre perguntar 'Do you speak Portuguese?'." },
-          { title: "Saiba dizer o seu nível de inglês", desc: "Ajuste a expectativa do ouvinte: 'I only speak a little English'." },
-          { title: "Aprenda a agradecer com naturalidade", desc: "Use 'Thank you very much' e responda 'You're welcome' quando lhe agradecerem." },
-          { title: "Peça desculpa de forma simples", desc: "Se esbarrar em alguém ou cometer um erro, diga 'I'm sorry'." },
-          { title: "Identifique 'Here' e 'There'", desc: "'Here' é aqui (perto de si) e 'There' é ali/lá (mais longe)." },
-          { title: "Entenda 'Open' e 'Closed'", desc: "Observe sempre na porta das lojas e restaurantes antes de entrar." },
-          { title: "Entenda 'Push' e 'Pull'", desc: "Memorize: 'Push' = empurrar; 'Pull' = puxar." },
-          { title: "Use o áudio do InstintoGO em velocidade lenta", desc: "Ouça cada frase 3 vezes em velocidade 0.7x e repita em voz alta." },
-          { title: "Passe para a velocidade normal", desc: "Depois de dominar devagar, ouça em 1.0x tentando imitar a entonação." },
-          { title: "Escreva as 5 frases que mais usa", desc: "Copie num bloco de notas no telemóvel as 5 frases que mais se aplicam ao seu dia." },
-          { title: "Simule a chegada no aeroporto", desc: "Fale em voz alta as frases 26 a 30 como se estivesse no balcão." },
-          { title: "Simule um pedido de direção na rua", desc: "Pergunte onde fica o hospital e imagine a resposta com esquerda/direita." },
-          { title: "Pratique o contacto visual", desc: "Olhe nos olhos ao dizer 'Hello' e 'Thank you' — isso transmite confiança mesmo com pouco vocabulário." },
-          { title: "Aponte enquanto fala se precisar", desc: "Em inglês de sobrevivência, usar gestos + palavras-chave resolve 90% das situações." },
-          { title: "Não traduza cada palavra na cabeça", desc: "Decore blocos prontos como 'How much is this?' em vez de analisar a gramática." },
-          { title: "Aprenda 'Do you have...?'", desc: "Estrutura-chave para perguntar se têm água, Wi-Fi, carregador ou mesa livre." },
-          { title: "Aprenda 'I need...'", desc: "Use para tudo o que é urgente: 'I need water', 'I need a taxi', 'I need help'." },
-          { title: "Aprenda 'Where is...?'", desc: "A sua bússola em qualquer país: 'Where is the bathroom?', 'Where is the exit?'." },
-          { title: "Faça um teste sem ler o português", desc: "Tape a tradução e ouça apenas o inglês para testar se já reconhece o significado." },
-          { title: "Revise os erros do dia", desc: "Marque como concluídas apenas as frases que consegue dizer sem gaguejar." },
-          { title: "Grave a sua própria voz", desc: "Grave 3 frases no telemóvel e compare com o áudio da aplicação." },
-          { title: "Ensine 1 frase a outra pessoa", desc: "Explicar uma frase fixa-a 2x mais rápido na sua memória." },
-          { title: "Complete as 50 frases do Nível 1", desc: "Certifique-se de que o contador do Nível 1 mostra 50/50 frases aprendidas." },
-          { title: "Avance para o Nível 2", desc: "Quando atingir 80% neste nível, está pronto para a Rotina, Comida e Transporte." }
-        ]
+        steps: build50ProgressiveSteps()
       },
-      {
-        id: 2,
-        name: "Nível 2",
-        title: "Nível 2: Rotina e Necessidades",
-        description: "Restaurantes, supermercado, táxi/transporte público, preços e negociação.",
-        phrases: [],
-        steps: []
-      },
-      {
-        id: 3,
-        name: "Nível 3",
-        title: "Nível 3: Conexão Social",
-        description: "Apresentações, pedir favores, agendar encontros, trabalho básico e resolver mal-entendidos.",
-        phrases: [],
-        steps: []
-      },
-      {
-        id: 4,
-        name: "Nível 4",
-        title: "Nível 4: Resolução de Problemas",
-        description: "Reclamações, saúde/farmácia, banco, problemas técnicos e defender o seu ponto de vista.",
-        phrases: [],
-        steps: []
-      },
-      {
-        id: 5,
-        name: "Nível 5",
-        title: "Nível 5: Fluência de Rua",
-        description: "Expressões naturais, humor, negociações avançadas, respostas rápidas e conversas longas.",
-        phrases: [],
-        steps: []
-      }
+      { id: 2, name: "Nível 2", sub: "Vitalício • 397 MT", locked: true, title: "Nível 2: Rotina e Necessidades", description: "Restaurantes, supermercado, táxi/transporte público, preços e negociação.", phrases: [], steps: [] },
+      { id: 3, name: "Nível 3", sub: "Vitalício • 397 MT", locked: true, title: "Nível 3: Conexão Social", description: "Apresentações, pedir favores, agendar encontros, trabalho básico e resolver mal-entendidos.", phrases: [], steps: [] },
+      { id: 4, name: "Nível 4", sub: "Vitalício • 397 MT", locked: true, title: "Nível 4: Resolução de Problemas", description: "Reclamações, saúde/farmácia, banco, problemas técnicos e defender o seu ponto de vista.", phrases: [], steps: [] },
+      { id: 5, name: "Nível 5", sub: "Vitalício • 397 MT", locked: true, title: "Nível 5: Fluência de Rua", description: "Expressões naturais, humor, negociações avançadas, respostas rápidas e conversas longas.", phrases: [], steps: [] }
     ];
 
-    // Estado da App
+    // Gera 50 etapas com perguntas do dia a dia de dificuldade progressiva
+    function build50ProgressiveSteps() {
+      const bank = [
+        // 1-12: Fácil (Escolha múltipla direta)
+        { q: "Como se diz 'Bom dia' em inglês?", hint: "Cumprimento da manhã", type: "mcq", opts: ["Good morning", "Good night", "Good bye", "Good luck"], ans: "Good morning", exp: "Use 'Good morning' até perto do meio-dia." },
+        { q: "Como se diz 'Por favor' em inglês?", hint: "Educação básica", type: "mcq", opts: ["Sorry", "Please", "Welcome", "Thanks"], ans: "Please", exp: "'Please' é essencial para pedir qualquer coisa." },
+        { q: "Como se diz 'Muito obrigado' em inglês?", hint: "Agradecimento forte", type: "mcq", opts: ["You're welcome", "Thank you very much", "Excuse me", "No problem"], ans: "Thank you very much", exp: "'Thank you very much' reforça a gratidão." },
+        { q: "Como se diz 'De nada' em inglês?", hint: "Resposta a obrigado", type: "mcq", opts: ["I'm sorry", "You're welcome", "See you", "Wait a second"], ans: "You're welcome", exp: "Resposta padrão para 'Thank you'." },
+        { q: "Como se diz 'Água, por favor' em inglês?", hint: "Pedido rápido", type: "mcq", opts: ["Bread, please", "Water, please", "Coffee, now", "Juice, here"], ans: "Water, please", exp: "'Water, please' resolve pedidos imediatos." },
+        { q: "Como se diz 'Onde fica a casa de banho?' em inglês?", hint: "Localização", type: "mcq", opts: ["Where is the exit?", "Where is the bathroom?", "Where is the taxi?", "Where is my bag?"], ans: "Where is the bathroom?", exp: "Em países anglófonos, 'bathroom' ou 'restroom' são os mais usados." },
+        { q: "Como se diz 'Vire à esquerda' em inglês?", hint: "Direção", type: "mcq", opts: ["Turn right", "Go back", "Turn left", "Stop here"], ans: "Turn left", exp: "'Left' = esquerda; 'Right' = direita." },
+        { q: "Como se diz 'Vire à direita' em inglês?", hint: "Direção", type: "mcq", opts: ["Turn right", "Turn left", "Go straight", "Wait here"], ans: "Turn right", exp: "'Turn right' indica virar para a direita." },
+        { q: "Como se diz 'Siga sempre em frente' em inglês?", hint: "Direção", type: "mcq", opts: ["Go straight ahead", "Turn around", "Go outside", "Come inside"], ans: "Go straight ahead", exp: "'Straight ahead' significa em linha reta." },
+        { q: "Como se diz 'Quanto custa isto?' em inglês?", hint: "Preços", type: "mcq", opts: ["What time is it?", "How much is this?", "Where is this?", "Who is this?"], ans: "How much is this?", exp: "Use 'How much is this?' ao apontar para um produto." },
+        { q: "Como se diz 'Eu preciso de um táxi' em inglês?", hint: "Transporte", type: "mcq", opts: ["I need a taxi", "I have a taxi", "I like taxis", "Where is my bus?"], ans: "I need a taxi", exp: "'I need a taxi' comunica o transporte de forma direta." },
+        { q: "Como se diz 'Até logo!' em inglês?", hint: "Despedida", type: "mcq", opts: ["Good evening", "See you later!", "Excuse me", "Nice to meet"], ans: "See you later!", exp: "Despedida casual e natural do dia a dia." },
+
+        // 13-25: Médio (Contexto e escolha de frase exata)
+        { q: "Como se diz 'Eu não entendo' em inglês?", hint: "Comunicação", type: "mcq", opts: ["I don't know", "I don't understand", "I can't see", "I'm not here"], ans: "I don't understand", exp: "Use quando não compreendeu o que a pessoa disse." },
+        { q: "Como se diz 'Pode repetir isso, por favor?' em inglês?", hint: "Pedir repetição", type: "mcq", opts: ["Can you repeat that, please?", "Can you stop that?", "Do you have change?", "Where is the gate?"], ans: "Can you repeat that, please?", exp: "Educado e claro para ouvir novamente." },
+        { q: "Como se diz 'Por favor, fale devagar' em inglês?", hint: "Ritmo da fala", type: "mcq", opts: ["Please speak loud", "Please speak slowly", "Please come back", "Please sit down"], ans: "Please speak slowly", exp: "'Slowly' pede um ritmo mais pausado." },
+        { q: "Como se diz 'Eu estou perdido' em inglês?", hint: "Na rua", type: "mcq", opts: ["I am late", "I am lost", "I am tired", "I am ready"], ans: "I am lost", exp: "'I am lost' indica que você não sabe onde está." },
+        { q: "Como se diz 'Aqui está o meu passaporte' em inglês?", hint: "Aeroporto / Imigração", type: "mcq", opts: ["Here is my ticket", "Here is my passport", "I lost my passport", "Where is my visa?"], ans: "Here is my passport", exp: "Frase padrão no controlo de fronteira." },
+        { q: "Como se diz 'Eu tenho uma reserva' em inglês?", hint: "Hotel / Restaurante", type: "mcq", opts: ["I have a reservation", "I need a refund", "I want a receipt", "I have a question"], ans: "I have a reservation", exp: "Confirma o seu nome na receção." },
+        { q: "Como se diz 'Onde fica a farmácia?' em inglês?", hint: "Saúde", type: "mcq", opts: ["Where is the bakery?", "Where is the pharmacy?", "Where is the bank?", "Where is the station?"], ans: "Where is the pharmacy?", exp: "Essencial para medicamentos rápidos." },
+        { q: "Como se diz 'Estou a sentir-me mal' em inglês?", hint: "Saúde", type: "mcq", opts: ["I feel good", "I feel sick", "I feel hungry", "I feel lucky"], ans: "I feel sick", exp: "Comunica mal-estar físico." },
+        { q: "Como se diz 'Qual é a palavra-passe do Wi-Fi?' em inglês?", hint: "Conectividade", type: "mcq", opts: ["What is the Wi-Fi password?", "Do you have a charger?", "Is the internet free?", "Where is the signal?"], ans: "What is the Wi-Fi password?", exp: "Pergunta diária em cafés e hotéis." },
+        { q: "Como se diz 'Posso carregar o meu telemóvel aqui?' em inglês?", hint: "Bateria", type: "mcq", opts: ["Can I call from here?", "Can I charge my phone here?", "Can I buy a phone here?", "Can I fix my phone?"], ans: "Can I charge my phone here?", exp: "Útil para encontrar tomada ou ponto de carga." },
+        { q: "Como se diz 'Espere um momento, por favor' em inglês?", hint: "Ganhar tempo", type: "mcq", opts: ["Leave right now", "Wait a moment, please", "Come back tomorrow", "Never mind"], ans: "Wait a moment, please", exp: "Mantém a conversa educada enquanto você se organiza." },
+        { q: "Como se diz 'Eu só falo um pouco de inglês' em inglês?", hint: "Alinhar expectativa", type: "mcq", opts: ["I speak fluent English", "I only speak a little English", "I hate English", "I teach English"], ans: "I only speak a little English", exp: "Ajuda o nativo a simplificar o vocabulário." },
+        { q: "Como se diz 'Prazer em conhecê-lo' em inglês?", hint: "Apresentação", type: "mcq", opts: ["Good to see you", "Nice to meet you", "Sorry to bother", "Talk to you soon"], ans: "Nice to meet you", exp: "Usado no primeiro encontro com alguém." },
+
+        // 26-38: Difícil (Escrita livre com correção automática)
+        { q: "Escreva em inglês: 'Como se diz isto em inglês?'", hint: "Começa com 'How do you say...'", type: "input", ans: ["how do you say this in english", "how do you say this in english?"], exp: "Resposta: 'How do you say this in English?'" },
+        { q: "Escreva em inglês: 'Onde pego a minha bagagem?'", hint: "Use 'luggage'", type: "input", ans: ["where do i get my luggage", "where do i get my luggage?"], exp: "Resposta: 'Where do I get my luggage?'" },
+        { q: "Escreva em inglês: 'Preciso de um médico'", hint: "Use 'I need a...'", type: "input", ans: ["i need a doctor", "i need a doctor."], exp: "Resposta: 'I need a doctor.'" },
+        { q: "Escreva em inglês: 'É uma emergência'", hint: "Use 'It's an...'", type: "input", ans: ["it's an emergency", "its an emergency", "it is an emergency"], exp: "Resposta: 'It's an emergency.'" },
+        { q: "Escreva em inglês: 'Onde fica o hospital mais próximo?'", hint: "Use 'nearest hospital'", type: "input", ans: ["where is the nearest hospital", "where is the nearest hospital?"], exp: "Resposta: 'Where is the nearest hospital?'" },
+        { q: "Escreva em inglês: 'Pode ajudar-me, por favor?'", hint: "Use 'Can you help me'", type: "input", ans: ["can you help me please", "can you help me, please", "can you help me, please?"], exp: "Resposta: 'Can you help me, please?'" },
+        { q: "Escreva em inglês: 'Que horas são?'", hint: "Pergunta de tempo", type: "input", ans: ["what time is it", "what time is it?"], exp: "Resposta: 'What time is it?'" },
+        { q: "Escreva em inglês: 'É mesmo aqui'", hint: "Use 'right here'", type: "input", ans: ["it is right here", "it's right here", "its right here"], exp: "Resposta: 'It is right here.'" },
+        { q: "Escreva em inglês: 'Eu sou de Moçambique'", hint: "Use 'I am from...'", type: "input", ans: ["i am from mozambique", "i'm from mozambique"], exp: "Resposta: 'I am from Mozambique.'" },
+        { q: "Escreva em inglês: 'Chame a polícia!'", hint: "Emergência", type: "input", ans: ["call the police", "call the police!"], exp: "Resposta: 'Call the police!'" },
+        { q: "Escreva em inglês: 'Você fala português?'", hint: "Começa com 'Do you speak...'", type: "input", ans: ["do you speak portuguese", "do you speak portuguese?"], exp: "Resposta: 'Do you speak Portuguese?'" },
+        { q: "Escreva em inglês: 'Eu preciso de Wi-Fi'", hint: "Use 'I need...'", type: "input", ans: ["i need wi-fi", "i need wifi", "i need wi-fi."], exp: "Resposta: 'I need Wi-Fi.'" },
+        { q: "Escreva em inglês: 'Onde fica a saída?'", hint: "Use 'exit'", type: "input", ans: ["where is the exit", "where is the exit?"], exp: "Resposta: 'Where is the exit?'" },
+
+        // 39-50: Extremo (Cenários compostos e pegadinhas do dia a dia)
+        { q: "Você chega às 21h num hotel. Qual saudação é correta ao entrar?", hint: "Cuidado com 'Good night'", type: "mcq", opts: ["Good night", "Good evening", "Good morning", "See you"], ans: "Good evening", exp: "'Good evening' é para chegada; 'Good night' é só para despedida." },
+        { q: "Na imigração, pedem o documento e você quer dizer 'Aqui está o meu passaporte'.", hint: "Escolha a frase completa", type: "mcq", opts: ["Here is my passport.", "I take my passport.", "Passport is there.", "My passport go."], ans: "Here is my passport.", exp: "'Here is my passport.' soa natural e seguro." },
+        { q: "Você não entendeu o preço dito pelo vendedor e quer que ele fale mais devagar e repita.", hint: "Combinação de sobrevivência", type: "mcq", opts: ["Can you repeat that slowly, please?", "Repeat price fast.", "No understand money.", "Tell me later."], ans: "Can you repeat that slowly, please?", exp: "Une pedido de repetição + velocidade reduzida." },
+        { q: "Cenário: alguém bloqueia a passagem e você precisa passar com educação.", hint: "Evite ser seco", type: "mcq", opts: ["Move now!", "Excuse me, please.", "Out of way.", "I'm late."], ans: "Excuse me, please.", exp: "Educação resolve 90% dos conflitos de espaço." },
+        { q: "Escreva em inglês (sem erro): 'Desculpe, eu não entendo.'", hint: "Junte 'I'm sorry' + 'I don't understand'", type: "input", ans: ["i'm sorry, i don't understand", "im sorry i dont understand", "i'm sorry i don't understand"], exp: "Resposta: 'I'm sorry, I don't understand.'" },
+        { q: "O atendente pergunta 'Where are you from?'. Qual resposta completa está certa?", hint: "País de origem", type: "mcq", opts: ["I from Mozambique.", "I am from Mozambique.", "My from Mozambique.", "Am Mozambique."], ans: "I am from Mozambique.", exp: "Nunca omita o verbo 'am' em 'I am from...'." },
+        { q: "Você precisa de um táxi E quer saber onde fica a saída mais próxima.", hint: "Cenário duplo", type: "mcq", opts: ["Where is the exit? I need a taxi.", "Exit taxi where?", "I have exit taxi.", "Taxi no exit."], ans: "Where is the exit? I need a taxi.", exp: "Duas frases curtas e diretas." },
+        { q: "Escreva em inglês: 'Onde fica o aeroporto?'", hint: "Use 'airport'", type: "input", ans: ["where is the airport", "where is the airport?"], exp: "Resposta: 'Where is the airport?'" },
+        { q: "Qual é a diferença prática entre 'Here' e 'There'?", hint: "Distância", type: "mcq", opts: ["Here = ali; There = aqui", "Here = aqui; There = ali/lá", "São iguais", "Here = ontem"], ans: "Here = aqui; There = ali/lá", exp: "'Here' é perto de si; 'There' é mais distante." },
+        { q: "Você está num café sem bateria e precisa pedir Wi-Fi e tomada.", hint: "Escolha a opção correta", type: "mcq", opts: ["I need Wi-Fi. Can I charge my phone here?", "Wi-Fi charge phone?", "No battery internet.", "Give me phone."], ans: "I need Wi-Fi. Can I charge my phone here?", exp: "Combina os dois pedidos essenciais." },
+        { q: "Escreva em inglês: 'Muito obrigado'", hint: "Reforço de gratidão", type: "input", ans: ["thank you very much", "thanks very much"], exp: "Resposta: 'Thank you very much.'" },
+        { q: "Desafio Final do Nível 1: Como dizer 'Estou perdido, pode ajudar-me por favor?'", hint: "Junte 'I am lost' + 'Can you help me, please?'", type: "input", ans: ["i am lost, can you help me please", "i am lost, can you help me, please", "i'm lost, can you help me, please", "i am lost can you help me please"], exp: "Excelente! Você dominou a sobrevivência do Nível 1." }
+      ];
+
+      return bank.map((item, i) => {
+        const num = i + 1;
+        let diff = "Fácil";
+        let diffClass = "diff-facil";
+        if (num > 12 && num <= 25) { diff = "Médio"; diffClass = "diff-medio"; }
+        else if (num > 25 && num <= 38) { diff = "Difícil"; diffClass = "diff-dificil"; }
+        else if (num > 38) { diff = "Extremo"; diffClass = "diff-extremo"; }
+        return { ...item, num, diff, diffClass };
+      });
+    }
+
     let currentLevelId = 1;
     let currentTab = "phrases";
+    let currentStepIndex = 0;
+    let selectedOption = null;
+    let lastFeedback = null;
     let searchQuery = "";
-    const STORAGE_KEY = "instintogo_progress_v1";
+
+    const STORAGE_KEY = "instintogo_progress_v2";
     let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 
     function saveProgress() {
@@ -621,19 +1081,15 @@
       return `L${levelId}_${type}_${idx}`;
     }
 
-    function toggleDone(levelId, type, idx) {
-      const key = getItemKey(levelId, type, idx);
+    function togglePhraseDone(levelId, idx) {
+      const key = getItemKey(levelId, "phrases", idx);
       progress[key] = !progress[key];
       saveProgress();
       renderContent();
     }
 
-    // Áudio via Web Speech API (pronto para ser substituído por ElevenLabs futuramente)
     function speakText(text, rate = 1.0) {
-      if (!("speechSynthesis" in window)) {
-        alert("O seu navegador não suporta reprodução de voz automática.");
-        return;
-      }
+      if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "en-US";
@@ -641,15 +1097,42 @@
       window.speechSynthesis.speak(utterance);
     }
 
+    function abrirModal() {
+      document.getElementById("paywall-modal").classList.add("open");
+    }
+
+    function fecharModal() {
+      document.getElementById("paywall-modal").classList.remove("open");
+    }
+
+    function copiarEmola(btn) {
+      navigator.clipboard.writeText("870799410").then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = original; }, 2000);
+      });
+    }
+
     function renderLevelsNav() {
       const nav = document.getElementById("levels-nav");
       nav.innerHTML = "";
       levelsData.forEach(lvl => {
         const btn = document.createElement("button");
-        btn.className = "level-btn" + (lvl.id === currentLevelId ? " active" : "");
-        btn.textContent = lvl.name;
+        btn.type = "button";
+        btn.className = "level-btn" + (lvl.id === currentLevelId ? " active" : "") + (lvl.locked ? " locked" : "");
+        btn.innerHTML = `
+          <div class="lvl-info">
+            <span class="lvl-name">${lvl.name}</span>
+            <span class="lvl-sub">${lvl.sub}</span>
+          </div>
+          <span class="lvl-status">${lvl.locked ? "🔒" : "✓"}</span>
+        `;
         btn.onclick = () => {
+          if (lvl.locked) { abrirModal(); return; }
           currentLevelId = lvl.id;
+          currentStepIndex = 0;
+          selectedOption = null;
+          lastFeedback = null;
           renderLevelsNav();
           renderBanner();
           renderContent();
@@ -666,150 +1149,243 @@
       const pDone = lvl.phrases.filter((_, i) => progress[getItemKey(lvl.id, "phrases", i)]).length;
       const sDone = lvl.steps.filter((_, i) => progress[getItemKey(lvl.id, "steps", i)]).length;
 
-      document.getElementById("badge-phrases").textContent = `${pDone}/${lvl.phrases.length || 50} Frases`;
-      document.getElementById("badge-steps").textContent = `${sDone}/${lvl.steps.length || 50} Etapas`;
-      document.getElementById("tab-phrases").textContent = `Frases (${lvl.phrases.length || 50})`;
-      document.getElementById("tab-steps").textContent = `Etapas (${lvl.steps.length || 50})`;
+      document.getElementById("badge-phrases").textContent = `${pDone}/50 Frases`;
+      document.getElementById("badge-steps").textContent = `${sDone}/50 Etapas`;
+      document.getElementById("tab-phrases").textContent = `Frases (50)`;
+      document.getElementById("tab-steps").textContent = `Etapas / Perguntas (50)`;
     }
 
     function updateProgressUI() {
-      let totalItems = 0;
-      let totalDone = 0;
-      levelsData.forEach(lvl => {
-        totalItems += 100; // 50 frases + 50 etapas por nível
-        lvl.phrases.forEach((_, i) => {
-          if (progress[getItemKey(lvl.id, "phrases", i)]) totalDone++;
-        });
-        lvl.steps.forEach((_, i) => {
-          if (progress[getItemKey(lvl.id, "steps", i)]) totalDone++;
-        });
-      });
-      const pct = totalItems > 0 ? Math.round((totalDone / totalItems) * 100) : 0;
-      document.getElementById("global-progress-text").textContent = `${pct}% (${totalDone}/${totalItems})`;
+      const lvl1 = levelsData[0];
+      let done = 0;
+      lvl1.phrases.forEach((_, i) => { if (progress[getItemKey(1, "phrases", i)]) done++; });
+      lvl1.steps.forEach((_, i) => { if (progress[getItemKey(1, "steps", i)]) done++; });
+      const pct = Math.round((done / 100) * 100);
+      document.getElementById("global-progress-text").textContent = `${pct}% (${done}/100)`;
       document.getElementById("global-progress-fill").style.width = `${pct}%`;
       renderBanner();
     }
 
+    function normalizeText(str) {
+      return str.toLowerCase().replace(/[.,!?']/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function checkStepAnswer(step) {
+      const key = getItemKey(currentLevelId, "steps", currentStepIndex);
+      if (step.type === "mcq") {
+        if (!selectedOption) {
+          lastFeedback = { ok: false, text: "Escolha uma opção antes de verificar." };
+          renderContent();
+          return;
+        }
+        const ok = selectedOption === step.ans;
+        if (ok) progress[key] = true;
+        saveProgress();
+        lastFeedback = {
+          ok,
+          text: ok
+            ? `Correto! ${step.exp}`
+            : `Incorreto. A resposta certa é "${step.ans}". ${step.exp}`
+        };
+      } else {
+        const inputEl = document.getElementById("quiz-text-input");
+        const val = inputEl ? inputEl.value : "";
+        const normVal = normalizeText(val);
+        const ok = step.ans.some(a => normalizeText(a) === normVal);
+        if (ok) progress[key] = true;
+        saveProgress();
+        lastFeedback = {
+          ok,
+          text: ok
+            ? `Correto! ${step.exp}`
+            : `Não está correto. ${step.exp}`
+        };
+      }
+      renderContent();
+    }
+
     function renderContent() {
-      const container = document.getElementById("content-list");
+      const area = document.getElementById("content-area");
+      const searchWrap = document.getElementById("search-box-wrap");
       const lvl = levelsData.find(l => l.id === currentLevelId);
-      const q = searchQuery.trim().toLowerCase();
 
-      const items = currentTab === "phrases" ? lvl.phrases : lvl.steps;
+      if (currentTab === "phrases") {
+        searchWrap.style.display = "block";
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = lvl.phrases
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => !q || item.en.toLowerCase().includes(q) || item.pt.toLowerCase().includes(q) || item.ctx.toLowerCase().includes(q));
 
-      if (!items || items.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <h3>${lvl.title}</h3>
-            <p>Este nível está pronto na estrutura do site para receber as suas <strong>50 frases</strong> e <strong>50 etapas de sobrevivência</strong>.</p>
-          </div>
-        `;
-        return;
-      }
+        if (!filtered.length) {
+          area.innerHTML = `<div class="empty-state"><h3>Nenhuma frase encontrada</h3><p>Tente outro termo.</p></div>`;
+          return;
+        }
 
-      const filtered = items
-        .map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => {
-          if (!q) return true;
-          if (currentTab === "phrases") {
-            return (
-              item.en.toLowerCase().includes(q) ||
-              item.pt.toLowerCase().includes(q) ||
-              item.ctx.toLowerCase().includes(q)
-            );
-          } else {
-            return (
-              item.title.toLowerCase().includes(q) ||
-              item.desc.toLowerCase().includes(q)
-            );
-          }
-        });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <h3>Nenhum resultado encontrado</h3>
-            <p>Tente pesquisar por outro termo.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = "";
-      filtered.forEach(({ item, idx }) => {
-        const isDone = !!progress[getItemKey(lvl.id, currentTab, idx)];
-        const card = document.createElement("article");
-        card.className = "card" + (isDone ? " completed" : "");
-
-        if (currentTab === "phrases") {
+        const grid = document.createElement("div");
+        grid.className = "cards-grid";
+        filtered.forEach(({ item, idx }) => {
+          const isDone = !!progress[getItemKey(lvl.id, "phrases", idx)];
+          const card = document.createElement("article");
+          card.className = "card" + (isDone ? " completed" : "");
           card.innerHTML = `
-            <div class="card-header">
-              <div>
-                <span class="card-index">Frase ${idx + 1}</span>
-                <span class="card-context">• ${item.ctx}</span>
-                <div class="phrase-en">${item.en}</div>
-              </div>
+            <div>
+              <span class="card-index">Frase ${idx + 1}</span>
+              <span class="card-context">• ${item.ctx}</span>
+              <div class="phrase-en">${item.en}</div>
+              <div class="phrase-pron">Pronúncia: ${item.pron}</div>
+              <div class="phrase-pt">${item.pt}</div>
             </div>
-            <div class="phrase-pt">${item.pt}</div>
-            <div class="phrase-pron">Pronúncia: ${item.pron}</div>
             <div class="card-actions">
               <button class="btn-action" data-speak="${item.en.replace(/"/g, '&quot;')}" data-rate="1.0">🔊 Ouvir</button>
               <button class="btn-action" data-speak="${item.en.replace(/"/g, '&quot;')}" data-rate="0.7">🐢 Lento</button>
               <button class="btn-action ${isDone ? 'done' : ''}" data-toggle="${idx}">
-                ${isDone ? "✓ Aprendida" : "Marcar como aprendida"}
+                ${isDone ? "✓ Aprendida" : "Marcar"}
               </button>
             </div>
           `;
+          grid.appendChild(card);
+        });
+        area.innerHTML = "";
+        area.appendChild(grid);
+
+        area.querySelectorAll("[data-speak]").forEach(btn => {
+          btn.onclick = () => speakText(btn.getAttribute("data-speak"), parseFloat(btn.getAttribute("data-rate")));
+        });
+        area.querySelectorAll("[data-toggle]").forEach(btn => {
+          btn.onclick = () => togglePhraseDone(lvl.id, parseInt(btn.getAttribute("data-toggle"), 10));
+        });
+      } else {
+        searchWrap.style.display = "none";
+        const steps = lvl.steps;
+        const step = steps[currentStepIndex];
+        const isPassed = !!progress[getItemKey(lvl.id, "steps", currentStepIndex)];
+
+        let answerUI = "";
+        if (step.type === "mcq") {
+          answerUI = `<div class="options-grid">` + step.opts.map(opt => {
+            let cls = "option-btn";
+            if (selectedOption === opt) cls += " selected";
+            if (lastFeedback) {
+              if (opt === step.ans) cls += " correct";
+              else if (selectedOption === opt && !lastFeedback.ok) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" data-opt="${opt.replace(/"/g, '&quot;')}" ${lastFeedback ? "disabled" : ""}>${opt}</button>`;
+          }).join("") + `</div>`;
         } else {
-          card.innerHTML = `
-            <div class="card-header">
-              <div>
-                <span class="card-index">Etapa ${idx + 1}</span>
-                <div class="step-title">${item.title}</div>
-              </div>
-            </div>
-            <div class="step-desc">${item.desc}</div>
-            <div class="card-actions">
-              <button class="btn-action ${isDone ? 'done' : ''}" data-toggle="${idx}">
-                ${isDone ? "✓ Concluída" : "Marcar etapa como concluída"}
-              </button>
+          answerUI = `
+            <div class="quiz-input-row">
+              <input type="text" id="quiz-text-input" class="quiz-input" placeholder="Digite a resposta em inglês..." ${lastFeedback ? "disabled" : ""} />
             </div>
           `;
         }
 
-        container.appendChild(card);
-      });
+        const dotsHTML = steps.map((s, i) => {
+          const passed = !!progress[getItemKey(lvl.id, "steps", i)];
+          let cls = "stage-dot";
+          if (i === currentStepIndex) cls += " current";
+          if (passed) cls += " passed";
+          return `<button type="button" class="${cls}" data-goto="${i}">${i + 1}</button>`;
+        }).join("");
 
-      // Eventos de áudio e conclusão
-      container.querySelectorAll("[data-speak]").forEach(btn => {
-        btn.onclick = () => {
-          speakText(btn.getAttribute("data-speak"), parseFloat(btn.getAttribute("data-rate")));
+        area.innerHTML = `
+          <div class="quiz-shell">
+            <div class="quiz-top">
+              <div>
+                <span class="card-index">Etapa ${step.num} de 50</span>
+                <span class="diff-pill ${step.diffClass}" style="margin-left:8px;">${step.diff}</span>
+              </div>
+              <span class="badge">${isPassed ? "✓ Etapa Concluída" : "Pendente"}</span>
+            </div>
+
+            <div class="quiz-question">${step.q}</div>
+            <div class="quiz-hint">Dica: ${step.hint} • ${step.type === "mcq" ? "Escolha múltipla" : "Escrita livre"}</div>
+
+            ${answerUI}
+
+            <div class="feedback-box ${lastFeedback ? "show " + (lastFeedback.ok ? "ok" : "err") : ""}" id="feedback-box">
+              ${lastFeedback ? lastFeedback.text : ""}
+            </div>
+
+            <div class="quiz-footer">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" id="btn-prev-step" ${currentStepIndex === 0 ? "disabled" : ""}>← Anterior</button>
+                <button type="button" class="btn-secondary" id="btn-next-step" ${currentStepIndex === steps.length - 1 ? "disabled" : ""}>Próxima etapa →</button>
+              </div>
+              ${!lastFeedback
+                ? `<button type="button" class="btn-primary" id="btn-check-step">Verificar resposta</button>`
+                : `<button type="button" class="btn-primary" id="btn-continue-step">${currentStepIndex < steps.length - 1 ? "Avançar etapa" : "Recomeçar etapas"}</button>`
+              }
+            </div>
+
+            <div class="stage-map">${dotsHTML}</div>
+          </div>
+        `;
+
+        area.querySelectorAll("[data-opt]").forEach(btn => {
+          btn.onclick = () => {
+            selectedOption = btn.getAttribute("data-opt");
+            renderContent();
+          };
+        });
+
+        const checkBtn = document.getElementById("btn-check-step");
+        if (checkBtn) checkBtn.onclick = () => checkStepAnswer(step);
+
+        const contBtn = document.getElementById("btn-continue-step");
+        if (contBtn) {
+          contBtn.onclick = () => {
+            selectedOption = null;
+            lastFeedback = null;
+            currentStepIndex = currentStepIndex < steps.length - 1 ? currentStepIndex + 1 : 0;
+            renderContent();
+          };
+        }
+
+        document.getElementById("btn-prev-step").onclick = () => {
+          if (currentStepIndex > 0) {
+            currentStepIndex--;
+            selectedOption = null;
+            lastFeedback = null;
+            renderContent();
+          }
         };
-      });
-      container.querySelectorAll("[data-toggle]").forEach(btn => {
-        btn.onclick = () => {
-          toggleDone(lvl.id, currentTab, parseInt(btn.getAttribute("data-toggle"), 10));
+
+        document.getElementById("btn-next-step").onclick = () => {
+          if (currentStepIndex < steps.length - 1) {
+            currentStepIndex++;
+            selectedOption = null;
+            lastFeedback = null;
+            renderContent();
+          }
         };
-      });
+
+        area.querySelectorAll("[data-goto]").forEach(btn => {
+          btn.onclick = () => {
+            currentStepIndex = parseInt(btn.getAttribute("data-goto"), 10);
+            selectedOption = null;
+            lastFeedback = null;
+            renderContent();
+          };
+        });
+      }
     }
 
-    // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentTab = btn.getAttribute("data-tab");
+        selectedOption = null;
+        lastFeedback = null;
         renderContent();
       };
     });
 
-    // Pesquisa
     document.getElementById("search-input").addEventListener("input", e => {
       searchQuery = e.target.value;
       renderContent();
     });
 
-    // Inicialização
     renderLevelsNav();
     updateProgressUI();
     renderContent();
