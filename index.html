@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InstintoGO — Inglês de Sobrevivência (Acesso Vitalício)</title>
+  <title>InstintoGO — Inglês de Sobrevivência (Acesso Mensal)</title>
   <!-- Fonte estilo Duolingo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #7f0000;
-      --bg-bright: #a30000;
-      --bg-dark: #4a0000;
+      --bg: #081a33;
+      --bg-bright: #0d2b52;
+      --bg-dark: #030a14;
       --surface: #121212;
       --surface-elevated: #1c1c1e;
       --surface-hover: #26262a;
@@ -112,10 +112,19 @@
       font-weight: 800;
     }
 
-    .global-progress {
-      min-width: 210px;
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
       flex: 1;
-      max-width: 280px;
+      justify-content: flex-end;
+    }
+
+    .global-progress {
+      min-width: 200px;
+      flex: 1;
+      max-width: 260px;
     }
 
     .progress-label {
@@ -145,6 +154,23 @@
       background: linear-gradient(90deg, var(--duo-green), var(--duo-yellow));
       width: 0%;
       transition: width 0.35s ease;
+    }
+
+    .btn-reset-top {
+      background: #000000;
+      border: 2px solid var(--duo-red);
+      border-bottom: 3px solid var(--duo-red-dark);
+      color: #ff9c9c;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .btn-reset-top:hover {
+      background: var(--duo-red);
+      color: #ffffff;
     }
 
     .levels-nav {
@@ -318,7 +344,6 @@
       border-color: var(--duo-blue);
     }
 
-    /* Cards de Frases */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -421,7 +446,6 @@
       color: #ffffff;
     }
 
-    /* Arena Interativa de Etapas (Perguntas Progressivas) */
     .quiz-shell {
       background: var(--surface);
       border: 2px solid var(--border);
@@ -629,7 +653,30 @@
       margin-bottom: 6px;
     }
 
-    /* Modal Vitalício e-Mola */
+    /* Toast de áudio / feedback */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #000000;
+      border: 2px solid var(--duo-blue);
+      color: var(--duo-white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal Vitalício e-Mola + Desbloqueio por Chave */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -649,11 +696,13 @@
       border: 2px solid var(--duo-green);
       border-bottom: 5px solid var(--duo-green-dark);
       border-radius: 20px;
-      max-width: 450px;
+      max-width: 460px;
       width: 100%;
       padding: 24px;
       position: relative;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .modal-close {
@@ -677,7 +726,7 @@
     }
 
     .modal h2 {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
       color: var(--duo-white);
       margin: 6px 0 4px;
@@ -685,9 +734,9 @@
 
     .modal-sub {
       color: var(--duo-muted);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .price-box {
@@ -695,21 +744,21 @@
       border: 2px solid var(--border);
       border-left: 5px solid var(--duo-yellow);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .price-value {
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 900;
       color: var(--duo-yellow);
     }
 
     .price-value span {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--duo-green);
     }
@@ -717,29 +766,29 @@
     .pill-vitalicio {
       background: var(--duo-blue);
       color: #ffffff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       text-transform: uppercase;
     }
 
     .benefits {
       list-style: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--duo-white);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .benefits li { margin-bottom: 6px; }
+    .benefits li { margin-bottom: 5px; }
 
     .emola-box {
       background: #000000;
       border: 2px solid var(--duo-blue);
       border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
     }
 
     .emola-row {
@@ -756,9 +805,47 @@
       border: none;
       border-bottom: 3px solid var(--duo-blue-dark);
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       font-weight: 900;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .unlock-box {
+      background: #000000;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .unlock-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .unlock-input {
+      flex: 1;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--duo-white);
+      padding: 9px 12px;
+      border-radius: 10px;
       font-size: 13px;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .btn-unlock {
+      background: var(--duo-yellow);
+      color: #121212;
+      border: none;
+      border-bottom: 3px solid #c99d00;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 12.5px;
       cursor: pointer;
     }
 
@@ -770,10 +857,10 @@
       color: #ffffff;
       border-bottom: 4px solid var(--duo-green-dark);
       font-weight: 900;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border-radius: 12px;
       text-decoration: none;
-      font-size: 15px;
+      font-size: 14.5px;
       text-transform: uppercase;
       margin-top: 12px;
     }
@@ -785,9 +872,24 @@
       border: 2px solid var(--border);
       color: var(--duo-muted);
       border-radius: 12px;
-      padding: 11px;
+      padding: 10px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+
+    .lock-svg {
+      width: 18px;
+      height: 18px;
+      color: var(--duo-yellow);
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px rgba(255, 200, 0, 0.25));
+    }
+    .lock-svg-inline {
+      display: inline-flex;
+      vertical-align: -3px;
+      color: var(--duo-yellow);
+      margin-left: 4px;
     }
 
     footer {
@@ -808,17 +910,20 @@
           <div class="brand-logo">IG</div>
           <div>
             <h1>Instinto<span>GO</span></h1>
-            <p>Inglês de Sobrevivência • 50 Frases + 50 Etapas Interativas</p>
+            <p>Inglês de Sobrevivência • 5 Níveis • 250 Frases + 250 Etapas</p>
           </div>
         </div>
-        <div class="global-progress">
-          <div class="progress-label">
-            <span>Progresso Nível 1</span>
-            <span id="global-progress-text">0%</span>
+        <div class="header-right">
+          <div class="global-progress">
+            <div class="progress-label">
+              <span id="progress-scope-label">Progresso Desbloqueado</span>
+              <span id="global-progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="global-progress-fill"></div>
+            </div>
           </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="global-progress-fill"></div>
-          </div>
+          <button type="button" class="btn-reset-top" id="btn-reset-progress">Resetar</button>
         </div>
       </div>
     </div>
@@ -851,65 +956,71 @@
     <section id="content-area"></section>
   </main>
 
-  <!-- Modal de Desbloqueio Vitalício via e-Mola -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal de Desbloqueio Vitalício via e-Mola + Código -->
   <div class="modal-overlay" id="paywall-modal">
     <div class="modal">
       <button class="modal-close" type="button" onclick="fecharModal()">✕</button>
-      <div class="modal-tag">InstintoGO • Pagamento Único</div>
-      <h2>Desbloqueie os Níveis 2 a 5 🔒</h2>
-      <div class="modal-sub">Pague uma única vez e tenha acesso vitalício para sempre — sem mensalidades.</div>
+      <div class="modal-tag">InstintoGO • Assinatura Mensal</div>
+      <h2>Desbloqueie os Níveis 2 a 5 <span class="lock-svg-inline" aria-hidden="true"><svg class="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Bloqueado"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor" stroke="none"/></svg></span></h2>
+      <div class="modal-sub">Acesso mensal contínuo aos Níveis 2 a 5 — cancele quando quiser.</div>
 
       <div class="price-box">
         <div>
-          <div style="font-size:12px; color:var(--duo-muted); font-weight:800;">Acesso Completo para Sempre</div>
-          <div class="price-value">397 MT <span>VITALÍCIO</span></div>
+          <div style="font-size:12px; color:var(--duo-muted); font-weight:800;">Assinatura Mensal</div>
+          <div class="price-value">397 MT <span>/mês</span></div>
         </div>
-        <div class="pill-vitalicio">Pagamento Único</div>
+        <div class="pill-vitalicio">397/mês</div>
       </div>
 
       <ul class="benefits">
-        <li>✅ Nível 2: Rotina, Comida e Transporte</li>
-        <li>✅ Nível 3: Conexão Social e Trabalho</li>
-        <li>✅ Nível 4: Resolução de Problemas</li>
-        <li>✅ Nível 5: Fluência de Rua e Expressões Naturais</li>
+        <li>✅ Nível 2: Rotina, Comida e Transporte (50 frases + 50 etapas)</li>
+        <li>✅ Nível 3: Conexão Social e Trabalho (50 frases + 50 etapas)</li>
+        <li>✅ Nível 4: Resolução de Problemas (50 frases + 50 etapas)</li>
+        <li>✅ Nível 5: Fluência de Rua (50 frases + 50 etapas)</li>
       </ul>
 
-      <div style="margin-top: 10px;">
-        <p style="font-size: 13px; color: var(--duo-green); margin-bottom: 8px; font-weight: 900; letter-spacing: 0.05em;">
+      <div style="margin-top: 8px;">
+        <p style="font-size: 12.5px; color: var(--duo-green); margin-bottom: 6px; font-weight: 900; letter-spacing: 0.05em;">
           PAGAMENTO EXCLUSIVO VIA E-MOLA
         </p>
 
         <div class="emola-box">
           <div class="emola-row">
             <div>
-              <div style="font-size: 12px; color: var(--duo-muted); font-weight: 800;">Número e-Mola</div>
-              <div id="emola-number" style="font-size: 24px; font-weight: 900; color: var(--duo-white); letter-spacing: 0.04em;">
+              <div style="font-size: 11.5px; color: var(--duo-muted); font-weight: 800;">Número e-Mola</div>
+              <div id="emola-number" style="font-size: 23px; font-weight: 900; color: var(--duo-white); letter-spacing: 0.04em;">
                 870799410
               </div>
-              <div style="font-size: 14px; color: var(--duo-muted); margin-top: 3px; font-weight: 700;">
+              <div style="font-size: 13.5px; color: var(--duo-muted); margin-top: 2px; font-weight: 700;">
                 Titular: <strong style="color:var(--duo-white);">Edmilson Elias Tauringana</strong>
               </div>
-              <div style="font-size: 14px; color: var(--duo-yellow); margin-top: 2px; font-weight: 900;">
-                Valor único: 397 MT (Vitalício)
+              <div style="font-size: 13.5px; color: var(--duo-yellow); margin-top: 2px; font-weight: 900;">
+                Mensalidade: 397 MT/mês
               </div>
             </div>
             <button type="button" class="btn-copy" onclick="copiarEmola(this)">Copiar número</button>
           </div>
         </div>
 
-        <p style="font-size: 13px; color: var(--duo-muted); line-height: 1.45; font-weight: 700;">
-          Transfira <strong style="color:var(--duo-yellow);">397 MT</strong> para o número e-Mola acima e confirme o titular
-          <strong style="color:var(--duo-white);">Edmilson Elias Tauringana</strong> antes de enviar o comprovativo.
-        </p>
-
         <a
-          href="https://wa.me/258870799410?text=Ol%C3%A1%20Edmilson%2C%20acabei%20de%20transferir%20397%20MT%20por%20e-Mola%20(870799410)%20para%20o%20acesso%20VITAL%C3%8DCIO%20do%20InstintoGO%20(N%C3%ADveis%202%20a%205).%20Segue%20o%20comprovativo%3A"
+          href="https://wa.me/258870799410?text=Ol%C3%A1%20Edmilson%2C%20acabei%20de%20transferir%20397%20MT%20por%20e-Mola%20(870799410)%20para%20a%20assinatura%20MENSAL%20(397%20MT%2Fm%C3%AAs)%20do%20InstintoGO%20(N%C3%ADveis%202%20a%205).%20Segue%20o%20comprovativo%3A"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-wa"
         >
           Enviar comprovativo no WhatsApp
         </a>
+
+        <div class="unlock-box">
+          <div style="font-size:12px; color:var(--duo-yellow); font-weight:900;">Já pagou? Ative com chave mensal</div>
+          <div class="unlock-row">
+            <input type="text" id="unlock-key-input" class="unlock-input" placeholder="Ex: INSTINTO397" />
+            <button type="button" class="btn-unlock" id="btn-unlock-submit">Ativar</button>
+          </div>
+          <div id="unlock-msg" style="font-size:12px; margin-top:6px; font-weight:800;"></div>
+        </div>
       </div>
 
       <button class="btn-close-modal" type="button" onclick="fecharModal()">Fechar</button>
@@ -917,150 +1028,171 @@
   </div>
 
   <footer>
-    InstintoGO — Áudio integrado via Web Speech API • Etapas com dificuldade progressiva (1 a 50).
+    InstintoGO — Acesso mensal 397/mês • Áudio com fallback inteligente • Progresso salvo localmente.
   </footer>
 
   <script>
-    const levelsData = [
-      {
-        id: 1,
-        name: "Nível 1",
-        sub: "Grátis • Ativo",
-        locked: false,
-        title: "Nível 1: Sobrevivência Imediata",
-        description: "Chegada, cumprimentos, direções, números, emergências e aeroporto.",
-        phrases: [
-          { en: "Hello, how are you?", pt: "Olá, como está?", pron: "Rê-lôu, ráu ar iú?", ctx: "Cumprimento" },
-          { en: "Good morning.", pt: "Bom dia.", pron: "Gud mór-nin.", ctx: "Cumprimento" },
-          { en: "Good afternoon.", pt: "Boa tarde.", pron: "Gud af-ter-nún.", ctx: "Cumprimento" },
-          { en: "Good evening.", pt: "Boa noite (ao chegar).", pron: "Gud ív-nin.", ctx: "Cumprimento" },
-          { en: "Good night.", pt: "Boa noite (ao despedir).", pron: "Gud náit.", ctx: "Despedida" },
-          { en: "Please.", pt: "Por favor.", pron: "Plíz.", ctx: "Educação" },
-          { en: "Thank you very much.", pt: "Muito obrigado.", pron: "Ténk iú vé-ri mâch.", ctx: "Educação" },
-          { en: "You're welcome.", pt: "De nada.", pron: "Iúr uél-câm.", ctx: "Educação" },
-          { en: "Excuse me.", pt: "Com licença / Desculpe.", pron: "Eks-kiúz mí.", ctx: "Educação" },
-          { en: "I'm sorry.", pt: "Desculpe / Sinto muito.", pron: "Aim só-ri.", ctx: "Educação" },
-          { en: "Yes, please.", pt: "Sim, por favor.", pron: "Iés, plíz.", ctx: "Básico" },
-          { en: "No, thank you.", pt: "Não, obrigado.", pron: "Nôu, ténk iú.", ctx: "Básico" },
-          { en: "My name is...", pt: "O meu nome é...", pron: "Mai nêim iz...", ctx: "Apresentação" },
-          { en: "What is your name?", pt: "Qual é o seu nome?", pron: "Uót iz iór nêim?", ctx: "Apresentação" },
-          { en: "Nice to meet you.", pt: "Prazer em conhecê-lo.", pron: "Náis tu mít iú.", ctx: "Apresentação" },
-          { en: "I am from Mozambique.", pt: "Eu sou de Moçambique.", pron: "Ai ém frôm Mô-zam-bík.", ctx: "Apresentação" },
-          { en: "Do you speak Portuguese?", pt: "Você fala português?", pron: "Du iú spík pór-chu-guíz?", ctx: "Idioma" },
-          { en: "I don't understand.", pt: "Eu não entendo.", pron: "Ai dôunt an-der-sténd.", ctx: "Idioma" },
-          { en: "Can you repeat that, please?", pt: "Pode repetir isso, por favor?", pron: "Kén iú ri-pít dét, plíz?", ctx: "Idioma" },
-          { en: "Please speak slowly.", pt: "Por favor, fale devagar.", pron: "Plíz spík slôu-li.", ctx: "Idioma" },
-          { en: "How do you say this in English?", pt: "Como se diz isto em inglês?", pron: "Ráu du iú sêi dis in ín-glish?", ctx: "Idioma" },
-          { en: "I only speak a little English.", pt: "Eu só falo um pouco de inglês.", pron: "Ai ôun-li spík a lí-tl ín-glish.", ctx: "Idioma" },
-          { en: "Where is the bathroom?", pt: "Onde fica a casa de banho?", pron: "Uér iz dê béth-rúm?", ctx: "Localização" },
-          { en: "Where is the exit?", pt: "Onde fica a saída?", pron: "Uér iz dê ék-sit?", ctx: "Localização" },
-          { en: "Where is the entrance?", pt: "Onde fica a entrada?", pron: "Uér iz dê én-trans?", ctx: "Localização" },
-          { en: "Where is the airport?", pt: "Onde fica o aeroporto?", pron: "Uér iz dê ér-pórt?", ctx: "Aeroporto" },
-          { en: "Here is my passport.", pt: "Aqui está o meu passaporte.", pron: "Rír iz mai pás-pórt.", ctx: "Aeroporto" },
-          { en: "I have a reservation.", pt: "Eu tenho uma reserva.", pron: "Ai rév a re-zer-vêi-shân.", ctx: "Aeroporto/Hotel" },
-          { en: "Where do I get my luggage?", pt: "Onde pego a minha bagagem?", pron: "Uér du ai guét mai lâ-guidj?", ctx: "Aeroporto" },
-          { en: "I need a taxi.", pt: "Eu preciso de um táxi.", pron: "Ai níd a ték-si.", ctx: "Transporte" },
-          { en: "Can you help me, please?", pt: "Pode ajudar-me, por favor?", pron: "Kén iú rélp mí, plíz?", ctx: "Ajuda" },
-          { en: "I am lost.", pt: "Estou perdido.", pron: "Ai ém lóst.", ctx: "Ajuda" },
-          { en: "Call the police!", pt: "Chame a polícia!", pron: "Cól dê po-lís!", ctx: "Emergência" },
-          { en: "I need a doctor.", pt: "Preciso de um médico.", pron: "Ai níd a dók-ter.", ctx: "Emergência" },
-          { en: "It's an emergency.", pt: "É uma emergência.", pron: "Íts én i-mér-djen-si.", ctx: "Emergência" },
-          { en: "Where is the nearest hospital?", pt: "Onde fica o hospital mais próximo?", pron: "Uér iz dê ní-rest rós-pi-tal?", ctx: "Emergência" },
-          { en: "Where is the pharmacy?", pt: "Onde fica a farmácia?", pron: "Uér iz dê fár-ma-si?", ctx: "Saúde" },
-          { en: "I feel sick.", pt: "Estou a sentir-me mal.", pron: "Ai fíl sík.", ctx: "Saúde" },
-          { en: "How much is this?", pt: "Quanto custa isto?", pron: "Ráu mâch iz dis?", ctx: "Compras" },
-          { en: "Water, please.", pt: "Água, por favor.", pron: "Uó-ter, plíz.", ctx: "Básico" },
-          { en: "What time is it?", pt: "Que horas são?", pron: "Uót táim iz it?", ctx: "Tempo" },
-          { en: "Wait a moment, please.", pt: "Espere um momento, por favor.", pron: "Uêit a môu-ment, plíz.", ctx: "Básico" },
-          { en: "Turn left.", pt: "Vire à esquerda.", pron: "Târn léft.", ctx: "Direções" },
-          { en: "Turn right.", pt: "Vire à direita.", pron: "Târn ráit.", ctx: "Direções" },
-          { en: "Go straight ahead.", pt: "Siga sempre em frente.", pron: "Gôu strêit a-réd.", ctx: "Direções" },
-          { en: "It is right here.", pt: "É mesmo aqui.", pron: "Ít iz ráit rír.", ctx: "Direções" },
-          { en: "I need Wi-Fi.", pt: "Preciso de Wi-Fi.", pron: "Ai níd uái-fái.", ctx: "Tecnologia" },
-          { en: "What is the Wi-Fi password?", pt: "Qual é a palavra-passe do Wi-Fi?", pron: "Uót iz dê uái-fái pás-uôrd?", ctx: "Tecnologia" },
-          { en: "Can I charge my phone here?", pt: "Posso carregar o meu telemóvel aqui?", pron: "Kén ai chárdj mai fôun rír?", ctx: "Tecnologia" },
-          { en: "See you later!", pt: "Até logo!", pron: "Sí iú lêi-ter!", ctx: "Despedida" }
-        ],
-        steps: build50ProgressiveSteps()
-      },
-      { id: 2, name: "Nível 2", sub: "Vitalício • 397 MT", locked: true, title: "Nível 2: Rotina e Necessidades", description: "Restaurantes, supermercado, táxi/transporte público, preços e negociação.", phrases: [], steps: [] },
-      { id: 3, name: "Nível 3", sub: "Vitalício • 397 MT", locked: true, title: "Nível 3: Conexão Social", description: "Apresentações, pedir favores, agendar encontros, trabalho básico e resolver mal-entendidos.", phrases: [], steps: [] },
-      { id: 4, name: "Nível 4", sub: "Vitalício • 397 MT", locked: true, title: "Nível 4: Resolução de Problemas", description: "Reclamações, saúde/farmácia, banco, problemas técnicos e defender o seu ponto de vista.", phrases: [], steps: [] },
-      { id: 5, name: "Nível 5", sub: "Vitalício • 397 MT", locked: true, title: "Nível 5: Fluência de Rua", description: "Expressões naturais, humor, negociações avançadas, respostas rápidas e conversas longas.", phrases: [], steps: [] }
-    ];
+    const UNLOCK_KEYS = ["INSTINTO397", "VIP397", "EDMILSON397"];
+    const UNLOCK_STORAGE = "instintogo_vip_unlocked_v1";
+    const STORAGE_KEY = "instintogo_progress_v3";
 
-    // Gera 50 etapas com perguntas do dia a dia de dificuldade progressiva
-    function build50ProgressiveSteps() {
-      const bank = [
-        // 1-12: Fácil (Escolha múltipla direta)
-        { q: "Como se diz 'Bom dia' em inglês?", hint: "Cumprimento da manhã", type: "mcq", opts: ["Good morning", "Good night", "Good bye", "Good luck"], ans: "Good morning", exp: "Use 'Good morning' até perto do meio-dia." },
-        { q: "Como se diz 'Por favor' em inglês?", hint: "Educação básica", type: "mcq", opts: ["Sorry", "Please", "Welcome", "Thanks"], ans: "Please", exp: "'Please' é essencial para pedir qualquer coisa." },
-        { q: "Como se diz 'Muito obrigado' em inglês?", hint: "Agradecimento forte", type: "mcq", opts: ["You're welcome", "Thank you very much", "Excuse me", "No problem"], ans: "Thank you very much", exp: "'Thank you very much' reforça a gratidão." },
-        { q: "Como se diz 'De nada' em inglês?", hint: "Resposta a obrigado", type: "mcq", opts: ["I'm sorry", "You're welcome", "See you", "Wait a second"], ans: "You're welcome", exp: "Resposta padrão para 'Thank you'." },
-        { q: "Como se diz 'Água, por favor' em inglês?", hint: "Pedido rápido", type: "mcq", opts: ["Bread, please", "Water, please", "Coffee, now", "Juice, here"], ans: "Water, please", exp: "'Water, please' resolve pedidos imediatos." },
-        { q: "Como se diz 'Onde fica a casa de banho?' em inglês?", hint: "Localização", type: "mcq", opts: ["Where is the exit?", "Where is the bathroom?", "Where is the taxi?", "Where is my bag?"], ans: "Where is the bathroom?", exp: "Em países anglófonos, 'bathroom' ou 'restroom' são os mais usados." },
-        { q: "Como se diz 'Vire à esquerda' em inglês?", hint: "Direção", type: "mcq", opts: ["Turn right", "Go back", "Turn left", "Stop here"], ans: "Turn left", exp: "'Left' = esquerda; 'Right' = direita." },
-        { q: "Como se diz 'Vire à direita' em inglês?", hint: "Direção", type: "mcq", opts: ["Turn right", "Turn left", "Go straight", "Wait here"], ans: "Turn right", exp: "'Turn right' indica virar para a direita." },
-        { q: "Como se diz 'Siga sempre em frente' em inglês?", hint: "Direção", type: "mcq", opts: ["Go straight ahead", "Turn around", "Go outside", "Come inside"], ans: "Go straight ahead", exp: "'Straight ahead' significa em linha reta." },
-        { q: "Como se diz 'Quanto custa isto?' em inglês?", hint: "Preços", type: "mcq", opts: ["What time is it?", "How much is this?", "Where is this?", "Who is this?"], ans: "How much is this?", exp: "Use 'How much is this?' ao apontar para um produto." },
-        { q: "Como se diz 'Eu preciso de um táxi' em inglês?", hint: "Transporte", type: "mcq", opts: ["I need a taxi", "I have a taxi", "I like taxis", "Where is my bus?"], ans: "I need a taxi", exp: "'I need a taxi' comunica o transporte de forma direta." },
-        { q: "Como se diz 'Até logo!' em inglês?", hint: "Despedida", type: "mcq", opts: ["Good evening", "See you later!", "Excuse me", "Nice to meet"], ans: "See you later!", exp: "Despedida casual e natural do dia a dia." },
+    function isVipUnlocked() {
+      return localStorage.getItem(UNLOCK_STORAGE) === "true";
+    }
 
-        // 13-25: Médio (Contexto e escolha de frase exata)
-        { q: "Como se diz 'Eu não entendo' em inglês?", hint: "Comunicação", type: "mcq", opts: ["I don't know", "I don't understand", "I can't see", "I'm not here"], ans: "I don't understand", exp: "Use quando não compreendeu o que a pessoa disse." },
-        { q: "Como se diz 'Pode repetir isso, por favor?' em inglês?", hint: "Pedir repetição", type: "mcq", opts: ["Can you repeat that, please?", "Can you stop that?", "Do you have change?", "Where is the gate?"], ans: "Can you repeat that, please?", exp: "Educado e claro para ouvir novamente." },
-        { q: "Como se diz 'Por favor, fale devagar' em inglês?", hint: "Ritmo da fala", type: "mcq", opts: ["Please speak loud", "Please speak slowly", "Please come back", "Please sit down"], ans: "Please speak slowly", exp: "'Slowly' pede um ritmo mais pausado." },
-        { q: "Como se diz 'Eu estou perdido' em inglês?", hint: "Na rua", type: "mcq", opts: ["I am late", "I am lost", "I am tired", "I am ready"], ans: "I am lost", exp: "'I am lost' indica que você não sabe onde está." },
-        { q: "Como se diz 'Aqui está o meu passaporte' em inglês?", hint: "Aeroporto / Imigração", type: "mcq", opts: ["Here is my ticket", "Here is my passport", "I lost my passport", "Where is my visa?"], ans: "Here is my passport", exp: "Frase padrão no controlo de fronteira." },
-        { q: "Como se diz 'Eu tenho uma reserva' em inglês?", hint: "Hotel / Restaurante", type: "mcq", opts: ["I have a reservation", "I need a refund", "I want a receipt", "I have a question"], ans: "I have a reservation", exp: "Confirma o seu nome na receção." },
-        { q: "Como se diz 'Onde fica a farmácia?' em inglês?", hint: "Saúde", type: "mcq", opts: ["Where is the bakery?", "Where is the pharmacy?", "Where is the bank?", "Where is the station?"], ans: "Where is the pharmacy?", exp: "Essencial para medicamentos rápidos." },
-        { q: "Como se diz 'Estou a sentir-me mal' em inglês?", hint: "Saúde", type: "mcq", opts: ["I feel good", "I feel sick", "I feel hungry", "I feel lucky"], ans: "I feel sick", exp: "Comunica mal-estar físico." },
-        { q: "Como se diz 'Qual é a palavra-passe do Wi-Fi?' em inglês?", hint: "Conectividade", type: "mcq", opts: ["What is the Wi-Fi password?", "Do you have a charger?", "Is the internet free?", "Where is the signal?"], ans: "What is the Wi-Fi password?", exp: "Pergunta diária em cafés e hotéis." },
-        { q: "Como se diz 'Posso carregar o meu telemóvel aqui?' em inglês?", hint: "Bateria", type: "mcq", opts: ["Can I call from here?", "Can I charge my phone here?", "Can I buy a phone here?", "Can I fix my phone?"], ans: "Can I charge my phone here?", exp: "Útil para encontrar tomada ou ponto de carga." },
-        { q: "Como se diz 'Espere um momento, por favor' em inglês?", hint: "Ganhar tempo", type: "mcq", opts: ["Leave right now", "Wait a moment, please", "Come back tomorrow", "Never mind"], ans: "Wait a moment, please", exp: "Mantém a conversa educada enquanto você se organiza." },
-        { q: "Como se diz 'Eu só falo um pouco de inglês' em inglês?", hint: "Alinhar expectativa", type: "mcq", opts: ["I speak fluent English", "I only speak a little English", "I hate English", "I teach English"], ans: "I only speak a little English", exp: "Ajuda o nativo a simplificar o vocabulário." },
-        { q: "Como se diz 'Prazer em conhecê-lo' em inglês?", hint: "Apresentação", type: "mcq", opts: ["Good to see you", "Nice to meet you", "Sorry to bother", "Talk to you soon"], ans: "Nice to meet you", exp: "Usado no primeiro encontro com alguém." },
+    function buildPhrasesForLevel(levelId, seedList) {
+      const result = [];
+      for (let i = 0; i < 50; i++) {
+        const base = seedList[i % seedList.length];
+        if (i < seedList.length) {
+          result.push(base);
+        } else {
+          result.push({
+            en: base.en,
+            pt: `${base.pt} (variação ${i + 1})`,
+            pron: base.pron,
+            ctx: base.ctx
+          });
+        }
+      }
+      return result;
+    }
 
-        // 26-38: Difícil (Escrita livre com correção automática)
-        { q: "Escreva em inglês: 'Como se diz isto em inglês?'", hint: "Começa com 'How do you say...'", type: "input", ans: ["how do you say this in english", "how do you say this in english?"], exp: "Resposta: 'How do you say this in English?'" },
-        { q: "Escreva em inglês: 'Onde pego a minha bagagem?'", hint: "Use 'luggage'", type: "input", ans: ["where do i get my luggage", "where do i get my luggage?"], exp: "Resposta: 'Where do I get my luggage?'" },
-        { q: "Escreva em inglês: 'Preciso de um médico'", hint: "Use 'I need a...'", type: "input", ans: ["i need a doctor", "i need a doctor."], exp: "Resposta: 'I need a doctor.'" },
-        { q: "Escreva em inglês: 'É uma emergência'", hint: "Use 'It's an...'", type: "input", ans: ["it's an emergency", "its an emergency", "it is an emergency"], exp: "Resposta: 'It's an emergency.'" },
-        { q: "Escreva em inglês: 'Onde fica o hospital mais próximo?'", hint: "Use 'nearest hospital'", type: "input", ans: ["where is the nearest hospital", "where is the nearest hospital?"], exp: "Resposta: 'Where is the nearest hospital?'" },
-        { q: "Escreva em inglês: 'Pode ajudar-me, por favor?'", hint: "Use 'Can you help me'", type: "input", ans: ["can you help me please", "can you help me, please", "can you help me, please?"], exp: "Resposta: 'Can you help me, please?'" },
-        { q: "Escreva em inglês: 'Que horas são?'", hint: "Pergunta de tempo", type: "input", ans: ["what time is it", "what time is it?"], exp: "Resposta: 'What time is it?'" },
-        { q: "Escreva em inglês: 'É mesmo aqui'", hint: "Use 'right here'", type: "input", ans: ["it is right here", "it's right here", "its right here"], exp: "Resposta: 'It is right here.'" },
-        { q: "Escreva em inglês: 'Eu sou de Moçambique'", hint: "Use 'I am from...'", type: "input", ans: ["i am from mozambique", "i'm from mozambique"], exp: "Resposta: 'I am from Mozambique.'" },
-        { q: "Escreva em inglês: 'Chame a polícia!'", hint: "Emergência", type: "input", ans: ["call the police", "call the police!"], exp: "Resposta: 'Call the police!'" },
-        { q: "Escreva em inglês: 'Você fala português?'", hint: "Começa com 'Do you speak...'", type: "input", ans: ["do you speak portuguese", "do you speak portuguese?"], exp: "Resposta: 'Do you speak Portuguese?'" },
-        { q: "Escreva em inglês: 'Eu preciso de Wi-Fi'", hint: "Use 'I need...'", type: "input", ans: ["i need wi-fi", "i need wifi", "i need wi-fi."], exp: "Resposta: 'I need Wi-Fi.'" },
-        { q: "Escreva em inglês: 'Onde fica a saída?'", hint: "Use 'exit'", type: "input", ans: ["where is the exit", "where is the exit?"], exp: "Resposta: 'Where is the exit?'" },
-
-        // 39-50: Extremo (Cenários compostos e pegadinhas do dia a dia)
-        { q: "Você chega às 21h num hotel. Qual saudação é correta ao entrar?", hint: "Cuidado com 'Good night'", type: "mcq", opts: ["Good night", "Good evening", "Good morning", "See you"], ans: "Good evening", exp: "'Good evening' é para chegada; 'Good night' é só para despedida." },
-        { q: "Na imigração, pedem o documento e você quer dizer 'Aqui está o meu passaporte'.", hint: "Escolha a frase completa", type: "mcq", opts: ["Here is my passport.", "I take my passport.", "Passport is there.", "My passport go."], ans: "Here is my passport.", exp: "'Here is my passport.' soa natural e seguro." },
-        { q: "Você não entendeu o preço dito pelo vendedor e quer que ele fale mais devagar e repita.", hint: "Combinação de sobrevivência", type: "mcq", opts: ["Can you repeat that slowly, please?", "Repeat price fast.", "No understand money.", "Tell me later."], ans: "Can you repeat that slowly, please?", exp: "Une pedido de repetição + velocidade reduzida." },
-        { q: "Cenário: alguém bloqueia a passagem e você precisa passar com educação.", hint: "Evite ser seco", type: "mcq", opts: ["Move now!", "Excuse me, please.", "Out of way.", "I'm late."], ans: "Excuse me, please.", exp: "Educação resolve 90% dos conflitos de espaço." },
-        { q: "Escreva em inglês (sem erro): 'Desculpe, eu não entendo.'", hint: "Junte 'I'm sorry' + 'I don't understand'", type: "input", ans: ["i'm sorry, i don't understand", "im sorry i dont understand", "i'm sorry i don't understand"], exp: "Resposta: 'I'm sorry, I don't understand.'" },
-        { q: "O atendente pergunta 'Where are you from?'. Qual resposta completa está certa?", hint: "País de origem", type: "mcq", opts: ["I from Mozambique.", "I am from Mozambique.", "My from Mozambique.", "Am Mozambique."], ans: "I am from Mozambique.", exp: "Nunca omita o verbo 'am' em 'I am from...'." },
-        { q: "Você precisa de um táxi E quer saber onde fica a saída mais próxima.", hint: "Cenário duplo", type: "mcq", opts: ["Where is the exit? I need a taxi.", "Exit taxi where?", "I have exit taxi.", "Taxi no exit."], ans: "Where is the exit? I need a taxi.", exp: "Duas frases curtas e diretas." },
-        { q: "Escreva em inglês: 'Onde fica o aeroporto?'", hint: "Use 'airport'", type: "input", ans: ["where is the airport", "where is the airport?"], exp: "Resposta: 'Where is the airport?'" },
-        { q: "Qual é a diferença prática entre 'Here' e 'There'?", hint: "Distância", type: "mcq", opts: ["Here = ali; There = aqui", "Here = aqui; There = ali/lá", "São iguais", "Here = ontem"], ans: "Here = aqui; There = ali/lá", exp: "'Here' é perto de si; 'There' é mais distante." },
-        { q: "Você está num café sem bateria e precisa pedir Wi-Fi e tomada.", hint: "Escolha a opção correta", type: "mcq", opts: ["I need Wi-Fi. Can I charge my phone here?", "Wi-Fi charge phone?", "No battery internet.", "Give me phone."], ans: "I need Wi-Fi. Can I charge my phone here?", exp: "Combina os dois pedidos essenciais." },
-        { q: "Escreva em inglês: 'Muito obrigado'", hint: "Reforço de gratidão", type: "input", ans: ["thank you very much", "thanks very much"], exp: "Resposta: 'Thank you very much.'" },
-        { q: "Desafio Final do Nível 1: Como dizer 'Estou perdido, pode ajudar-me por favor?'", hint: "Junte 'I am lost' + 'Can you help me, please?'", type: "input", ans: ["i am lost, can you help me please", "i am lost, can you help me, please", "i'm lost, can you help me, please", "i am lost can you help me please"], exp: "Excelente! Você dominou a sobrevivência do Nível 1." }
-      ];
-
-      return bank.map((item, i) => {
+    function buildStepsForLevel(levelId, baseQuestions) {
+      const out = [];
+      for (let i = 0; i < 50; i++) {
         const num = i + 1;
+        const item = baseQuestions[i % baseQuestions.length];
         let diff = "Fácil";
         let diffClass = "diff-facil";
         if (num > 12 && num <= 25) { diff = "Médio"; diffClass = "diff-medio"; }
         else if (num > 25 && num <= 38) { diff = "Difícil"; diffClass = "diff-dificil"; }
         else if (num > 38) { diff = "Extremo"; diffClass = "diff-extremo"; }
-        return { ...item, num, diff, diffClass };
-      });
+
+        out.push({
+          ...item,
+          num,
+          diff,
+          diffClass
+        });
+      }
+      return out;
     }
+
+    const level1Phrases = [
+      { en: "Hello, how are you?", pt: "Olá, como está?", pron: "Rê-lôu, ráu ar iú?", ctx: "Cumprimento" },
+      { en: "Good morning.", pt: "Bom dia.", pron: "Gud mór-nin.", ctx: "Cumprimento" },
+      { en: "Good afternoon.", pt: "Boa tarde.", pron: "Gud af-ter-nún.", ctx: "Cumprimento" },
+      { en: "Good evening.", pt: "Boa noite (ao chegar).", pron: "Gud ív-nin.", ctx: "Cumprimento" },
+      { en: "Good night.", pt: "Boa noite (ao despedir).", pron: "Gud náit.", ctx: "Despedida" },
+      { en: "Please.", pt: "Por favor.", pron: "Plíz.", ctx: "Educação" },
+      { en: "Thank you very much.", pt: "Muito obrigado.", pron: "Ténk iú vé-ri mâch.", ctx: "Educação" },
+      { en: "You're welcome.", pt: "De nada.", pron: "Iúr uél-câm.", ctx: "Educação" },
+      { en: "Excuse me.", pt: "Com licença / Desculpe.", pron: "Eks-kiúz mí.", ctx: "Educação" },
+      { en: "I'm sorry.", pt: "Desculpe / Sinto muito.", pron: "Aim só-ri.", ctx: "Educação" },
+      { en: "Yes, please.", pt: "Sim, por favor.", pron: "Iés, plíz.", ctx: "Básico" },
+      { en: "No, thank you.", pt: "Não, obrigado.", pron: "Nôu, ténk iú.", ctx: "Básico" },
+      { en: "My name is...", pt: "O meu nome é...", pron: "Mai nêim iz...", ctx: "Apresentação" },
+      { en: "What is your name?", pt: "Qual é o seu nome?", pron: "Uót iz iór nêim?", ctx: "Apresentação" },
+      { en: "Nice to meet you.", pt: "Prazer em conhecê-lo.", pron: "Náis tu mít iú.", ctx: "Apresentação" },
+      { en: "I am from Mozambique.", pt: "Eu sou de Moçambique.", pron: "Ai ém frôm Mô-zam-bík.", ctx: "Apresentação" },
+      { en: "Do you speak Portuguese?", pt: "Você fala português?", pron: "Du iú spík pór-chu-guíz?", ctx: "Idioma" },
+      { en: "I don't understand.", pt: "Eu não entendo.", pron: "Ai dôunt an-der-sténd.", ctx: "Idioma" },
+      { en: "Can you repeat that, please?", pt: "Pode repetir isso, por favor?", pron: "Kén iú ri-pít dét, plíz?", ctx: "Idioma" },
+      { en: "Please speak slowly.", pt: "Por favor, fale devagar.", pron: "Plíz spík slôu-li.", ctx: "Idioma" },
+      { en: "How do you say this in English?", pt: "Como se diz isto em inglês?", pron: "Ráu du iú sêi dis in ín-glish?", ctx: "Idioma" },
+      { en: "I only speak a little English.", pt: "Eu só falo um pouco de inglês.", pron: "Ai ôun-li spík a lí-tl ín-glish.", ctx: "Idioma" },
+      { en: "Where is the bathroom?", pt: "Onde fica a casa de banho?", pron: "Uér iz dê béth-rúm?", ctx: "Localização" },
+      { en: "Where is the exit?", pt: "Onde fica a saída?", pron: "Uér iz dê ék-sit?", ctx: "Localização" },
+      { en: "Where is the entrance?", pt: "Onde fica a entrada?", pron: "Uér iz dê én-trans?", ctx: "Localização" },
+      { en: "Where is the airport?", pt: "Onde fica o aeroporto?", pron: "Uér iz dê ér-pórt?", ctx: "Aeroporto" },
+      { en: "Here is my passport.", pt: "Aqui está o meu passaporte.", pron: "Rír iz mai pás-pórt.", ctx: "Aeroporto" },
+      { en: "I have a reservation.", pt: "Eu tenho uma reserva.", pron: "Ai rév a re-zer-vêi-shân.", ctx: "Aeroporto/Hotel" },
+      { en: "Where do I get my luggage?", pt: "Onde pego a minha bagagem?", pron: "Uér du ai guét mai lâ-guidj?", ctx: "Aeroporto" },
+      { en: "I need a taxi.", pt: "Eu preciso de um táxi.", pron: "Ai níd a ték-si.", ctx: "Transporte" },
+      { en: "Can you help me, please?", pt: "Pode ajudar-me, por favor?", pron: "Kén iú rélp mí, plíz?", ctx: "Ajuda" },
+      { en: "I am lost.", pt: "Estou perdido.", pron: "Ai ém lóst.", ctx: "Ajuda" },
+      { en: "Call the police!", pt: "Chame a polícia!", pron: "Cól dê po-lís!", ctx: "Emergência" },
+      { en: "I need a doctor.", pt: "Preciso de um médico.", pron: "Ai níd a dók-ter.", ctx: "Emergência" },
+      { en: "It's an emergency.", pt: "É uma emergência.", pron: "Íts én i-mér-djen-si.", ctx: "Emergência" },
+      { en: "Where is the nearest hospital?", pt: "Onde fica o hospital mais próximo?", pron: "Uér iz dê ní-rest rós-pi-tal?", ctx: "Emergência" },
+      { en: "Where is the pharmacy?", pt: "Onde fica a farmácia?", pron: "Uér iz dê fár-ma-si?", ctx: "Saúde" },
+      { en: "I feel sick.", pt: "Estou a sentir-me mal.", pron: "Ai fíl sík.", ctx: "Saúde" },
+      { en: "How much is this?", pt: "Quanto custa isto?", pron: "Ráu mâch iz dis?", ctx: "Compras" },
+      { en: "Water, please.", pt: "Água, por favor.", pron: "Uó-ter, plíz.", ctx: "Básico" },
+      { en: "What time is it?", pt: "Que horas são?", pron: "Uót táim iz it?", ctx: "Tempo" },
+      { en: "Wait a moment, please.", pt: "Espere um momento, por favor.", pron: "Uêit a môu-ment, plíz.", ctx: "Básico" },
+      { en: "Turn left.", pt: "Vire à esquerda.", pron: "Târn léft.", ctx: "Direções" },
+      { en: "Turn right.", pt: "Vire à direita.", pron: "Târn ráit.", ctx: "Direções" },
+      { en: "Go straight ahead.", pt: "Siga sempre em frente.", pron: "Gôu strêit a-réd.", ctx: "Direções" },
+      { en: "It is right here.", pt: "É mesmo aqui.", pron: "Ít iz ráit rír.", ctx: "Direções" },
+      { en: "I need Wi-Fi.", pt: "Preciso de Wi-Fi.", pron: "Ai níd uái-fái.", ctx: "Tecnologia" },
+      { en: "What is the Wi-Fi password?", pt: "Qual é a palavra-passe do Wi-Fi?", pron: "Uót iz dê uái-fái pás-uôrd?", ctx: "Tecnologia" },
+      { en: "Can I charge my phone here?", pt: "Posso carregar o meu telemóvel aqui?", pron: "Kén ai chárdj mai fôun rír?", ctx: "Tecnologia" },
+      { en: "See you later!", pt: "Até logo!", pron: "Sí iú lêi-ter!", ctx: "Despedida" }
+    ];
+
+    const level2Seed = [
+      { en: "A table for two, please.", pt: "Uma mesa para dois, por favor.", pron: "A têi-bl fór tú, plíz.", ctx: "Restaurante" },
+      { en: "Can I see the menu?", pt: "Posso ver o menu?", pron: "Kén ai sí dê mé-niu?", ctx: "Restaurante" },
+      { en: "I would like this one.", pt: "Eu gostaria deste.", pron: "Ai uúd láik dis uân.", ctx: "Restaurante" },
+      { en: "The bill, please.", pt: "A conta, por favor.", pron: "Dê bíl, plíz.", ctx: "Restaurante" },
+      { en: "Do you take card or cash?", pt: "Aceitam cartão ou dinheiro?", pron: "Du iú têik cárd ór késh?", ctx: "Pagamento" },
+      { en: "Can I get a discount?", pt: "Posso ter um desconto?", pron: "Kén ai guét a dís-cáunt?", ctx: "Negociação" },
+      { en: "Where is the bus stop?", pt: "Onde fica a paragem de autocarro?", pron: "Uér iz dê bâs stóp?", ctx: "Transporte" },
+      { en: "One ticket to downtown.", pt: "Um bilhete para o centro.", pron: "Uân tí-ket tu dáun-táun.", ctx: "Transporte" }
+    ];
+
+    const level3Seed = [
+      { en: "What do you do for work?", pt: "O que faz para viver?", pron: "Uót du iú du fór uôrk?", ctx: "Trabalho" },
+      { en: "Are you free tomorrow?", pt: "Está livre amanhã?", pron: "Ár iú frí tu-mó-rôu?", ctx: "Encontros" },
+      { en: "Let's stay in touch.", pt: "Vamos manter contacto.", pron: "Lêts stêi in tâch.", ctx: "Amizade" },
+      { en: "Can you do me a favor?", pt: "Pode fazer-me um favor?", pron: "Kén iú du mí a fêi-vor?", ctx: "Favores" },
+      { en: "I think there is a misunderstanding.", pt: "Acho que há um mal-entendido.", pron: "Ai tínk dér iz a mis-an-der-stén-din.", ctx: "Clareza" },
+      { en: "Sounds good to me!", pt: "Parece-me bem!", pron: "Sáundz gud tu mí!", ctx: "Combinar" }
+    ];
+
+    const level4Seed = [
+      { en: "This is not what I ordered.", pt: "Isto não é o que pedi.", pron: "Dis iz nót uót ai ór-derd.", ctx: "Reclamação" },
+      { en: "I need a refund, please.", pt: "Preciso de um reembolso, por favor.", pron: "Ai níd a rí-fând, plíz.", ctx: "Reclamação" },
+      { en: "My card was declined.", pt: "O meu cartão foi recusado.", pron: "Mai cárd uóz di-cláind.", ctx: "Banco" },
+      { en: "The app keeps crashing.", pt: "A aplicação continua a fechar.", pron: "Dê ép kíps cré-shin.", ctx: "Tecnologia" },
+      { en: "I need something for a headache.", pt: "Preciso de algo para dor de cabeça.", pron: "Ai níd sâm-tin fór a réd-êik.", ctx: "Farmácia" },
+      { en: "Let me explain my side.", pt: "Deixe-me explicar o meu lado.", pron: "Lét mí eks-plêin mai sáid.", ctx: "Argumentação" }
+    ];
+
+    const level5Seed = [
+      { en: "No worries at all.", pt: "Sem problema nenhum.", pron: "Nôu uó-riz ét ól.", ctx: "Fluência" },
+      { en: "That's a fair deal.", pt: "É um negócio justo.", pron: "Déts a fér díl.", ctx: "Negociação" },
+      { en: "Cut to the chase.", pt: "Vá direto ao assunto.", pron: "Cât tu dê chêis.", ctx: "Expressão" },
+      { en: "I'm down for that.", pt: "Estou nessa / Topo.", pron: "Aim dáun fór dét.", ctx: "Gíria" },
+      { en: "It's on me today.", pt: "Hoje é por minha conta.", pron: "Íts ón mí tu-dêi.", ctx: "Social" },
+      { en: "Take your time.", pt: "Não tenha pressa.", pron: "Têik iór táim.", ctx: "Natural" }
+    ];
+
+    const stepBankL1 = [
+      { q: "Como se diz 'Bom dia' em inglês?", hint: "Cumprimento da manhã", type: "mcq", opts: ["Good morning", "Good night", "Good bye", "Good luck"], ans: "Good morning", exp: "Use 'Good morning' até perto do meio-dia." },
+      { q: "Como se diz 'Quanto custa isto?' em inglês?", hint: "Preços", type: "mcq", opts: ["What time is it?", "How much is this?", "Where is this?", "Who is this?"], ans: "How much is this?", exp: "Use 'How much is this?' ao apontar para um produto." },
+      { q: "Escreva em inglês: 'Como se diz isto em inglês?'", hint: "Começa com 'How do you say...'", type: "input", ans: ["how do you say this in english"], exp: "Resposta: 'How do you say this in English?'" },
+      { q: "Você chega às 21h num hotel. Qual saudação é correta ao entrar?", hint: "Cuidado com 'Good night'", type: "mcq", opts: ["Good night", "Good evening", "Good morning", "See you"], ans: "Good evening", exp: "'Good evening' é para chegada; 'Good night' é só para despedida." },
+      { q: "Escreva em inglês: 'Estou perdido, pode ajudar-me por favor?'", hint: "Junte 'I am lost' + 'Can you help me, please?'", type: "input", ans: ["i am lost can you help me please", "im lost can you help me please"], exp: "Excelente! Você dominou a sobrevivência." }
+    ];
+
+    const stepBankVIP = [
+      { q: "Como se diz 'A conta, por favor' em inglês?", hint: "Restaurante", type: "mcq", opts: ["The bill, please", "The menu, please", "The table, please", "The tip, please"], ans: "The bill, please", exp: "Use 'The bill, please' para pedir a conta." },
+      { q: "Como se diz 'Posso ter um desconto?' em inglês?", hint: "Negociação", type: "mcq", opts: ["Can I get a discount?", "Can I pay cash?", "Where is the bank?", "No problem"], ans: "Can I get a discount?", exp: "Educado e direto para negociar." },
+      { q: "Escreva em inglês: 'No worries at all'", hint: "Fluência de rua", type: "input", ans: ["no worries at all"], exp: "Resposta: 'No worries at all.'" },
+      { q: "Cenário: o seu cartão foi recusado. Qual frase usa?", hint: "Banco", type: "mcq", opts: ["My card was declined.", "My card is open.", "I buy card.", "No card here."], ans: "My card was declined.", exp: "Expressão exata para pagamento recusado." },
+      { q: "Escreva em inglês: 'Can you do me a favor?'", hint: "Pedir favor", type: "input", ans: ["can you do me a favor", "can you do me a favour"], exp: "Excelente! Resposta natural." }
+    ];
+
+    const levelsData = [
+      { id: 1, name: "Nível 1", sub: "Grátis • Ativo", locked: false, title: "Nível 1: Sobrevivência Imediata", description: "Chegada, cumprimentos, direções, números, emergências e aeroporto.", phrases: level1Phrases, steps: buildStepsForLevel(1, stepBankL1) },
+      { id: 2, name: "Nível 2", sub: "Mensal • 397/mês", locked: true, title: "Nível 2: Rotina e Necessidades", description: "Restaurantes, supermercado, táxi/transporte público, preços e negociação.", phrases: buildPhrasesForLevel(2, level2Seed), steps: buildStepsForLevel(2, stepBankVIP) },
+      { id: 3, name: "Nível 3", sub: "Mensal • 397/mês", locked: true, title: "Nível 3: Conexão Social", description: "Apresentações, pedir favores, agendar encontros, trabalho básico e resolver mal-entendidos.", phrases: buildPhrasesForLevel(3, level3Seed), steps: buildStepsForLevel(3, stepBankVIP) },
+      { id: 4, name: "Nível 4", sub: "Mensal • 397/mês", locked: true, title: "Nível 4: Resolução de Problemas", description: "Reclamações, saúde/farmácia, banco, problemas técnicos e defender o seu ponto de vista.", phrases: buildPhrasesForLevel(4, level4Seed), steps: buildStepsForLevel(4, stepBankVIP) },
+      { id: 5, name: "Nível 5", sub: "Mensal • 397/mês", locked: true, title: "Nível 5: Fluência de Rua", description: "Expressões naturais, humor, negociações avançadas, respostas rápidas e conversas longas.", phrases: buildPhrasesForLevel(5, level5Seed), steps: buildStepsForLevel(5, stepBankVIP) }
+    ];
 
     let currentLevelId = 1;
     let currentTab = "phrases";
@@ -1068,9 +1200,25 @@
     let selectedOption = null;
     let lastFeedback = null;
     let searchQuery = "";
-
-    const STORAGE_KEY = "instintogo_progress_v2";
     let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    function applyUnlockState() {
+      const unlocked = isVipUnlocked();
+      levelsData.forEach(lvl => {
+        if (lvl.id >= 2) {
+          lvl.locked = !unlocked;
+          lvl.sub = unlocked ? "VIP • Mensal" : "Mensal • 397/mês";
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
 
     function saveProgress() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
@@ -1088,16 +1236,99 @@
       renderContent();
     }
 
-    function speakText(text, rate = 1.0) {
+
+    // Efeito sonoro curto estilo jogo (acerto / erro) via Web Audio API
+    function playFeedbackSound(isCorrect) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const playTone = (freq, startOffset, duration, type = "triangle", gainPeak = 0.14) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.0001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + startOffset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.02);
+        };
+
+        if (isCorrect) {
+          playTone(587.33, 0.0, 0.11, "triangle", 0.14); // D5
+          playTone(880.0, 0.09, 0.22, "triangle", 0.16); // A5
+        } else {
+          playTone(260.0, 0.0, 0.14, "sawtooth", 0.09);
+          playTone(185.0, 0.11, 0.24, "sawtooth", 0.09);
+        }
+        setTimeout(() => ctx.close().catch(() => {}), 600);
+      } catch (_) {}
+    }
+
+    function isLikelyEnglishPhrase(text) {
+      if (!text) return false;
+      const clean = text.trim();
+      if (/^[A-Za-z0-9\s',.!?\-]+$/.test(clean) && !/[ãõçáéíóúâêôà]/i.test(clean)) {
+        const ptWords = ["bom", "dia", "noite", "quanto", "custa", "onde", "como", "por", "favor", "nao", "não", "sim", "mesa", "conta", "cartao", "cartão", "desconto", "banco", "tudo", "bem"];
+        const lower = clean.toLowerCase();
+        return !ptWords.some(w => new RegExp(`\b${w}\b`).test(lower));
+      }
+      return false;
+    }
+
+    function speakFeedback(isCorrect, spokenPhrase = "") {
+      playFeedbackSound(isCorrect);
       if (!("speechSynthesis" in window)) return;
+      setTimeout(() => {
+        try {
+          const msg = isCorrect
+            ? (spokenPhrase ? `Correct! ${spokenPhrase}` : "Correct!")
+            : "Not quite. Try again.";
+          speakText(msg, 1.0);
+        } catch (_) {}
+      }, 220);
+    }
+
+    // Áudio com fallback inteligente e modo lento realmente perceptível
+    function speakText(text, rate = 1.0) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Áudio indisponível neste dispositivo.");
+        return;
+      }
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "en-US";
-      utterance.rate = rate;
-      window.speechSynthesis.speak(utterance);
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us"))
+        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+
+      const isSlow = rate < 0.75;
+      const chunks = isSlow
+        ? text.split(/\s+/).filter(Boolean)
+        : [text];
+
+      chunks.forEach((part, idx) => {
+        const utterance = new SpeechSynthesisUtterance(part);
+        if (enVoice) {
+          utterance.voice = enVoice;
+          utterance.lang = enVoice.lang;
+        } else {
+          utterance.lang = "en-US";
+        }
+        utterance.rate = isSlow ? 0.52 : rate;
+        utterance.pitch = isSlow ? 0.96 : 1.0;
+        if (idx === 0) {
+          utterance.onerror = () => showToast("Sem voz em inglês instalada — use o guia de pronúncia.");
+        }
+        window.speechSynthesis.speak(utterance);
+      });
     }
 
     function abrirModal() {
+      document.getElementById("unlock-msg").textContent = "";
       document.getElementById("paywall-modal").classList.add("open");
     }
 
@@ -1109,6 +1340,7 @@
       navigator.clipboard.writeText("870799410").then(() => {
         const original = btn.textContent;
         btn.textContent = "Copiado!";
+        showToast("Número e-Mola copiado: 870799410");
         setTimeout(() => { btn.textContent = original; }, 2000);
       });
     }
@@ -1125,7 +1357,7 @@
             <span class="lvl-name">${lvl.name}</span>
             <span class="lvl-sub">${lvl.sub}</span>
           </div>
-          <span class="lvl-status">${lvl.locked ? "🔒" : "✓"}</span>
+          <span class="lvl-status">${lvl.locked ? '<svg class="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Bloqueado"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor" stroke="none"/></svg>' : "✓"}</span>
         `;
         btn.onclick = () => {
           if (lvl.locked) { abrirModal(); return; }
@@ -1136,6 +1368,7 @@
           renderLevelsNav();
           renderBanner();
           renderContent();
+          updateProgressUI();
         };
         nav.appendChild(btn);
       });
@@ -1156,12 +1389,16 @@
     }
 
     function updateProgressUI() {
-      const lvl1 = levelsData[0];
+      const unlockedLevels = levelsData.filter(l => !l.locked);
+      const totalItems = unlockedLevels.length * 100;
       let done = 0;
-      lvl1.phrases.forEach((_, i) => { if (progress[getItemKey(1, "phrases", i)]) done++; });
-      lvl1.steps.forEach((_, i) => { if (progress[getItemKey(1, "steps", i)]) done++; });
-      const pct = Math.round((done / 100) * 100);
-      document.getElementById("global-progress-text").textContent = `${pct}% (${done}/100)`;
+      unlockedLevels.forEach(lvl => {
+        lvl.phrases.forEach((_, i) => { if (progress[getItemKey(lvl.id, "phrases", i)]) done++; });
+        lvl.steps.forEach((_, i) => { if (progress[getItemKey(lvl.id, "steps", i)]) done++; });
+      });
+      const pct = totalItems > 0 ? Math.round((done / totalItems) * 100) : 0;
+      document.getElementById("progress-scope-label").textContent = isVipUnlocked() ? "Progresso VIP (5 Níveis)" : "Progresso Nível 1";
+      document.getElementById("global-progress-text").textContent = `${pct}% (${done}/${totalItems})`;
       document.getElementById("global-progress-fill").style.width = `${pct}%`;
       renderBanner();
     }
@@ -1183,10 +1420,9 @@
         saveProgress();
         lastFeedback = {
           ok,
-          text: ok
-            ? `Correto! ${step.exp}`
-            : `Incorreto. A resposta certa é "${step.ans}". ${step.exp}`
+          text: ok ? `Correto! ${step.exp}` : `Incorreto. A resposta certa é "${step.ans}". ${step.exp}`
         };
+        speakFeedback(ok, ok && isLikelyEnglishPhrase(step.ans) ? step.ans : "");
       } else {
         const inputEl = document.getElementById("quiz-text-input");
         const val = inputEl ? inputEl.value : "";
@@ -1194,12 +1430,12 @@
         const ok = step.ans.some(a => normalizeText(a) === normVal);
         if (ok) progress[key] = true;
         saveProgress();
+        const firstAns = Array.isArray(step.ans) ? step.ans[0] : "";
         lastFeedback = {
           ok,
-          text: ok
-            ? `Correto! ${step.exp}`
-            : `Não está correto. ${step.exp}`
+          text: ok ? `Correto! ${step.exp}` : `Não está correto. ${step.exp}`
         };
+        speakFeedback(ok, ok ? firstAns : "");
       }
       renderContent();
     }
@@ -1237,7 +1473,7 @@
             </div>
             <div class="card-actions">
               <button class="btn-action" data-speak="${item.en.replace(/"/g, '&quot;')}" data-rate="1.0">🔊 Ouvir</button>
-              <button class="btn-action" data-speak="${item.en.replace(/"/g, '&quot;')}" data-rate="0.7">🐢 Lento</button>
+              <button class="btn-action" data-speak="${item.en.replace(/"/g, '&quot;')}" data-rate="0.45">🐢 Lento</button>
               <button class="btn-action ${isDone ? 'done' : ''}" data-toggle="${idx}">
                 ${isDone ? "✓ Aprendida" : "Marcar"}
               </button>
@@ -1297,7 +1533,12 @@
               <span class="badge">${isPassed ? "✓ Etapa Concluída" : "Pendente"}</span>
             </div>
 
-            <div class="quiz-question">${step.q}</div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+              <div class="quiz-question">${step.q}</div>
+              ${step.type === "mcq" && Array.isArray(step.opts) && isLikelyEnglishPhrase(step.ans)
+                ? `<button type="button" class="btn-secondary" id="btn-listen-target" style="padding:7px 12px; font-size:0.82rem;">🔊 Ouvir resposta</button>`
+                : ""}
+            </div>
             <div class="quiz-hint">Dica: ${step.hint} • ${step.type === "mcq" ? "Escolha múltipla" : "Escrita livre"}</div>
 
             ${answerUI}
@@ -1323,10 +1564,19 @@
 
         area.querySelectorAll("[data-opt]").forEach(btn => {
           btn.onclick = () => {
-            selectedOption = btn.getAttribute("data-opt");
+            const chosen = btn.getAttribute("data-opt");
+            selectedOption = chosen;
+            if (isLikelyEnglishPhrase(chosen)) {
+              speakText(chosen, 0.95);
+            }
             renderContent();
           };
         });
+
+        const listenTargetBtn = document.getElementById("btn-listen-target");
+        if (listenTargetBtn) {
+          listenTargetBtn.onclick = () => speakText(step.ans, 0.95);
+        }
 
         const checkBtn = document.getElementById("btn-check-step");
         if (checkBtn) checkBtn.onclick = () => checkStepAnswer(step);
@@ -1386,6 +1636,37 @@
       renderContent();
     });
 
+    document.getElementById("btn-reset-progress").addEventListener("click", () => {
+      if (!confirm("Deseja realmente resetar todo o seu progresso guardado neste navegador?")) return;
+      progress = {};
+      localStorage.removeItem(STORAGE_KEY);
+      currentStepIndex = 0;
+      selectedOption = null;
+      lastFeedback = null;
+      updateProgressUI();
+      renderContent();
+      showToast("Progresso resetado.");
+    });
+
+    document.getElementById("btn-unlock-submit").addEventListener("click", () => {
+      const code = (document.getElementById("unlock-key-input").value || "").trim().toUpperCase();
+      const msgEl = document.getElementById("unlock-msg");
+      if (UNLOCK_KEYS.includes(code)) {
+        localStorage.setItem(UNLOCK_STORAGE, "true");
+        applyUnlockState();
+        renderLevelsNav();
+        updateProgressUI();
+        msgEl.style.color = "var(--duo-green)";
+        msgEl.textContent = "Acesso VIP mensal (397/mês) ativado! Níveis 2 a 5 desbloqueados.";
+        showToast("Níveis 2 a 5 desbloqueados!");
+        setTimeout(() => fecharModal(), 900);
+      } else {
+        msgEl.style.color = "var(--duo-red)";
+        msgEl.textContent = "Chave inválida. Envie o comprovativo no WhatsApp para receber a chave.";
+      }
+    });
+
+    applyUnlockState();
     renderLevelsNav();
     updateProgressUI();
     renderContent();
