@@ -4,23 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InstintoGO — Inglês de Sobrevivência (Níveis 1 a 5)</title>
+  <!-- Fonte estilo Duolingo (arredondada e amigável) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #7f0000;              /* fundo vermelho intenso (inspirado no wallpaper) */
+      --bg: #7f0000;              /* fundo vermelho intenso mantido */
       --bg-bright: #a30000;       /* vermelho vivo para profundidade */
       --bg-dark: #4a0000;         /* vermelho escuro nas bordas */
-      --surface: #121212;         /* preto dos cartões (estilo ícones dark mode) */
-      --surface-elevated: #1c1c1e;/* preto elevado */
+      --surface: #121212;         /* preto dos cartões */
+      --surface-elevated: #1c1c1e;
       --surface-hover: #26262a;
       --border: #2e2e33;
-      --border-strong: #38bdf8;
-      --text: #60a5fa;            /* azul principal legível sobre preto */
-      --text-bright: #38bdf8;     /* azul vibrante para títulos e destaques */
-      --muted: #93c5fd;           /* azul claro suave para textos secundários */
-      --accent: #2563eb;          /* azul de ação */
-      --accent-hover: #1d4ed8;
+
+      /* Cores das letras estilo Duolingo */
+      --duo-green: #58cc02;
+      --duo-green-dark: #46a302;
+      --duo-blue: #1cb0f6;
+      --duo-blue-dark: #1899d6;
+      --duo-yellow: #ffc800;
+      --duo-red: #ff4b4b;
+      --duo-purple: #ce82ff;
+      --duo-white: #ffffff;
+      --duo-muted: #afafaf;
+
       --red-glow: rgba(0, 0, 0, 0.55);
-      --blue-glow: rgba(56, 189, 248, 0.25);
+      --green-glow: rgba(88, 204, 2, 0.22);
     }
 
     * {
@@ -33,16 +43,17 @@
       background:
         radial-gradient(circle at top center, var(--bg-bright) 0%, var(--bg) 52%, var(--bg-dark) 100%);
       background-attachment: fixed;
-      color: var(--text);
-      font-family: "Times New Roman", Times, Georgia, serif;
-      line-height: 1.58;
+      color: var(--duo-white);
+      font-family: "Nunito", "DIN Round Pro", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+      line-height: 1.5;
       padding-bottom: 72px;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
 
     h1, h2, .brand-name, .en-text, .level-btn .lvl-title, .price-value, button, input, a {
-      font-family: "Times New Roman", Times, Georgia, serif;
+      font-family: "Nunito", "DIN Round Pro", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
     }
 
     .container {
@@ -55,9 +66,9 @@
       text-align: center;
       padding: 34px 18px 26px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-bottom: 2px solid var(--text-bright);
-      border-radius: 18px;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--duo-green);
+      border-radius: 20px;
       margin-bottom: 26px;
       box-shadow: 0 12px 32px var(--red-glow);
     }
@@ -67,19 +78,19 @@
       align-items: center;
       gap: 10px;
       background: #000000;
-      border: 1px solid var(--text-bright);
-      color: var(--text-bright);
+      border: 2px solid var(--duo-green);
+      color: var(--duo-green);
       padding: 7px 16px;
       border-radius: 999px;
       margin-bottom: 14px;
-      box-shadow: 0 4px 16px var(--blue-glow);
+      box-shadow: 0 4px 16px var(--green-glow);
     }
 
     .brand-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--text-bright);
+      background: var(--duo-green);
       animation: pulseDot 1.8s infinite ease-in-out;
     }
 
@@ -89,35 +100,36 @@
     }
 
     .brand-name {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
 
     h1 {
       font-size: clamp(30px, 5vw, 40px);
-      font-weight: 700;
-      color: var(--text-bright);
+      font-weight: 900;
+      color: var(--duo-white);
       margin-bottom: 10px;
     }
 
     h1 span {
-      color: var(--accent);
+      color: var(--duo-green);
     }
 
     header p {
-      color: var(--muted);
+      color: var(--duo-muted);
       font-size: 16px;
+      font-weight: 700;
       max-width: 620px;
       margin: 0 auto;
     }
 
     .progress-bar-wrap {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--text-bright);
-      border-radius: 14px;
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--duo-green);
+      border-radius: 16px;
       padding: 16px 20px;
       margin-bottom: 24px;
       box-shadow: 0 8px 24px var(--red-glow);
@@ -127,17 +139,17 @@
       display: flex;
       justify-content: space-between;
       font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
+      font-weight: 800;
+      color: var(--duo-muted);
       margin-bottom: 10px;
     }
 
     #progress-label {
-      color: var(--text-bright);
+      color: var(--duo-yellow);
     }
 
     .progress-track {
-      height: 9px;
+      height: 12px;
       background: #000000;
       border-radius: 999px;
       overflow: hidden;
@@ -147,7 +159,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--text-bright));
+      background: linear-gradient(90deg, var(--duo-green), var(--duo-yellow));
       transition: width 0.35s ease;
     }
 
@@ -160,68 +172,80 @@
 
     .level-btn {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #000000;
+      border-radius: 14px;
       padding: 13px 14px;
-      color: var(--text);
+      color: var(--duo-white);
       text-align: left;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       box-shadow: 0 6px 18px var(--red-glow);
     }
 
     .level-btn:hover {
       background: var(--surface-elevated);
-      border-color: var(--text-bright);
+      border-color: var(--duo-blue);
       transform: translateY(-1px);
     }
 
     .level-btn.active {
-      border-color: var(--text-bright);
+      border-color: var(--duo-green);
+      border-bottom-color: var(--duo-green-dark);
       background: #000000;
-      color: var(--text-bright);
-      box-shadow: 0 8px 22px var(--blue-glow);
+      box-shadow: 0 8px 22px var(--green-glow);
     }
 
     .level-btn .lvl-title {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 900;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: var(--text-bright);
+      color: var(--duo-white);
+    }
+
+    .level-btn.active .lvl-title span:last-child {
+      color: var(--duo-green);
+      font-size: 13px;
+    }
+
+    .level-btn:not(.active) .lvl-title span:last-child {
+      color: var(--duo-yellow);
+      font-size: 13px;
     }
 
     .level-btn .lvl-sub {
       font-size: 13px;
-      color: var(--muted);
+      color: var(--duo-muted);
       margin-top: 4px;
+      font-weight: 700;
     }
 
     .section-title {
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin: 26px 0 12px;
-      color: var(--text-bright);
+      color: var(--duo-yellow);
       background: var(--surface);
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
       box-shadow: 0 4px 14px var(--red-glow);
     }
 
     .section-title::before {
       content: "";
-      width: 8px;
-      height: 8px;
-      background: var(--text-bright);
+      width: 9px;
+      height: 9px;
+      background: var(--duo-green);
+      border-radius: 3px;
       display: inline-block;
-      transform: rotate(45deg);
     }
 
     .cards-grid {
@@ -232,8 +256,9 @@
 
     .phrase-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #000000;
+      border-radius: 16px;
       padding: 18px;
       display: flex;
       flex-direction: column;
@@ -244,31 +269,32 @@
     }
 
     .phrase-card:hover {
-      border-color: var(--text-bright);
-      box-shadow: 0 8px 24px var(--blue-glow);
+      border-color: var(--duo-blue);
     }
 
     .phrase-card.learned {
-      border-color: var(--text-bright);
-      background: linear-gradient(180deg, var(--surface-elevated), #0a1929);
+      border-color: var(--duo-green);
+      border-bottom-color: var(--duo-green-dark);
+      background: linear-gradient(180deg, var(--surface-elevated), #122409);
     }
 
     .en-text {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-bright);
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--duo-white);
     }
 
     .pron-text {
       font-size: 14px;
-      color: var(--text);
+      font-weight: 800;
+      color: var(--duo-blue);
       margin-top: 4px;
-      font-style: italic;
     }
 
     .pt-text {
       font-size: 15px;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--duo-muted);
       margin-top: 5px;
     }
 
@@ -280,34 +306,38 @@
 
     .btn-sm {
       background: #000000;
-      border: 1px solid var(--border);
-      color: var(--text-bright);
+      border: 2px solid var(--border);
+      border-bottom: 3px solid var(--border);
+      color: var(--duo-blue);
       padding: 8px 10px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       flex: 1;
       min-width: 74px;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
     }
 
     .btn-sm:hover {
-      border-color: var(--text-bright);
+      border-color: var(--duo-blue);
       background: var(--surface-hover);
+      color: var(--duo-white);
     }
 
     .btn-sm.done {
-      background: var(--accent);
+      background: var(--duo-green);
       color: #ffffff;
-      border-color: var(--text-bright);
+      border-color: var(--duo-green-dark);
+      border-bottom-color: #368000;
     }
 
     /* Tutor box */
     .tutor-box {
       background: var(--surface);
-      border: 2px solid var(--text-bright);
-      border-radius: 16px;
+      border: 2px solid var(--duo-green);
+      border-bottom: 5px solid var(--duo-green-dark);
+      border-radius: 18px;
       padding: 20px;
       margin-top: 32px;
       box-shadow: 0 12px 32px var(--red-glow);
@@ -323,32 +353,37 @@
     }
 
     .tutor-stage {
-      background: var(--accent);
-      color: #ffffff;
+      background: var(--duo-purple);
+      color: #1f1f1f;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 900;
       padding: 5px 12px;
       border-radius: 999px;
     }
 
     .tutor-context {
       font-size: 12px;
-      color: var(--text-bright);
+      color: var(--duo-yellow);
       margin-bottom: 6px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-weight: 900;
     }
 
     .tutor-prompt {
       background: #000000;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--text-bright);
-      border-radius: 10px;
+      border: 2px solid var(--border);
+      border-left: 4px solid var(--duo-blue);
+      border-radius: 12px;
       padding: 14px 15px;
       font-size: 16px;
+      font-weight: 700;
       margin-bottom: 12px;
-      color: var(--text-bright);
+      color: var(--duo-white);
+    }
+
+    .tutor-prompt strong {
+      color: var(--duo-yellow);
     }
 
     .tutor-controls {
@@ -361,45 +396,51 @@
       flex: 1;
       min-width: 210px;
       background: #000000;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
       padding: 11px 13px;
-      color: var(--text-bright);
+      color: var(--duo-white);
       font-size: 15px;
+      font-weight: 700;
       outline: none;
     }
 
     .tutor-input::placeholder {
-      color: #4b6c94;
+      color: var(--duo-muted);
     }
 
     .tutor-input:focus {
-      border-color: var(--text-bright);
-      box-shadow: 0 0 0 3px var(--blue-glow);
+      border-color: var(--duo-blue);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #1e40af);
-      color: #e0f2fe;
-      border: 1px solid var(--text-bright);
-      border-radius: 10px;
-      padding: 11px 18px;
-      font-weight: 700;
+      background: var(--duo-green);
+      color: #ffffff;
+      border: none;
+      border-bottom: 4px solid var(--duo-green-dark);
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-weight: 900;
       font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 6px 16px var(--blue-glow);
     }
 
     .btn-primary:hover {
-      filter: brightness(1.1);
+      filter: brightness(1.08);
     }
 
     .tutor-feedback {
       margin-top: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-bright);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--duo-green);
       min-height: 22px;
+    }
+
+    .tutor-feedback.error {
+      color: var(--duo-red);
     }
 
     .tutor-hint-row {
@@ -410,15 +451,16 @@
       gap: 8px;
       margin-top: 10px;
       font-size: 13px;
-      color: var(--muted);
+      font-weight: 800;
+      color: var(--duo-muted);
     }
 
     .btn-link {
       background: transparent;
       border: none;
-      color: var(--text-bright);
+      color: var(--duo-blue);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       text-decoration: underline;
     }
@@ -442,8 +484,9 @@
 
     .modal {
       background: var(--surface);
-      border: 2px solid var(--text-bright);
-      border-radius: 18px;
+      border: 2px solid var(--duo-green);
+      border-bottom: 5px solid var(--duo-green-dark);
+      border-radius: 20px;
       max-width: 446px;
       width: 100%;
       padding: 24px;
@@ -457,41 +500,43 @@
       right: 16px;
       background: transparent;
       border: none;
-      color: var(--muted);
+      color: var(--duo-muted);
       font-size: 20px;
+      font-weight: 900;
       cursor: pointer;
     }
 
     .modal-close:hover {
-      color: var(--text-bright);
+      color: var(--duo-white);
     }
 
     .modal-tag {
-      color: var(--text-bright);
+      color: var(--duo-green);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
     .modal h2 {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text-bright);
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--duo-white);
       margin: 6px 0 4px;
     }
 
     .modal-sub {
-      color: var(--muted);
+      color: var(--duo-muted);
       font-size: 14px;
+      font-weight: 700;
       margin-bottom: 16px;
     }
 
     .price-box {
       background: #000000;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--text-bright);
-      border-radius: 12px;
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--duo-yellow);
+      border-radius: 14px;
       padding: 14px 16px;
       display: flex;
       justify-content: space-between;
@@ -501,29 +546,30 @@
 
     .price-value {
       font-size: 28px;
-      font-weight: 700;
-      color: var(--text-bright);
+      font-weight: 900;
+      color: var(--duo-yellow);
     }
 
     .price-value span {
       font-size: 14px;
-      font-weight: 400;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--duo-muted);
     }
 
     .pill-dark {
-      background: var(--accent);
+      background: var(--duo-blue);
       color: #ffffff;
       font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
+      font-weight: 900;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
     .benefits {
       list-style: none;
       font-size: 14px;
-      color: var(--text);
+      font-weight: 700;
+      color: var(--duo-white);
       margin-bottom: 16px;
     }
 
@@ -533,8 +579,8 @@
 
     .emola-box {
       background: #000000;
-      border: 1px solid var(--text-bright);
-      border-radius: 12px;
+      border: 2px solid var(--duo-blue);
+      border-radius: 14px;
       padding: 14px 16px;
       margin-bottom: 12px;
     }
@@ -550,37 +596,38 @@
       display: block;
       width: 100%;
       text-align: center;
-      background: linear-gradient(135deg, var(--accent), #1e40af);
-      color: #e0f2fe;
-      border: 1px solid var(--text-bright);
-      font-weight: 700;
+      background: var(--duo-green);
+      color: #ffffff;
+      border-bottom: 4px solid var(--duo-green-dark);
+      font-weight: 900;
       padding: 13px 16px;
-      border-radius: 10px;
+      border-radius: 12px;
       text-decoration: none;
       font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       margin-top: 12px;
-      box-shadow: 0 8px 20px var(--blue-glow);
     }
 
     .btn-wa:hover {
-      filter: brightness(1.1);
+      filter: brightness(1.08);
     }
 
     .btn-close-modal {
       width: 100%;
       margin-top: 10px;
       background: #000000;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 10px;
+      border: 2px solid var(--border);
+      color: var(--duo-muted);
+      border-radius: 12px;
       padding: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .btn-close-modal:hover {
-      border-color: var(--text-bright);
-      color: var(--text-bright);
+      border-color: var(--duo-white);
+      color: var(--duo-white);
     }
   </style>
 </head>
@@ -664,8 +711,8 @@
 
       <div class="price-box">
         <div>
-          <div style="font-size:13px; color:var(--muted); font-weight:700;">Plano Mensal Fundador</div>
-          <div class="price-value">590 MT <span>/mês</span></div>
+          <div style="font-size:13px; color:var(--duo-muted); font-weight:800;">Plano Mensal Fundador</div>
+          <div class="price-value">397 MT <span>/mês</span></div>
         </div>
         <div class="pill-dark">Sem fidelidade</div>
       </div>
@@ -678,22 +725,22 @@
       </ul>
 
       <div style="margin-top: 12px;">
-        <p style="font-size: 13px; color: var(--text-bright); margin-bottom: 10px; font-weight: 700; letter-spacing: 0.06em;">
+        <p style="font-size: 13px; color: var(--duo-green); margin-bottom: 10px; font-weight: 900; letter-spacing: 0.06em;">
           PAGAMENTO EXCLUSIVO VIA E-MOLA
         </p>
 
         <div class="emola-box">
           <div class="emola-row">
             <div>
-              <div style="font-size: 13px; color: var(--muted);">Número e-Mola</div>
-              <div id="emola-number" style="font-size: 22px; font-weight: 700; color: var(--text-bright); letter-spacing: 0.04em;">
+              <div style="font-size: 13px; color: var(--duo-muted); font-weight: 800;">Número e-Mola</div>
+              <div id="emola-number" style="font-size: 23px; font-weight: 900; color: var(--duo-white); letter-spacing: 0.04em;">
                 870799410
               </div>
-              <div style="font-size: 14px; color: var(--muted); margin-top: 4px;">
-                Titular: <strong style="color:var(--text-bright);">Edmilson Elias Tauringana</strong>
+              <div style="font-size: 14px; color: var(--duo-muted); margin-top: 4px; font-weight: 700;">
+                Titular: <strong style="color:var(--duo-white);">Edmilson Elias Tauringana</strong>
               </div>
-              <div style="font-size: 14px; color: var(--text); margin-top: 2px; font-weight: 700;">
-                Valor: 590 MT / mês
+              <div style="font-size: 14px; color: var(--duo-yellow); margin-top: 2px; font-weight: 900;">
+                Valor: 397 MT / mês
               </div>
             </div>
 
@@ -701,12 +748,13 @@
               type="button"
               onclick="copiarEmola(this)"
               style="
-                background: var(--accent);
+                background: var(--duo-blue);
                 color: #ffffff;
-                border: 1px solid var(--text-bright);
-                border-radius: 8px;
+                border: none;
+                border-bottom: 3px solid var(--duo-blue-dark);
+                border-radius: 10px;
                 padding: 10px 14px;
-                font-weight: 700;
+                font-weight: 900;
                 font-size: 13px;
                 cursor: pointer;
                 white-space: nowrap;
@@ -717,13 +765,13 @@
           </div>
         </div>
 
-        <p style="font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0;">
-          Transfira <strong style="color:var(--text-bright);">590 MT</strong> para o número e-Mola acima e confirme o titular
-          <strong style="color:var(--text-bright);">Edmilson Elias Tauringana</strong> antes de concluir.
+        <p style="font-size: 13px; color: var(--duo-muted); line-height: 1.5; margin: 0; font-weight: 700;">
+          Transfira <strong style="color:var(--duo-yellow);">397 MT</strong> para o número e-Mola acima e confirme o titular
+          <strong style="color:var(--duo-white);">Edmilson Elias Tauringana</strong> antes de concluir.
         </p>
 
         <a
-          href="https://wa.me/258870799410?text=Ol%C3%A1%20Edmilson%2C%20acabei%20de%20transferir%20590%20MT%20por%20e-Mola%20(870799410)%20para%20o%20InstintoGO%20(plano%20mensal%20de%20Ingl%C3%AAs).%20Segue%20o%20comprovativo%3A"
+          href="https://wa.me/258870799410?text=Ol%C3%A1%20Edmilson%2C%20acabei%20de%20transferir%20397%20MT%20por%20e-Mola%20(870799410)%20para%20o%20InstintoGO%20(plano%20mensal%20de%20Ingl%C3%AAs).%20Segue%20o%20comprovativo%3A"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-wa"
@@ -991,7 +1039,10 @@
       const fb = document.getElementById("tutor-feedback");
       const item = trilhaPratica[indicePergunta];
 
+      fb.classList.remove("error");
+
       if (!val) {
+        fb.classList.add("error");
         fb.textContent = "Escreva ou fale uma resposta em inglês primeiro.";
         return;
       }
@@ -1022,13 +1073,16 @@
       } else {
         acertosSeguidos = 0;
         document.getElementById("tutor-streak").textContent = `Acertos seguidos: ${acertosSeguidos}`;
+        fb.classList.add("error");
         fb.textContent = `Quase lá! Exemplo natural: "${item.respostaPadrao}"`;
       }
     }
 
     function mostrarDica() {
       const item = trilhaPratica[indicePergunta];
-      document.getElementById("tutor-feedback").textContent = `Dica: ${item.dica}`;
+      const fb = document.getElementById("tutor-feedback");
+      fb.classList.remove("error");
+      fb.textContent = `Dica: ${item.dica}`;
     }
 
     function reiniciarPratica() {
@@ -1036,7 +1090,9 @@
       indicePergunta = 0;
       acertosSeguidos = 0;
       document.getElementById("tutor-input").value = "";
-      document.getElementById("tutor-feedback").textContent = "Trilha reiniciada.";
+      const fb = document.getElementById("tutor-feedback");
+      fb.classList.remove("error");
+      fb.textContent = "Trilha reiniciada.";
       renderizarPergunta();
     }
 
@@ -1060,7 +1116,9 @@
     function ouvirMicrofone() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       const fb = document.getElementById("tutor-feedback");
+      fb.classList.remove("error");
       if (!SpeechRecognition) {
+        fb.classList.add("error");
         fb.textContent = "Microfone não suportado neste navegador. Digite a resposta.";
         return;
       }
@@ -1073,6 +1131,7 @@
         verificarResposta();
       };
       rec.onerror = () => {
+        fb.classList.add("error");
         fb.textContent = "Não consegui ouvir. Tente novamente ou digite.";
       };
       rec.start();
