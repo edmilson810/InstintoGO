@@ -3,34 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InstintoGO — Inglês de Sobrevivência (Acesso Mensal)</title>
+  <title>InstintoGO — Inglês de Sobrevivência (Acesso Vitalício)</title>
   <!-- Fonte estilo Duolingo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #131f24;
-      --bg-bright: #182830;
-      --bg-dark: #0f191d;
-      --surface: #1a2c35;
-      --surface-elevated: #203642;
-      --surface-hover: #27414f;
-      --border: #37464f;
+      --bg: #081218;
+      --bg-bright: #102633;
+      --bg-dark: #050b0f;
+      --surface: #122531;
+      --surface-elevated: #193445;
+      --surface-hover: #21455c;
+      --border: #2c5269;
 
-      --duo-green: #58cc02;
-      --duo-green-dark: #46a302;
-      --duo-blue: #1cb0f6;
-      --duo-blue-dark: #1899d6;
-      --duo-yellow: #ffc800;
-      --duo-red: #ff4b4b;
-      --duo-red-dark: #ea2b2b;
-      --duo-purple: #ce82ff;
+      --duo-green: #58ff1a;
+      --duo-green-dark: #34b800;
+      --duo-blue: #00d0ff;
+      --duo-blue-dark: #0095c7;
+      --duo-yellow: #ffe600;
+      --duo-red: #ff3b5c;
+      --duo-red-dark: #c91836;
+      --duo-purple: #d966ff;
       --duo-white: #ffffff;
-      --duo-muted: #afafaf;
+      --duo-muted: #b8d0de;
 
-      --red-glow: rgba(15, 25, 29, 0.55);
-      --green-glow: rgba(88, 204, 2, 0.22);
+      --red-glow: rgba(0, 0, 0, 0.65);
+      --green-glow: rgba(88, 255, 26, 0.28);
     }
 
     * {
@@ -897,6 +897,41 @@
       margin-left: 4px;
     }
 
+
+    /* Camada de retenção visual (contraste focal em progresso, streak e CTA) */
+    .progress-fill {
+      background: linear-gradient(90deg, #3fb900 0%, #58cc02 55%, #ffd000 100%);
+      box-shadow: 0 0 16px rgba(88, 204, 2, 0.55);
+    }
+    .level-btn.active {
+      background: linear-gradient(180deg, #102416 0%, #070c0f 100%);
+      box-shadow: 0 0 0 1px rgba(88, 204, 2, 0.45), 0 12px 28px var(--green-glow);
+    }
+    .level-btn.locked {
+      border-color: rgba(255, 208, 0, 0.48);
+    }
+    .card {
+      background: linear-gradient(180deg, #17262e 0%, #111c22 100%);
+    }
+    .card.completed {
+      border-color: var(--duo-green);
+      background: linear-gradient(180deg, #1b3416 0%, #0e1e0c 100%);
+      box-shadow: 0 0 0 1px rgba(88, 204, 2, 0.36), 0 12px 26px rgba(88, 204, 2, 0.22);
+    }
+    .btn-primary, .btn-wa {
+      box-shadow: 0 8px 22px rgba(88, 204, 2, 0.34);
+    }
+    .btn-unlock {
+      box-shadow: 0 6px 18px rgba(255, 208, 0, 0.26);
+    }
+    .btn-reset-top {
+      box-shadow: 0 6px 16px rgba(255, 59, 48, 0.32);
+    }
+    .modal {
+      background: linear-gradient(180deg, #182932 0%, #0e181d 100%);
+      box-shadow: 0 0 0 1px rgba(88, 204, 2, 0.25), 0 28px 72px rgba(0, 0, 0, 0.85);
+    }
+
     footer {
       text-align: center;
       margin-top: 40px;
@@ -905,6 +940,7 @@
       font-weight: 700;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
@@ -967,16 +1003,16 @@
   <div class="modal-overlay" id="paywall-modal">
     <div class="modal">
       <button class="modal-close" type="button" onclick="fecharModal()">✕</button>
-      <div class="modal-tag">InstintoGO • Assinatura Mensal</div>
+      <div class="modal-tag">InstintoGO • Acesso Vitalício</div>
       <h2>Desbloqueie os Níveis 2 a 5 <span class="lock-svg-inline" aria-hidden="true"><svg class="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Bloqueado"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor" stroke="none"/></svg></span></h2>
-      <div class="modal-sub">Acesso mensal contínuo aos Níveis 2 a 5 — cancele quando quiser.</div>
+      <div class="modal-sub">Acesso vitalício aos Níveis 2 a 5 — pague uma vez e use para sempre, vinculado ao seu e-mail.</div>
 
       <div class="price-box">
         <div>
-          <div style="font-size:12px; color:var(--duo-muted); font-weight:800;">Assinatura Mensal</div>
-          <div class="price-value">397 MT <span>/mês</span></div>
+          <div style="font-size:12px; color:var(--duo-muted); font-weight:800;">Acesso Vitalício</div>
+          <div class="price-value">397 MT <span>vitalício</span></div>
         </div>
-        <div class="pill-vitalicio">397/mês</div>
+        <div class="pill-vitalicio">Vitalício</div>
       </div>
 
       <ul class="benefits">
@@ -1002,7 +1038,7 @@
                 Titular: <strong style="color:var(--duo-white);">Edmilson Elias Tauringana</strong>
               </div>
               <div style="font-size: 13.5px; color: var(--duo-yellow); margin-top: 2px; font-weight: 900;">
-                Mensalidade: 397 MT/mês
+                Valor: 397 MT (Vitalício)
               </div>
             </div>
             <button type="button" class="btn-copy" onclick="copiarEmola(this)">Copiar número</button>
@@ -1010,7 +1046,7 @@
         </div>
 
         <a
-          href="https://wa.me/258870799410?text=Ol%C3%A1%20Edmilson%2C%20acabei%20de%20transferir%20397%20MT%20por%20e-Mola%20(870799410)%20para%20a%20assinatura%20MENSAL%20(397%20MT%2Fm%C3%AAs)%20do%20InstintoGO%20(N%C3%ADveis%202%20a%205).%20Segue%20o%20comprovativo%3A"
+          href="https://wa.me/258870799410?text=Ol%C3%A1%20Edmilson%2C%20acabei%20de%20transferir%20397%20MT%20por%20e-Mola%20(870799410)%20para%20o%20acesso%20VITAL%C3%8DCIO%20do%20InstintoGO%20(N%C3%ADveis%202%20a%205).%20Segue%20o%20comprovativo%3A"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-wa"
@@ -1019,13 +1055,17 @@
         </a>
 
         <div class="unlock-box">
-          <div style="font-size:12px; color:var(--duo-yellow); font-weight:900;">Chave sujeita à sua aprovação manual</div>
-          <div class="unlock-row">
-            <input type="text" id="unlock-key-input" class="unlock-input" placeholder="Digite a chave do aluno" />
-            <button type="button" class="btn-unlock" id="btn-unlock-submit">Ativar</button>
+          <div style="font-size:12px; color:var(--duo-yellow); font-weight:900;">Ativação Vitalícia por E-mail + Código Único</div>
+          <div style="font-size:11.5px; color:var(--duo-muted); margin-top:2px;">Cada código só funciona no e-mail autorizado pelo administrador.</div>
+          <div class="unlock-row" style="flex-direction:column; gap:7px;">
+            <input type="email" id="unlock-email-input" class="unlock-input" placeholder="Seu e-mail (ex: etauringana4@gmail.com)" />
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="unlock-key-input" class="unlock-input" placeholder="Código único (ex: IG-VIP-9482)" />
+              <button type="button" class="btn-unlock" id="btn-unlock-submit">Ativar</button>
+            </div>
           </div>
           <div id="unlock-msg" style="font-size:12px; margin-top:6px; font-weight:800;"></div>
-          <div id="pending-approvals-box" style="margin-top:8px;"></div>
+          <div id="active-session-box" style="font-size:11.5px; color:var(--duo-green); margin-top:6px; font-weight:800;"></div>
         </div>
       </div>
 
@@ -1034,11 +1074,10 @@
   </div>
 
   <footer>
-    InstintoGO — Acesso mensal 397/mês • Áudio com fallback inteligente • Progresso salvo localmente.
+    InstintoGO — Acesso mensal Vitalício • Áudio com fallback inteligente • Progresso salvo localmente.
   </footer>
 
   <script>
-    const UNLOCK_KEYS = ["INSTINTO397", "VIP397", "EDMILSON397"];
     const UNLOCK_STORAGE = "instintogo_vip_unlocked_v1";
     const STORAGE_KEY = "instintogo_progress_v3";
 
@@ -1181,23 +1220,62 @@
       { q: "Como se diz 'Quanto custa isto?' em inglês?", hint: "Preços", type: "mcq", opts: ["What time is it?", "How much is this?", "Where is this?", "Who is this?"], ans: "How much is this?", exp: "Use 'How much is this?' ao apontar para um produto." },
       { q: "Escreva em inglês: 'Como se diz isto em inglês?'", hint: "Começa com 'How do you say...'", type: "input", ans: ["how do you say this in english"], exp: "Resposta: 'How do you say this in English?'" },
       { q: "Você chega às 21h num hotel. Qual saudação é correta ao entrar?", hint: "Cuidado com 'Good night'", type: "mcq", opts: ["Good night", "Good evening", "Good morning", "See you"], ans: "Good evening", exp: "'Good evening' é para chegada; 'Good night' é só para despedida." },
-      { q: "Escreva em inglês: 'Estou perdido, pode ajudar-me por favor?'", hint: "Junte 'I am lost' + 'Can you help me, please?'", type: "input", ans: ["i am lost can you help me please", "im lost can you help me please"], exp: "Excelente! Você dominou a sobrevivência." }
+      { q: "Escreva em inglês: 'Estou perdido, pode ajudar-me por favor?'", hint: "Junte 'I am lost' + 'Can you help me, please?'", type: "input", ans: ["i am lost can you help me please", "im lost can you help me please"], exp: "Excelente! Você dominou a sobrevivência." },
+      { q: "Onde você mostra o passaporte na chegada?", hint: "Aeroporto", type: "mcq", opts: ["Here is my passport.", "Water, please.", "Turn left.", "Good night."], ans: "Here is my passport.", exp: "Frase direta para imigração e check-in." },
+      { q: "Como pedir água com educação?", hint: "Básico", type: "mcq", opts: ["Water, please.", "Where is water?", "No water.", "Water now."], ans: "Water, please.", exp: "Simples e educado." },
+      { q: "Escreva em inglês: 'Where is the bathroom?'", hint: "Localização", type: "input", ans: ["where is the bathroom"], exp: "Resposta: 'Where is the bathroom?'" }
     ];
 
-    const stepBankVIP = [
-      { q: "Como se diz 'A conta, por favor' em inglês?", hint: "Restaurante", type: "mcq", opts: ["The bill, please", "The menu, please", "The table, please", "The tip, please"], ans: "The bill, please", exp: "Use 'The bill, please' para pedir a conta." },
-      { q: "Como se diz 'Posso ter um desconto?' em inglês?", hint: "Negociação", type: "mcq", opts: ["Can I get a discount?", "Can I pay cash?", "Where is the bank?", "No problem"], ans: "Can I get a discount?", exp: "Educado e direto para negociar." },
-      { q: "Escreva em inglês: 'No worries at all'", hint: "Fluência de rua", type: "input", ans: ["no worries at all"], exp: "Resposta: 'No worries at all.'" },
-      { q: "Cenário: o seu cartão foi recusado. Qual frase usa?", hint: "Banco", type: "mcq", opts: ["My card was declined.", "My card is open.", "I buy card.", "No card here."], ans: "My card was declined.", exp: "Expressão exata para pagamento recusado." },
-      { q: "Escreva em inglês: 'Can you do me a favor?'", hint: "Pedir favor", type: "input", ans: ["can you do me a favor", "can you do me a favour"], exp: "Excelente! Resposta natural." }
+    const stepBankL2 = [
+      { q: "Como pedir uma mesa para dois em inglês?", hint: "Restaurante", type: "mcq", opts: ["A table for two, please.", "Two tables, thanks.", "Seat me now.", "Table number two."], ans: "A table for two, please.", exp: "Forma natural de pedir mesa em restaurante." },
+      { q: "Qual frase pede a conta ao garçom?", hint: "Pagamento", type: "mcq", opts: ["The bill, please.", "The spoon, please.", "The plate, please.", "The door, please."], ans: "The bill, please.", exp: "Use 'The bill, please.' para pedir a conta." },
+      { q: "Escreva em inglês: 'Posso ter um desconto?'", hint: "Negociação", type: "input", ans: ["can i get a discount"], exp: "Resposta: 'Can I get a discount?'" },
+      { q: "Como perguntar se aceitam cartão ou dinheiro?", hint: "Caixa", type: "mcq", opts: ["Do you take card or cash?", "Are you a bank?", "Where is my coin?", "Pay me later?"], ans: "Do you take card or cash?", exp: "Pergunta direta para pagamentos." },
+      { q: "Escreva em inglês: 'One ticket to downtown'", hint: "Transporte", type: "input", ans: ["one ticket to downtown"], exp: "Resposta: 'One ticket to downtown.'" },
+      { q: "Como pedir para ver o cardápio?", hint: "Restaurante", type: "mcq", opts: ["Can I see the menu?", "Where is the chef?", "I pay two.", "Menu is closed."], ans: "Can I see the menu?", exp: "Educado e claro." },
+      { q: "Como perguntar onde fica a paragem de autocarro?", hint: "Transporte", type: "mcq", opts: ["Where is the bus stop?", "Where is my fork?", "Bus is food?", "Stop the bill."], ans: "Where is the bus stop?", exp: "Essencial para transporte público." },
+      { q: "Escreva em inglês: 'I would like this one'", hint: "Compras / Comida", type: "input", ans: ["i would like this one", "id like this one"], exp: "Resposta: 'I would like this one.'" }
+    ];
+
+    const stepBankL3 = [
+      { q: "Como perguntar a profissão de alguém com naturalidade?", hint: "Trabalho", type: "mcq", opts: ["What do you do for work?", "Where is your job?", "Do you work yes?", "Who pays you?"], ans: "What do you do for work?", exp: "Expressão padrão para perguntar o trabalho." },
+      { q: "Como dizer 'Vamos manter contacto' em inglês?", hint: "Amizade", type: "mcq", opts: ["Let's stay in touch.", "Let's stop talking.", "See you never.", "Keep my phone."], ans: "Let's stay in touch.", exp: "Ótima despedida para manter amizade ou rede." },
+      { q: "Escreva em inglês: 'Can you do me a favor?'", hint: "Pedir ajuda", type: "input", ans: ["can you do me a favor", "can you do me a favour"], exp: "Resposta: 'Can you do me a favor?'" },
+      { q: "Como confirmar disponibilidade para o dia seguinte?", hint: "Agenda", type: "mcq", opts: ["Are you free tomorrow?", "Are you cheap today?", "Is tomorrow closed?", "Do you sleep now?"], ans: "Are you free tomorrow?", exp: "Pergunta simples para combinar encontro." },
+      { q: "Escreva em inglês: 'Sounds good to me!'", hint: "Concordar", type: "input", ans: ["sounds good to me"], exp: "Resposta: 'Sounds good to me!'" },
+      { q: "Como apontar que houve um mal-entendido sem grosseria?", hint: "Clareza", type: "mcq", opts: ["I think there is a misunderstanding.", "You are wrong always.", "Zero understanding.", "Stop my ears."], ans: "I think there is a misunderstanding.", exp: "Forma diplomática de alinhar ideias." },
+      { q: "Como aceitar um convite de forma casual?", hint: "Encontros", type: "mcq", opts: ["Sounds good to me!", "No contact ever.", "Work is over.", "Maybe next year."], ans: "Sounds good to me!", exp: "Muito natural em conversas." },
+      { q: "Escreva em inglês: 'Are you free tomorrow?'", hint: "Combinar horário", type: "input", ans: ["are you free tomorrow"], exp: "Resposta: 'Are you free tomorrow?'" }
+    ];
+
+    const stepBankL4 = [
+      { q: "O prato veio errado. O que dizer?", hint: "Reclamação", type: "mcq", opts: ["This is not what I ordered.", "I love this mistake.", "Where is my chef?", "Order again please."], ans: "This is not what I ordered.", exp: "Forma clara e educada de relatar erro." },
+      { q: "Como dizer que o cartão foi recusado?", hint: "Banco", type: "mcq", opts: ["My card was declined.", "My card is sleeping.", "Card broke me.", "No bank today."], ans: "My card was declined.", exp: "Termo exato para pagamento recusado." },
+      { q: "Escreva em inglês: 'I need a refund, please.'", hint: "Reembolso", type: "input", ans: ["i need a refund please", "i need a refund"], exp: "Resposta: 'I need a refund, please.'" },
+      { q: "Na farmácia, como pedir algo para dor de cabeça?", hint: "Saúde", type: "mcq", opts: ["I need something for a headache.", "I have a foot phone.", "Give me sleep water.", "Head is gone."], ans: "I need something for a headache.", exp: "Simples e direto para o farmacêutico." },
+      { q: "Escreva em inglês: 'Let me explain my side.'", hint: "Argumentação", type: "input", ans: ["let me explain my side"], exp: "Resposta: 'Let me explain my side.'" },
+      { q: "O aplicativo fecha sozinho. Como descrever?", hint: "Tecnologia", type: "mcq", opts: ["The app keeps crashing.", "The app is tired.", "App sleeps now.", "Phone is eating."], ans: "The app keeps crashing.", exp: "Expressão exata para falha recorrente." },
+      { q: "Como pedir devolução do valor pago?", hint: "Suporte", type: "mcq", opts: ["I need a refund, please.", "Give me a receipt.", "Keep the change.", "Card is fine."], ans: "I need a refund, please.", exp: "Use ao solicitar estorno." },
+      { q: "Escreva em inglês: 'My card was declined.'", hint: "Pagamento", type: "input", ans: ["my card was declined"], exp: "Resposta: 'My card was declined.'" }
+    ];
+
+    const stepBankL5 = [
+      { q: "O que significa 'No worries at all'?", hint: "Fluência", type: "mcq", opts: ["Sem problema nenhum.", "Estou com muita pressa.", "Não tenho dinheiro.", "Volte amanhã."], ans: "Sem problema nenhum.", exp: "Expressão muito comum para tranquilizar alguém." },
+      { q: "Qual frase significa 'Vá direto ao assunto'?", hint: "Expressão idiomática", type: "mcq", opts: ["Cut to the chase.", "Run to the bus.", "Turn off the light.", "Wait for rain."], ans: "Cut to the chase.", exp: "Idioma usado quando quer objetividade." },
+      { q: "Escreva em inglês: 'That's a fair deal.'", hint: "Negociação", type: "input", ans: ["thats a fair deal", "that's a fair deal"], exp: "Resposta: 'That's a fair deal.'" },
+      { q: "Como dizer 'Hoje é por minha conta' em inglês?", hint: "Social", type: "mcq", opts: ["It's on me today.", "I am paying tomorrow.", "Split the bill.", "No wallet here."], ans: "It's on me today.", exp: "Muito usada em cafés, bares e restaurantes." },
+      { q: "Escreva em inglês: 'Take your time.'", hint: "Calma", type: "input", ans: ["take your time"], exp: "Resposta: 'Take your time.'" },
+      { q: "Qual gíria significa 'Estou nessa / Topo'?", hint: "Conversa informal", type: "mcq", opts: ["I'm down for that.", "I'm out of air.", "I'm up the roof.", "I'm late yesterday."], ans: "I'm down for that.", exp: "Muito usada por nativos em convites." },
+      { q: "Como avaliar uma proposta como equilibrada?", hint: "Negociação", type: "mcq", opts: ["That's a fair deal.", "That's a loud coin.", "That's a cold map.", "That's a fast door."], ans: "That's a fair deal.", exp: "Ótima para fechar acordos." },
+      { q: "Escreva em inglês: 'No worries at all.'", hint: "Naturalidade", type: "input", ans: ["no worries at all"], exp: "Resposta: 'No worries at all.'" }
     ];
 
     const levelsData = [
       { id: 1, name: "Nível 1", sub: "Grátis • Ativo", locked: false, title: "Nível 1: Sobrevivência Imediata", description: "Chegada, cumprimentos, direções, números, emergências e aeroporto.", phrases: level1Phrases, steps: buildStepsForLevel(1, stepBankL1) },
-      { id: 2, name: "Nível 2", sub: "Mensal • 397/mês", locked: true, title: "Nível 2: Rotina e Necessidades", description: "Restaurantes, supermercado, táxi/transporte público, preços e negociação.", phrases: buildPhrasesForLevel(2, level2Seed), steps: buildStepsForLevel(2, stepBankVIP) },
-      { id: 3, name: "Nível 3", sub: "Mensal • 397/mês", locked: true, title: "Nível 3: Conexão Social", description: "Apresentações, pedir favores, agendar encontros, trabalho básico e resolver mal-entendidos.", phrases: buildPhrasesForLevel(3, level3Seed), steps: buildStepsForLevel(3, stepBankVIP) },
-      { id: 4, name: "Nível 4", sub: "Mensal • 397/mês", locked: true, title: "Nível 4: Resolução de Problemas", description: "Reclamações, saúde/farmácia, banco, problemas técnicos e defender o seu ponto de vista.", phrases: buildPhrasesForLevel(4, level4Seed), steps: buildStepsForLevel(4, stepBankVIP) },
-      { id: 5, name: "Nível 5", sub: "Mensal • 397/mês", locked: true, title: "Nível 5: Fluência de Rua", description: "Expressões naturais, humor, negociações avançadas, respostas rápidas e conversas longas.", phrases: buildPhrasesForLevel(5, level5Seed), steps: buildStepsForLevel(5, stepBankVIP) }
+      { id: 2, name: "Nível 2", sub: "Mensal • Vitalício", locked: true, title: "Nível 2: Rotina e Necessidades", description: "Restaurantes, supermercado, táxi/transporte público, preços e negociação.", phrases: buildPhrasesForLevel(2, level2Seed), steps: buildStepsForLevel(2, stepBankL2) },
+      { id: 3, name: "Nível 3", sub: "Mensal • Vitalício", locked: true, title: "Nível 3: Conexão Social", description: "Apresentações, pedir favores, agendar encontros, trabalho básico e resolver mal-entendidos.", phrases: buildPhrasesForLevel(3, level3Seed), steps: buildStepsForLevel(3, stepBankL3) },
+      { id: 4, name: "Nível 4", sub: "Mensal • Vitalício", locked: true, title: "Nível 4: Resolução de Problemas", description: "Reclamações, saúde/farmácia, banco, problemas técnicos e defender o seu ponto de vista.", phrases: buildPhrasesForLevel(4, level4Seed), steps: buildStepsForLevel(4, stepBankL4) },
+      { id: 5, name: "Nível 5", sub: "Mensal • Vitalício", locked: true, title: "Nível 5: Fluência de Rua", description: "Expressões naturais, humor, negociações avançadas, respostas rápidas e conversas longas.", phrases: buildPhrasesForLevel(5, level5Seed), steps: buildStepsForLevel(5, stepBankL5) }
     ];
 
     let currentLevelId = 1;
@@ -1213,7 +1291,7 @@
       levelsData.forEach(lvl => {
         if (lvl.id >= 2) {
           lvl.locked = !unlocked;
-          lvl.sub = unlocked ? "VIP • Mensal" : "Mensal • 397/mês";
+          lvl.sub = unlocked ? "VIP • Vitalício" : "Mensal • Vitalício";
         }
       });
     }
@@ -1282,7 +1360,7 @@
       if (/^[A-Za-z0-9\s',.!?\-]+$/.test(clean) && !/[ãõçáéíóúâêôà]/i.test(clean)) {
         const ptWords = ["bom", "dia", "noite", "quanto", "custa", "onde", "como", "por", "favor", "nao", "não", "sim", "mesa", "conta", "cartao", "cartão", "desconto", "banco", "tudo", "bem"];
         const lower = clean.toLowerCase();
-        return !ptWords.some(w => new RegExp(`\b${w}\b`).test(lower));
+        return !ptWords.some(w => new RegExp('\\b' + w + '\\b').test(lower));
       }
       return false;
     }
@@ -1403,7 +1481,7 @@
         lvl.steps.forEach((_, i) => { if (progress[getItemKey(lvl.id, "steps", i)]) done++; });
       });
       const pct = totalItems > 0 ? Math.round((done / totalItems) * 100) : 0;
-      document.getElementById("progress-scope-label").textContent = isVipUnlocked() ? "Progresso VIP (5 Níveis)" : "Progresso Nível 1";
+      document.getElementById("progress-scope-label").textContent = isVipUnlocked() ? "Progresso Vitalício (5 Níveis)" : "Progresso Nível 1";
       document.getElementById("global-progress-text").textContent = `${pct}% (${done}/${totalItems})`;
       document.getElementById("global-progress-fill").style.width = `${pct}%`;
       renderBanner();
@@ -1654,80 +1732,114 @@
       showToast("Progresso resetado.");
     });
 
-    const APPROVAL_STORAGE = "instintogo_pending_approvals_v1";
+    // Banco de códigos aprovados pelo dono: { "CODIGO": "email@dominio.com" }
+    const APPROVED_EMAIL_CODES_STORAGE = "instintogo_approved_email_codes_v1";
+    const ACTIVE_VIP_SESSION_STORAGE = "instintogo_vip_session_v1";
 
-    function getPendingApprovals() {
+    function getApprovedCodeMap() {
       try {
-        return JSON.parse(localStorage.getItem(APPROVAL_STORAGE) || "[]");
+        const parsed = JSON.parse(localStorage.getItem(APPROVED_EMAIL_CODES_STORAGE) || "{}");
+        return parsed && typeof parsed === "object" ? parsed : {};
       } catch (_) {
-        return [];
+        return {};
       }
     }
 
-    function savePendingApprovals(list) {
-      localStorage.setItem(APPROVAL_STORAGE, JSON.stringify(list));
+    function getActiveVipSession() {
+      try {
+        return JSON.parse(localStorage.getItem(ACTIVE_VIP_SESSION_STORAGE) || "null");
+      } catch (_) {
+        return null;
+      }
     }
 
-    function renderPendingApprovals() {
-      const box = document.getElementById("pending-approvals-box");
+    function normalizeEmail(email) {
+      return (email || "").trim().toLowerCase();
+    }
+
+    function renderActiveSessionBox() {
+      const box = document.getElementById("active-session-box");
       if (!box) return;
-      const pending = getPendingApprovals();
-      if (!pending.length) {
-        box.innerHTML = "";
-        return;
-      }
-      box.innerHTML = `
-        <div style="font-size:11.5px; color:var(--duo-muted); font-weight:800; margin-bottom:4px;">
-          Solicitações pendentes da sua aprovação (${pending.length}):
-        </div>
-        ${pending.map(item => `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--surface-elevated); border:1px solid var(--border); border-radius:8px; padding:6px 10px; margin-bottom:5px; font-size:12px;">
-            <span><strong>${item.code}</strong> • <span style="color:var(--duo-yellow);">Aguardando aprovação</span></span>
-            <button type="button" data-approve-code="${item.code}" style="background:var(--duo-green); color:#fff; border:none; border-radius:6px; padding:4px 9px; font-size:11px; font-weight:900; cursor:pointer;">Aprovar</button>
-          </div>
-        `).join("")}
-      `;
-      box.querySelectorAll("[data-approve-code]").forEach(btn => {
-        btn.onclick = () => {
-          const approvedCode = btn.getAttribute("data-approve-code");
-          const current = JSON.parse(localStorage.getItem("instintogo_approved_keys_v1") || "[]");
-          if (!current.includes(approvedCode)) {
-            current.push(approvedCode);
-            localStorage.setItem("instintogo_approved_keys_v1", JSON.stringify(current));
-          }
-          const remaining = getPendingApprovals().filter(x => x.code !== approvedCode);
-          savePendingApprovals(remaining);
-          renderPendingApprovals();
-          showToast(`Chave ${approvedCode} aprovada.`);
-        };
-      });
-    }
-
-    function isKeyApprovedByOwner(code) {
-      try {
-        const approved = JSON.parse(localStorage.getItem("instintogo_approved_keys_v1") || "[]");
-        return approved.includes(code);
-      } catch (_) {
-        return false;
+      const session = getActiveVipSession();
+      if (session && session.email && session.code) {
+        box.textContent = `Ativo para ${session.email} (código ${session.code})`;
+      } else {
+        box.textContent = "Nenhum e-mail vitalício ativado neste dispositivo.";
       }
     }
 
     document.getElementById("btn-unlock-submit").addEventListener("click", () => {
+      const email = normalizeEmail(document.getElementById("unlock-email-input").value);
       const code = (document.getElementById("unlock-key-input").value || "").trim().toUpperCase();
       const msgEl = document.getElementById("unlock-msg");
+
+      if (!email || !email.includes("@")) {
+        msgEl.style.color = "var(--duo-red)";
+        msgEl.textContent = "Informe o e-mail exato vinculado ao código.";
+        return;
+      }
       if (!code) {
         msgEl.style.color = "var(--duo-red)";
-        msgEl.textContent = "Digite uma chave para solicitar aprovação.";
+        msgEl.textContent = "Informe o código único aprovado.";
         return;
       }
 
-      if (isKeyApprovedByOwner(code)) {
-        localStorage.setItem(UNLOCK_STORAGE, "true");
+      const approvedMap = getApprovedCodeMap();
+      const boundEmail = normalizeEmail(approvedMap[code]);
+
+      if (!boundEmail) {
+        localStorage.setItem(UNLOCK_STORAGE, "false");
         applyUnlockState();
         renderLevelsNav();
         updateProgressUI();
+        msgEl.style.color = "var(--duo-red)";
+        msgEl.textContent = "Código não aprovado ou inexistente. Envie o comprovativo e aguarde o registro do seu e-mail + código.";
+        showToast("Código inválido ou não aprovado.");
+        return;
+      }
+
+      if (boundEmail !== email) {
+        localStorage.setItem(UNLOCK_STORAGE, "false");
+        applyUnlockState();
+        renderLevelsNav();
+        updateProgressUI();
+        msgEl.style.color = "var(--duo-red)";
+        msgEl.textContent = "Este código pertence a outro e-mail e não pode ser usado nesta conta.";
+        showToast("E-mail não corresponde ao código.");
+        return;
+      }
+
+      localStorage.setItem(UNLOCK_STORAGE, "true");
+      localStorage.setItem(ACTIVE_VIP_SESSION_STORAGE, JSON.stringify({ email, code, activatedAt: new Date().toISOString() }));
+      applyUnlockState();
+      renderLevelsNav();
+      updateProgressUI();
+      renderActiveSessionBox();
+      msgEl.style.color = "var(--duo-green)";
+      msgEl.textContent = `Acesso vitalício ativado para ${email}! Níveis 2 a 5 desbloqueados.`;
+      showToast("Níveis 2 a 5 desbloqueados!");
+      setTimeout(() => fecharModal(), 900);
+    });
+
+    window.InstintoGOAdmin = {
+      bindEmailCode(email, code) {
+        const cleanEmail = normalizeEmail(email);
+        const cleanCode = (code || "").trim().toUpperCase();
+        if (!cleanEmail || !cleanCode) return false;
+        const map = getApprovedCodeMap();
+        map[cleanCode] = cleanEmail;
+        localStorage.setItem(APPROVED_EMAIL_CODES_STORAGE, JSON.stringify(map));
+
+    applyUnlockState();
+          renderLevelsNav();
+          updateProgressUI();
+        }
+
+    applyUnlockState();
+        renderLevelsNav();
+        updateProgressUI();
         msgEl.style.color = "var(--duo-green)";
-        msgEl.textContent = "Acesso VIP mensal (397/mês) aprovado e ativado! Níveis 2 a 5 desbloqueados.";
+        msgEl.textContent = "Acesso VIP mensal (Vitalício) aprovado e ativado! Níveis 2 a 5 desbloqueados.";
         showToast("Níveis 2 a 5 desbloqueados!");
         setTimeout(() => fecharModal(), 900);
       } else {
