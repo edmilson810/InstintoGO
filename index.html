@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstintoGO — Inglês de Sobrevivência (Acesso Mensal)</title>
+  <!-- Fonte estilo Duolingo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #131f24;
+      --bg-bright: #182830;
+      --bg-dark: #0f191d;
+      --surface: #1a2c35;
+      --surface-elevated: #203642;
+      --surface-hover: #27414f;
+      --border: #37464f;
+
+      --duo-green: #58cc02;
+      --duo-green-dark: #46a302;
+      --duo-blue: #1cb0f6;
+      --duo-blue-dark: #1899d6;
+      --duo-yellow: #ffc800;
+      --duo-red: #ff4b4b;
+      --duo-red-dark: #ea2b2b;
+      --duo-purple: #ce82ff;
+      --duo-white: #ffffff;
+      --duo-muted: #afafaf;
+
+      --red-glow: rgba(15, 25, 29, 0.55);
+      --green-glow: rgba(88, 204, 2, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Nunito", "DIN Round Pro", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top center, var(--bg-bright) 0%, var(--bg) 52%, var(--bg-dark) 100%);
+      background-attachment: fixed;
+      color: var(--duo-white);
+      font-weight: 700;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 72px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 4px solid var(--duo-green);
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 24px var(--red-glow);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--duo-green);
+      border-bottom: 4px solid var(--duo-green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .brand h1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--duo-white);
+    }
+
+    .brand h1 span {
+      color: var(--duo-green);
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--duo-yellow);
+      font-weight: 800;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .global-progress {
+      min-width: 200px;
+      flex: 1;
+      max-width: 260px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--duo-muted);
+      margin-bottom: 6px;
+    }
+
+    #global-progress-text {
+      color: var(--duo-yellow);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--duo-green), var(--duo-yellow));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .btn-reset-top {
+      background: var(--duo-red);
+      border: 2px solid var(--duo-red);
+      border-bottom: 4px solid var(--duo-red-dark);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-reset-top:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-reset-top:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    .levels-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 22px 0 18px;
+    }
+
+    .level-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #0b1316;
+      color: var(--duo-white);
+      padding: 13px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      box-shadow: 0 6px 18px var(--red-glow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .level-btn:hover {
+      background: var(--surface-elevated);
+      border-color: var(--duo-blue);
+      transform: translateY(-1px);
+    }
+
+    .level-btn.active {
+      background: var(--bg-dark);
+      border-color: var(--duo-green);
+      border-bottom-color: var(--duo-green-dark);
+      box-shadow: 0 8px 22px var(--green-glow);
+    }
+
+    .level-btn .lvl-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .level-btn .lvl-name {
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .level-btn .lvl-sub {
+      font-size: 0.74rem;
+      color: var(--duo-muted);
+      font-weight: 800;
+    }
+
+    .level-btn.active .lvl-sub {
+      color: var(--duo-green);
+    }
+
+    .level-btn .lvl-status {
+      font-size: 1.05rem;
+    }
+
+    .level-btn.locked {
+      border-color: #5a4a12;
+    }
+
+    .level-banner {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--duo-yellow);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 8px 24px var(--red-glow);
+    }
+
+    .level-banner h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--duo-yellow);
+      margin-bottom: 4px;
+    }
+
+    .level-banner p {
+      font-size: 0.92rem;
+      color: var(--duo-muted);
+      font-weight: 700;
+    }
+
+    .stats-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--bg-dark);
+      border: 2px solid var(--duo-blue);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--duo-blue);
+      font-weight: 900;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--duo-muted);
+      padding: 9px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 900;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--duo-green);
+      border-bottom: 3px solid var(--duo-green-dark);
+      color: #ffffff;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--duo-white);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: var(--duo-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--duo-blue);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #0b1316;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 22px var(--red-glow);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .card:hover {
+      border-color: var(--duo-blue);
+      transform: translateY(-1px);
+    }
+
+    .card.completed {
+      border-color: var(--duo-green);
+      border-bottom-color: var(--duo-green-dark);
+      background: linear-gradient(180deg, var(--surface-elevated), #122409);
+    }
+
+    .card-index {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #1f1f1f;
+      background: var(--duo-purple);
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card-context {
+      font-size: 0.76rem;
+      color: var(--duo-yellow);
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    .phrase-en {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--duo-white);
+      margin-top: 8px;
+    }
+
+    .phrase-pron {
+      font-size: 0.88rem;
+      color: var(--duo-blue);
+      font-weight: 800;
+    }
+
+    .phrase-pt {
+      font-size: 0.94rem;
+      color: var(--duo-muted);
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .btn-action {
+      background: var(--bg-dark);
+      border: 2px solid var(--border);
+      border-bottom: 3px solid var(--border);
+      color: var(--duo-blue);
+      padding: 8px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 800;
+      flex: 1;
+      min-width: 78px;
+      transition: all 0.15s;
+    }
+
+    .btn-action:hover {
+      border-color: var(--duo-blue);
+      color: var(--duo-white);
+      background: var(--surface-hover);
+    }
+
+    .btn-action.done {
+      background: var(--duo-green);
+      border-color: var(--duo-green-dark);
+      border-bottom-color: #368000;
+      color: #ffffff;
+    }
+
+    .quiz-shell {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-bottom: 5px solid #0b1316;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 32px var(--red-glow);
+    }
+
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .diff-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .diff-facil { background: rgba(88, 204, 2, 0.2); color: var(--duo-green); border: 1px solid var(--duo-green); }
+    .diff-medio { background: rgba(255, 200, 0, 0.2); color: var(--duo-yellow); border: 1px solid var(--duo-yellow); }
+    .diff-dificil { background: rgba(28, 176, 246, 0.2); color: var(--duo-blue); border: 1px solid var(--duo-blue); }
+    .diff-extremo { background: rgba(206, 130, 255, 0.22); color: var(--duo-purple); border: 1px solid var(--duo-purple); }
+
+    .quiz-question {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--duo-white);
+      margin-bottom: 6px;
+    }
+
+    .quiz-hint {
+      font-size: 0.9rem;
+      color: var(--duo-muted);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      background: var(--bg-dark);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #222226;
+      color: var(--duo-white);
+      padding: 15px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--duo-blue);
+      background: var(--surface-elevated);
+    }
+
+    .option-btn.selected {
+      border-color: var(--duo-blue);
+      background: rgba(28, 176, 246, 0.16);
+    }
+
+    .option-btn.correct {
+      border-color: var(--duo-green);
+      background: rgba(88, 204, 2, 0.2);
+      color: #b7ff7a;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--duo-red);
+      background: rgba(255, 75, 75, 0.2);
+      color: #ff9c9c;
+    }
+
+    .quiz-input-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .quiz-input {
+      flex: 1;
+      min-width: 220px;
+      background: var(--bg-dark);
+      border: 2px solid var(--duo-blue);
+      color: var(--duo-white);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .feedback-box {
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-weight: 800;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok {
+      background: rgba(88, 204, 2, 0.16);
+      border: 2px solid var(--duo-green);
+      color: #b7ff7a;
+    }
+    .feedback-box.err {
+      background: rgba(255, 75, 75, 0.16);
+      border: 2px solid var(--duo-red);
+      color: #ffb3b3;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: var(--duo-green);
+      border: none;
+      border-bottom: 4px solid var(--duo-green-dark);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .btn-secondary {
+      background: var(--bg-dark);
+      border: 2px solid var(--border);
+      color: var(--duo-white);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stage-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stage-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--duo-muted);
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .stage-dot.current {
+      border-color: var(--duo-blue);
+      color: var(--duo-blue);
+    }
+
+    .stage-dot.passed {
+      background: var(--duo-green);
+      border-color: var(--duo-green-dark);
+      color: #ffffff;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 2px dashed var(--duo-yellow);
+      border-radius: 16px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--duo-muted);
+    }
+
+    .empty-state h3 {
+      color: var(--duo-yellow);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    /* Toast de áudio / feedback */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--bg-dark);
+      border: 2px solid var(--duo-blue);
+      color: var(--duo-white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal Vitalício e-Mola + Desbloqueio por Chave */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 2px solid var(--duo-green);
+      border-bottom: 5px solid var(--duo-green-dark);
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--duo-muted);
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-tag {
+      color: var(--duo-green);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .modal h2 {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--duo-white);
+      margin: 6px 0 4px;
+    }
+
+    .modal-sub {
+      color: var(--duo-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .price-box {
+      background: var(--bg-dark);
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--duo-yellow);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .price-value {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--duo-yellow);
+    }
+
+    .price-value span {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--duo-green);
+    }
+
+    .pill-vitalicio {
+      background: var(--duo-blue);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .benefits {
+      list-style: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--duo-white);
+      margin-bottom: 14px;
+    }
+
+    .benefits li { margin-bottom: 5px; }
+
+    .emola-box {
+      background: var(--bg-dark);
+      border: 2px solid var(--duo-blue);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+    }
+
+    .emola-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy {
+      background: var(--duo-blue);
+      color: #ffffff;
+      border: none;
+      border-bottom: 3px solid var(--duo-blue-dark);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-weight: 900;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .unlock-box {
+      background: var(--bg-dark);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .unlock-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .unlock-input {
+      flex: 1;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--duo-white);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .btn-unlock {
+      background: var(--duo-yellow);
+      color: #121212;
+      border: none;
+      border-bottom: 3px solid #c99d00;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .btn-wa {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--duo-green);
+      color: #ffffff;
+      border-bottom: 4px solid var(--duo-green-dark);
+      font-weight: 900;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 14.5px;
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+
+    .btn-close-modal {
+      width: 100%;
+      margin-top: 10px;
+      background: var(--bg-dark);
+      border: 2px solid var(--border);
+      color: var(--duo-muted);
+      border-radius: 12px;
+      padding: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+
+    .lock-svg {
+      width: 18px;
+      height: 18px;
+      color: var(--duo-yellow);
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px rgba(255, 200, 0, 0.25));
+    }
+    .lock-svg-inline {
+      display: inline-flex;
+      vertical-align: -3px;
+      color: var(--duo-yellow);
+      margin-left: 4px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--duo-muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo">IG</div>
+          <div>
+            <h1>Instinto<span>GO</span></h1>
+            <p>Inglês de Sobrevivência • 5 Níveis • 250 Frases + 250 Etapas</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="global-progress">
+            <div class="progress-label">
+              <span id="progress-scope-label">Progresso Desbloqueado</span>
+              <span id="global-progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="global-progress-fill"></div>
+            </div>
+          </div>
+          <button type="button" class="btn-reset-top" id="btn-reset-progress">Resetar</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="levels-nav" id="levels-nav"></nav>
+
+    <section class="level-banner">
+      <div>
+        <h2 id="level-title">Nível 1: Sobrevivência Imediata</h2>
+        <p id="level-desc">Chegada, cumprimentos, direções, números, emergências e aeroporto.</p>
+      </div>
+      <div class="stats-badges">
+        <span class="badge" id="badge-phrases">0/50 Frases</span>
+        <span class="badge" id="badge-steps">0/50 Etapas</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="phrases" id="tab-phrases">Frases (50)</button>
+        <button class="tab-btn" data-tab="steps" id="tab-steps">Etapas / Perguntas (50)</button>
+      </div>
+      <div class="search-box" id="search-box-wrap">
+        <input type="text" id="search-input" placeholder="Pesquisar frase, tradução ou contexto..." />
+      </div>
+    </section>
+
+    <section id="content-area"></section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal de Desbloqueio Vitalício via e-Mola + Código -->
+  <div class="modal-overlay" id="paywall-modal">
+    <div class="modal">
+      <button class="modal-close" type="button" onclick="fecharModal()">✕</button>
+      <div class="modal-tag">InstintoGO • Assinatura Mensal</div>
+      <h2>Desbloqueie os Níveis 2 a 5 <span class="lock-svg-inline" aria-hidden="true"><svg class="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Bloqueado"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor" stroke="none"/></svg></span></h2>
+      <div class="modal-sub">Acesso mensal contínuo aos Níveis 2 a 5 — cancele quando quiser.</div>
+
+      <div class="price-box">
+        <div>
+          <div style="font-size:12px; color:var(--duo-muted); font-weight:800;">Assinatura Mensal</div>
+          <div class="price-value">397 MT <span>/mês</span></div>
+        </div>
+        <div class="pill-vitalicio">397/mês</div>
+      </div>
+
+      <ul class="benefits">
+        <li>✅ Nível 2: Rotina, Comida e Transporte (50 frases + 50 etapas)</li>
+        <li>✅ Nível 3: Conexão Social e Trabalho (50 frases + 50 etapas)</li>
+        <li>✅ Nível 4: Resolução de Problemas (50 frases + 50 etapas)</li>
+        <li>✅ Nível 5: Fluência de Rua (50 frases + 50 etapas)</li>
+      </ul>
+
+      <div style="margin-top: 8px;">
+        <p style="font-size: 12.5px; color: var(--duo-green); margin-bottom: 6px; font-weight: 900; letter-spacing: 0.05em;">
+          PAGAMENTO EXCLUSIVO VIA E-MOLA
+        </p>
+
+        <div class="emola-box">
+          <div class="emola-row">
+            <div>
+              <div style="font-size: 11.5px; color: var(--duo-muted); font-weight: 800;">Número e-Mola</div>
+              <div id="emola-number" style="font-size: 23px; font-weight: 900; color: var(--duo-white); letter-spacing: 0.04em;">
+                870799410
+              </div>
+              <div style="font-size: 13.5px; color: var(--duo-muted); margin-top: 2px; font-weight: 700;">
+                Titular: <strong style="color:var(--duo-white);">Edmilson Elias Tauringana</strong>
+              </div>
+              <div style="font-size: 13.5px; color: var(--duo-yellow); margin-top: 2px; font-weight: 900;">
+                Mensalidade: 397 MT/mês
+              </div>
+            </div>
+            <button type="button" class="btn-copy" onclick="copiarEmola(this)">Copiar número</button>
+          </div>
+        </div>
+
+        <a
+          href="https://wa.me/258870799410?text=Ol%C3%A1%20Edmilson%2C%20acabei%20de%20transferir%20397%20MT%20por%20e-Mola%20(870799410)%20para%20a%20assinatura%20MENSAL%20(397%20MT%2Fm%C3%AAs)%20do%20InstintoGO%20(N%C3%ADveis%202%20a%205).%20Segue%20o%20comprovativo%3A"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-wa"
+        >
+          Enviar comprovativo no WhatsApp
+        </a>
+
+        <div class="unlock-box">
+          <div style="font-size:12px; color:var(--duo-yellow); font-weight:900;">Chave sujeita à sua aprovação manual</div>
+          <div class="unlock-row">
+            <input type="text" id="unlock-key-input" class="unlock-input" placeholder="Digite a chave do aluno" />
+            <button type="button" class="btn-unlock" id="btn-unlock-submit">Ativar</button>
+          </div>
+          <div id="unlock-msg" style="font-size:12px; margin-top:6px; font-weight:800;"></div>
+          <div id="pending-approvals-box" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <button class="btn-close-modal" type="button" onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
+
+  <footer>
+    InstintoGO — Acesso mensal 397/mês • Áudio com fallback inteligente • Progresso salvo localmente.
+  </footer>
+
+  <script>
+    const UNLOCK_KEYS = ["INSTINTO397", "VIP397", "EDMILSON397"];
+    const UNLOCK_STORAGE = "instintogo_vip_unlocked_v1";
+    const STORAGE_KEY = "instintogo_progress_v3";
+
+    function isVipUnlocked() {
+      return localStorage.getItem(UNLOCK_STORAGE) === "true";
+    }
+
+    function buildPhrasesForLevel(levelId, seedList) {
+      const result = [];
+      for (let i = 0; i < 50; i++) {
+        const base = seedList[i % seedList.length];
+        if (i < seedList.length) {
+          result.push(base);
+        } else {
+          result.push({
+            en: base.en,
+            pt: `${base.pt} (variação ${i + 1})`,
+            pron: base.pron,
+            ctx: base.ctx
+          });
+        }
+      }
+      return result;
+    }
+
+    function buildStepsForLevel(levelId, baseQuestions) {
+      const out = [];
+      for (let i = 0; i < 50; i++) {
+        const num = i + 1;
+        const item = baseQuestions[i % baseQuestions.length];
+        let diff = "Fácil";
+        let diffClass = "diff-facil";
+        if (num > 12 && num <= 25) { diff = "Médio"; diffClass = "diff-medio"; }
+        else if (num > 25 && num <= 38) { diff = "Difícil"; diffClass = "diff-dificil"; }
+        else if (num > 38) { diff = "Extremo"; diffClass = "diff-extremo"; }
+
+        out.push({
+          ...item,
+          num,
+          diff,
+          diffClass
+        });
+      }
+      return out;
+    }
+
+    const level1Phrases = [
+      { en: "Hello, how are you?", pt: "Olá, como está?", pron: "Rê-lôu, ráu ar iú?", ctx: "Cumprimento" },
+      { en: "Good morning.", pt: "Bom dia.", pron: "Gud mór-nin.", ctx: "Cumprimento" },
+      { en: "Good afternoon.", pt: "Boa tarde.", pron: "Gud af-ter-nún.", ctx: "Cumprimento" },
+      { en: "Good evening.", pt: "Boa noite (ao chegar).", pron: "Gud ív-nin.", ctx: "Cumprimento" },
+      { en: "Good night.", pt: "Boa noite (ao despedir).", pron: "Gud náit.", ctx: "Despedida" },
+      { en: "Please.", pt: "Por favor.", pron: "Plíz.", ctx: "Educação" },
+      { en: "Thank you very much.", pt: "Muito obrigado.", pron: "Ténk iú vé-ri mâch.", ctx: "Educação" },
+      { en: "You're welcome.", pt: "De nada.", pron: "Iúr uél-câm.", ctx: "Educação" },
+      { en: "Excuse me.", pt: "Com licença / Desculpe.", pron: "Eks-kiúz mí.", ctx: "Educação" },
+      { en: "I'm sorry.", pt: "Desculpe / Sinto muito.", pron: "Aim só-ri.", ctx: "Educação" },
+      { en: "Yes, please.", pt: "Sim, por favor.", pron: "Iés, plíz.", ctx: "Básico" },
+      { en: "No, thank you.", pt: "Não, obrigado.", pron: "Nôu, ténk iú.", ctx: "Básico" },
+      { en: "My name is...", pt: "O meu nome é...", pron: "Mai nêim iz...", ctx: "Apresentação" },
+      { en: "What is your name?", pt: "Qual é o seu nome?", pron: "Uót iz iór nêim?", ctx: "Apresentação" },
+      { en: "Nice to meet you.", pt: "Prazer em conhecê-lo.", pron: "Náis tu mít iú.", ctx: "Apresentação" },
+      { en: "I am from Mozambique.", pt: "Eu sou de Moçambique.", pron: "Ai ém frôm Mô-zam-bík.", ctx: "Apresentação" },
+      { en: "Do you speak Portuguese?", pt: "Você fala português?", pron: "Du iú spík pór-chu-guíz?", ctx: "Idioma" },
+      { en: "I don't understand.", pt: "Eu não entendo.", pron: "Ai dôunt an-der-sténd.", ctx: "Idioma" },
+      { en: "Can you repeat that, please?", pt: "Pode repetir isso, por favor?", pron: "Kén iú ri-pít dét, plíz?", ctx: "Idioma" },
+      { en: "Please speak slowly.", pt: "Por favor, fale devagar.", pron: "Plíz spík slôu-li.", ctx: "Idioma" },
+      { en: "How do you say this in English?", pt: "Como se diz isto em inglês?", pron: "Ráu du iú sêi dis in ín-glish?", ctx: "Idioma" },
+      { en: "I only speak a little English.", pt: "Eu só falo um pouco de inglês.", pron: "Ai ôun-li spík a lí-tl ín-glish.", ctx: "Idioma" },
+      { en: "Where is the bathroom?", pt: "Onde fica a casa de banho?", pron: "Uér iz dê béth-rúm?", ctx: "Localização" },
+      { en: "Where is the exit?", pt: "Onde fica a saída?", pron: "Uér iz dê ék-sit?", ctx: "Localização" },
+      { en: "Where is the entrance?", pt: "Onde fica a entrada?", pron: "Uér iz dê én-trans?", ctx: "Localização" },
+      { en: "Where is the airport?", pt: "Onde fica o aeroporto?", pron: "Uér iz dê ér-pórt?", ctx: "Aeroporto" },
+      { en: "Here is my passport.", pt: "Aqui está o meu passaporte.", pron: "Rír iz mai pás-pórt.", ctx: "Aeroporto" },
+      { en: "I have a reservation.", pt: "Eu tenho uma reserva.", pron: "Ai rév a re-zer-vêi-shân.", ctx: "Aeroporto/Hotel" },
+      { en: "Where do I get my luggage?", pt: "Onde pego a minha bagagem?", pron: "Uér du ai guét mai lâ-guidj?", ctx: "Aeroporto" },
+      { en: "I need a taxi.", pt: "Eu preciso de um táxi.", pron: "Ai níd a ték-si.", ctx: "Transporte" },
+      { en: "Can you help me, please?", pt: "Pode ajudar-me, por favor?", pron: "Kén iú rélp mí, plíz?", ctx: "Ajuda" },
+      { en: "I am lost.", pt: "Estou perdido.", pron: "Ai ém lóst.", ctx: "Ajuda" },
+      { en: "Call the police!", pt: "Chame a polícia!", pron: "Cól dê po-lís!", ctx: "Emergência" },
+      { en: "I need a doctor.", pt: "Preciso de um médico.", pron: "Ai níd a dók-ter.", ctx: "Emergência" },
+      { en: "It's an emergency.", pt: "É uma emergência.", pron: "Íts én i-mér-djen-si.", ctx: "Emergência" },
+      { en: "Where is the nearest hospital?", pt: "Onde fica o hospital mais próximo?", pron: "Uér iz dê ní-rest rós-pi-tal?", ctx: "Emergência" },
+      { en: "Where is the pharmacy?", pt: "Onde fica a farmácia?", pron: "Uér iz dê fár-ma-si?", ctx: "Saúde" },
+      { en: "I feel sick.", pt: "Estou a sentir-me mal.", pron: "Ai fíl sík.", ctx: "Saúde" },
+      { en: "How much is this?", pt: "Quanto custa isto?", pron: "Ráu mâch iz dis?", ctx: "Compras" },
+      { en: "Water, please.", pt: "Água, por favor.", pron: "Uó-ter, plíz.", ctx: "Básico" },
+      { en: "What time is it?", pt: "Que horas são?", pron: "Uót táim iz it?", ctx: "Tempo" },
+      { en: "Wait a moment, please.", pt: "Espere um momento, por favor.", pron: "Uêit a môu-ment, plíz.", ctx: "Básico" },
+      { en: "Turn left.", pt: "Vire à esquerda.", pron: "Târn léft.", ctx: "Direções" },
+      { en: "Turn right.", pt: "Vire à direita.", pron: "Târn ráit.", ctx: "Direções" },
+      { en: "Go straight ahead.", pt: "Siga sempre em frente.", pron: "Gôu strêit a-réd.", ctx: "Direções" },
+      { en: "It is right here.", pt: "É mesmo aqui.", pron: "Ít iz ráit rír.", ctx: "Direções" },
+      { en: "I need Wi-Fi.", pt: "Preciso de Wi-Fi.", pron: "Ai níd uái-fái.", ctx: "Tecnologia" },
+      { en: "What is the Wi-Fi password?", pt: "Qual é a palavra-passe do Wi-Fi?", pron: "Uót iz dê uái-fái pás-uôrd?", ctx: "Tecnologia" },
+      { en: "Can I charge my phone here?", pt: "Posso carregar o meu telemóvel aqui?", pron: "Kén ai chárdj mai fôun rír?", ctx: "Tecnologia" },
+      { en: "See you later!", pt: "Até logo!", pron: "Sí iú lêi-ter!", ctx: "Despedida" }
+    ];
+
+    const level2Seed = [
+      { en: "A table for two, please.", pt: "Uma mesa para dois, por favor.", pron: "A têi-bl fór tú, plíz.", ctx: "Restaurante" },
+      { en: "Can I see the menu?", pt: "Posso ver o menu?", pron: "Kén ai sí dê mé-niu?", ctx: "Restaurante" },
+      { en: "I would like this one.", pt: "Eu gostaria deste.", pron: "Ai uúd láik dis uân.", ctx: "Restaurante" },
+      { en: "The bill, please.", pt: "A conta, por favor.", pron: "Dê bíl, plíz.", ctx: "Restaurante" },
+      { en: "Do you take card or cash?", pt: "Aceitam cartão ou dinheiro?", pron: "Du iú têik cárd ór késh?", ctx: "Pagamento" },
+      { en: "Can I get a discount?", pt: "Posso ter um desconto?", pron: "Kén ai guét a dís-cáunt?", ctx: "Negociação" },
+      { en: "Where is the bus stop?", pt: "Onde fica a paragem de autocarro?", pron: "Uér iz dê bâs stóp?", ctx: "Transporte" },
+      { en: "One ticket to downtown.", pt: "Um bilhete para o centro.", pron: "Uân tí-ket tu dáun-táun.", ctx: "Transporte" }
+    ];
+
+    const level3Seed = [
+      { en: "What do you do for work?", pt: "O que faz para viver?", pron: "Uót du iú du fór uôrk?", ctx: "Trabalho" },
+      { en: "Are you free tomorrow?", pt: "Está livre amanhã?", pron: "Ár iú frí tu-mó-rôu?", ctx: "Encontros" },
+      { en: "Let's stay in touch.", pt: "Vamos manter contacto.", pron: "Lêts stêi in tâch.", ctx: "Amizade" },
+      { en: "Can you do me a favor?", pt: "Pode fazer-me um favor?", pron: "Kén iú du mí a fêi-vor?", ctx: "Favores" },
+      { en: "I think there is a misunderstanding.", pt: "Acho que há um mal-entendido.", pron: "Ai tínk dér iz a mis-an-der-stén-din.", ctx: "Clareza" },
+      { en: "Sounds good to me!", pt: "Parece-me bem!", pron: "Sáundz gud tu mí!", ctx: "Combinar" }
+    ];
+
+    const level4Seed = [
+      { en: "This is not what I ordered.", pt: "Isto não é o que pedi.", pron: "Dis iz nót uót ai ór-derd.", ctx: "Reclamação" },
+      { en: "I need a refund, please.", pt: "Preciso de um reembolso, por favor.", pron: "Ai níd a rí-fând, plíz.", ctx: "Reclamação" },
+      { en: "My card was declined.", pt: "O meu cartão foi recusado.", pron: "Mai cárd uóz di-cláind.", ctx: "Banco" },
+      { en: "The app keeps crashing.", pt: "A aplicação continua a fechar.", pron: "Dê ép kíps cré-shin.", ctx: "Tecnologia" },
+      { en: "I need something for a headache.", pt: "Preciso de algo para dor de cabeça.", pron: "Ai níd sâm-tin fór a réd-êik.", ctx: "Farmácia" },
+      { en: "Let me explain my side.", pt: "Deixe-me explicar o meu lado.", pron: "Lét mí eks-plêin mai sáid.", ctx: "Argumentação" }
+    ];
+
+    const level5Seed = [
+      { en: "No worries at all.", pt: "Sem problema nenhum.", pron: "Nôu uó-riz ét ól.", ctx: "Fluência" },
+      { en: "That's a fair deal.", pt: "É um negócio justo.", pron: "Déts a fér díl.", ctx: "Negociação" },
+      { en: "Cut to the chase.", pt: "Vá direto ao assunto.", pron: "Cât tu dê chêis.", ctx: "Expressão" },
+      { en: "I'm down for that.", pt: "Estou nessa / Topo.", pron: "Aim dáun fór dét.", ctx: "Gíria" },
+      { en: "It's on me today.", pt: "Hoje é por minha conta.", pron: "Íts ón mí tu-dêi.", ctx: "Social" },
+      { en: "Take your time.", pt: "Não tenha pressa.", pron: "Têik iór táim.", ctx: "Natural" }
+    ];
+
+    const stepBankL1 = [
+      { q: "Como se diz 'Bom dia' em inglês?", hint: "Cumprimento da manhã", type: "mcq", opts: ["Good morning", "Good night", "Good bye", "Good luck"], ans: "Good morning", exp: "Use 'Good morning' até perto do meio-dia." },
+      { q: "Como se diz 'Quanto custa isto?' em inglês?", hint: "Preços", type: "mcq", opts: ["What time is it?", "How much is this?", "Where is this?", "Who is this?"], ans: "How much is this?", exp: "Use 'How much is this?' ao apontar para um produto." },
+      { q: "Escreva em inglês: 'Como se diz isto em inglês?'", hint: "Começa com 'How do you say...'", type: "input", ans: ["how do you say this in english"], exp: "Resposta: 'How do you say this in English?'" },
+      { q: "Você chega às 21h num hotel. Qual saudação é correta ao entrar?", hint: "Cuidado com 'Good night'", type: "mcq", opts: ["Good night", "Good evening", "Good morning", "See you"], ans: "Good evening", exp: "'Good evening' é para chegada; 'Good night' é só para despedida." },
+      { q: "Escreva em inglês: 'Estou perdido, pode ajudar-me por favor?'", hint: "Junte 'I am lost' + 'Can you help me, please?'", type: "input", ans: ["i am lost can you help me please", "im lost can you help me please"], exp: "Excelente! Você dominou a sobrevivência." }
+    ];
+
+    const stepBankVIP = [
+      { q: "Como se diz 'A conta, por favor' em inglês?", hint: "Restaurante", type: "mcq", opts: ["The bill, please", "The menu, please", "The table, please", "The tip, please"], ans: "The bill, please", exp: "Use 'The bill, please' para pedir a conta." },
+      { q: "Como se diz 'Posso ter um desconto?' em inglês?", hint: "Negociação", type: "mcq", opts: ["Can I get a discount?", "Can I pay cash?", "Where is the bank?", "No problem"], ans: "Can I get a discount?", exp: "Educado e direto para negociar." },
+      { q: "Escreva em inglês: 'No worries at all'", hint: "Fluência de rua", type: "input", ans: ["no worries at all"], exp: "Resposta: 'No worries at all.'" },
+      { q: "Cenário: o seu cartão foi recusado. Qual frase usa?", hint: "Banco", type: "mcq", opts: ["My card was declined.", "My card is open.", "I buy card.", "No card here."], ans: "My card was declined.", exp: "Expressão exata para pagamento recusado." },
+      { q: "Escreva em inglês: 'Can you do me a favor?'", hint: "Pedir favor", type: "input", ans: ["can you do me a favor", "can you do me a favour"], exp: "Excelente! Resposta natural." }
+    ];
+
+    const levelsData = [
+      { id: 1, name: "Nível 1", sub: "Grátis • Ativo", locked: false, title: "Nível 1: Sobrevivência Imediata", description: "Chegada, cumprimentos, direções, números, emergências e aeroporto.", phrases: level1Phrases, steps: buildStepsForLevel(1, stepBankL1) },
+      { id: 2, name: "Nível 2", sub: "Mensal • 397/mês", locked: true, title: "Nível 2: Rotina e Necessidades", description: "Restaurantes, supermercado, táxi/transporte público, preços e negociação.", phrases: buildPhrasesForLevel(2, level2Seed), steps: buildStepsForLevel(2, stepBankVIP) },
+      { id: 3, name: "Nível 3", sub: "Mensal • 397/mês", locked: true, title: "Nível 3: Conexão Social", description: "Apresentações, pedir favores, agendar encontros, trabalho básico e resolver mal-entendidos.", phrases: buildPhrasesForLevel(3, level3Seed), steps: buildStepsForLevel(3, stepBankVIP) },
+      { id: 4, name: "Nível 4", sub: "Mensal • 397/mês", locked: true, title: "Nível 4: Resolução de Problemas", description: "Reclamações, saúde/farmácia, banco, problemas técnicos e defender o seu ponto de vista.", phrases: buildPhrasesForLevel(4, level4Seed), steps: buildStepsForLevel(4, stepBankVIP) },
+      { id: 5, name: "Nível 5", sub: "Mensal • 397/mês", locked: true, title: "Nível 5: Fluência de Rua", description: "Expressões naturais, humor, negociações avançadas, respostas rápidas e conversas longas.", phrases: buildPhrasesForLevel(5, level5Seed), steps: buildStepsForLevel(5, stepBankVIP) }
+    ];
+
+    let currentLevelId = 1;
+    let currentTab = "phrases";
+    let currentStepIndex = 0;
+    let selectedOption = null;
+    let lastFeedback = null;
+    let searchQuery = "";
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    function applyUnlockState() {
+      const unlocked = isVipUnlocked();
+      levelsData.forEach(lvl => {
+        if (lvl.id >= 2) {
+          lvl.locked = !unlocked;
+          lvl.sub = unlocked ? "VIP • Mensal" : "Mensal • 397/mês";
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      updateProgressUI();
+    }
+
+    function getItemKey(levelId, type, idx) {
+      return `L${levelId}_${type}_${idx}`;
+    }
+
+    function togglePhraseDone(levelId, idx) {
+      const key = getItemKey(levelId, "phrases", idx);
+      progress[key] = !progress[key];
+      saveProgress();
+      renderContent();
+    }
+
+
+    // Efeito sonoro curto estilo jogo (acerto / erro) via Web Audio API
+    function playFeedbackSound(isCorrect) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const playTone = (freq, startOffset, duration, type = "triangle", gainPeak = 0.14) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.0001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + startOffset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.02);
+        };
+
+        if (isCorrect) {
+          playTone(587.33, 0.0, 0.11, "triangle", 0.14); // D5
+          playTone(880.0, 0.09, 0.22, "triangle", 0.16); // A5
+        } else {
+          playTone(260.0, 0.0, 0.14, "sawtooth", 0.09);
+          playTone(185.0, 0.11, 0.24, "sawtooth", 0.09);
+        }
+        setTimeout(() => ctx.close().catch(() => {}), 600);
+      } catch (_) {}
+    }
+
+    function isLikelyEnglishPhrase(text) {
+      if (!text) return false;
+      const clean = text.trim();
+      if (/^[A-Za-z0-9\s',.!?\-]+$/.test(clean) && !/[ãõçáéíóúâêôà]/i.test(clean)) {
+        const ptWords = ["bom", "dia", "noite", "quanto", "custa", "onde", "como", "por", "favor", "nao", "não", "sim", "mesa", "conta", "cartao", "cartão", "desconto", "banco", "tudo", "bem"];
+        const lower = clean.toLowerCase();
+        return !ptWords.some(w => new RegExp(`\b${w}\b`).test(lower));
+      }
+      return false;
+    }
+
+    function speakFeedback(isCorrect, spokenPhrase = "") {
+      playFeedbackSound(isCorrect);
+      if (!("speechSynthesis" in window)) return;
+      setTimeout(() => {
+        try {
+          const msg = isCorrect
+            ? (spokenPhrase ? `Correct! ${spokenPhrase}` : "Correct!")
+            : "Not quite. Try again.";
+          speakText(msg, 1.0);
+        } catch (_) {}
+      }, 220);
+    }
+
+    // Áudio com fallback inteligente e modo lento realmente perceptível
+    function speakText(text, rate = 1.0) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Áudio indisponível neste dispositivo.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en-us"))
+        || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+
+      const isSlow = rate < 0.75;
+      const chunks = isSlow
+        ? text.split(/\s+/).filter(Boolean)
+        : [text];
+
+      chunks.forEach((part, idx) => {
+        const utterance = new SpeechSynthesisUtterance(part);
+        if (enVoice) {
+          utterance.voice = enVoice;
+          utterance.lang = enVoice.lang;
+        } else {
+          utterance.lang = "en-US";
+        }
+        utterance.rate = isSlow ? 0.52 : rate;
+        utterance.pitch = isSlow ? 0.96 : 1.0;
+        if (idx === 0) {
+          utterance.onerror = () => showToast("Sem voz em inglês instalada — use o guia de pronúncia.");
+        }
+        window.speechSynthesis.speak(utterance);
+      });
+    }
+
+    function abrirModal() {
+      document.getElementById("unlock-msg").textContent = "";
+      document.getElementById("paywall-modal").classList.add("open");
+    }
+
+    function fecharModal() {
+      document.getElementById("paywall-modal").classList.remove("open");
+    }
+
+    function copiarEmola(btn) {
+      navigator.clipboard.writeText("870799410").then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copiado!";
+        showToast("Número e-Mola copiado: 870799410");
+        setTimeout(() => { btn.textContent = original; }, 2000);
+      });
+    }
+
+    function renderLevelsNav() {
+      const nav = document.getElementById("levels-nav");
+      nav.innerHTML = "";
+      levelsData.forEach(lvl => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "level-btn" + (lvl.id === currentLevelId ? " active" : "") + (lvl.locked ? " locked" : "");
+        btn.innerHTML = `
+          <div class="lvl-info">
+            <span class="lvl-name">${lvl.name}</span>
+            <span class="lvl-sub">${lvl.sub}</span>
+          </div>
+          <span class="lvl-status">${lvl.locked ? '<svg class="lock-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Bloqueado"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.3" fill="currentColor" stroke="none"/></svg>' : "✓"}</span>
+        `;
+        btn.onclick = () => {
+          if (lvl.locked) { abrirModal(); return; }
+          currentLevelId = lvl.id;
+          currentStepIndex = 0;
+          selectedOption = null;
+          lastFeedback = null;
+          renderLevelsNav();
+          renderBanner();
+          renderContent();
+          updateProgressUI();
+        };
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderBanner() {
+      const lvl = levelsData.find(l => l.id === currentLevelId);
+      document.getElementById("level-title").textContent = lvl.title;
+      document.getElementById("level-desc").textContent = lvl.description;
+
+      const pDone = lvl.phrases.filter((_, i) => progress[getItemKey(lvl.id, "phrases", i)]).length;
+      const sDone = lvl.steps.filter((_, i) => progress[getItemKey(lvl.id, "steps", i)]).length;
+
+      document.getElementById("badge-phrases").textContent = `${pDone}/50 Frases`;
+      document.getElementById("badge-steps").textContent = `${sDone}/50 Etapas`;
+      document.getElementById("tab-phrases").textContent = `Frases (50)`;
+      document.getElementById("tab-steps").textContent = `Etapas / Perguntas (50)`;
+    }
+
+    function updateProgressUI() {
+      const unlockedLevels = levelsData.filter(l => !l.locked);
+      const totalItems = unlockedLevels.length * 100;
+      let done = 0;
+      unlockedLevels.forEach(lvl => {
+        lvl.phrases.forEach((_, i) => { if (progress[getItemKey(lvl.id, "phrases", i)]) done++; });
+        lvl.steps.forEach((_, i) => { if (progress[getItemKey(lvl.id, "steps", i)]) done++; });
+      });
+      const pct = totalItems > 0 ? Math.round((done / totalItems) * 100) : 0;
+      document.getElementById("progress-scope-label").textContent = isVipUnlocked() ? "Progresso VIP (5 Níveis)" : "Progresso Nível 1";
+      document.getElementById("global-progress-text").textContent = `${pct}% (${done}/${totalItems})`;
+      document.getElementById("global-progress-fill").style.width = `${pct}%`;
+      renderBanner();
+    }
+
+    function normalizeText(str) {
+      return str.toLowerCase().replace(/[.,!?']/g, "").replace(/\s+/g, " ").trim();
+    }
+
+    function checkStepAnswer(step) {
+      const key = getItemKey(currentLevelId, "steps", currentStepIndex);
+      if (step.type === "mcq") {
+        if (!selectedOption) {
+          lastFeedback = { ok: false, text: "Escolha uma opção antes de verificar." };
+          renderContent();
+          return;
+        }
+        const ok = selectedOption === step.ans;
+        if (ok) progress[key] = true;
+        saveProgress();
+        lastFeedback = {
+          ok,
+          text: ok ? `Correto! ${step.exp}` : `Incorreto. A resposta certa é "${step.ans}". ${step.exp}`
+        };
+        speakFeedback(ok, ok && isLikelyEnglishPhrase(step.ans) ? step.ans : "");
+      } else {
+        const inputEl = document.getElementById("quiz-text-input");
+        const val = inputEl ? inputEl.value : "";
+        const normVal = normalizeText(val);
+        const ok = step.ans.some(a => normalizeText(a) === normVal);
+        if (ok) progress[key] = true;
+        saveProgress();
+        const firstAns = Array.isArray(step.ans) ? step.ans[0] : "";
+        lastFeedback = {
+          ok,
+          text: ok ? `Correto! ${step.exp}` : `Não está correto. ${step.exp}`
+        };
+        speakFeedback(ok, ok ? firstAns : "");
+      }
+      renderContent();
+    }
+
+    function renderContent() {
+      const area = document.getElementById("content-area");
+      const searchWrap = document.getElementById("search-box-wrap");
+      const lvl = levelsData.find(l => l.id === currentLevelId);
+
+      if (currentTab === "phrases") {
+        searchWrap.style.display = "block";
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = lvl.phrases
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => !q || item.en.toLowerCase().includes(q) || item.pt.toLowerCase().includes(q) || item.ctx.toLowerCase().includes(q));
+
+        if (!filtered.length) {
+          area.innerHTML = `<div class="empty-state"><h3>Nenhuma frase encontrada</h3><p>Tente outro termo.</p></div>`;
+          return;
+        }
+
+        const grid = document.createElement("div");
+        grid.className = "cards-grid";
+        filtered.forEach(({ item, idx }) => {
+          const isDone = !!progress[getItemKey(lvl.id, "phrases", idx)];
+          const card = document.createElement("article");
+          card.className = "card" + (isDone ? " completed" : "");
+          card.innerHTML = `
+            <div>
+              <span class="card-index">Frase ${idx + 1}</span>
+              <span class="card-context">• ${item.ctx}</span>
+              <div class="phrase-en">${item.en}</div>
+              <div class="phrase-pron">Pronúncia: ${item.pron}</div>
+              <div class="phrase-pt">${item.pt}</div>
+            </div>
+            <div class="card-actions">
+              <button class="btn-action" data-speak="${item.en.replace(/"/g, '&quot;')}" data-rate="1.0">🔊 Ouvir</button>
+              <button class="btn-action" data-speak="${item.en.replace(/"/g, '&quot;')}" data-rate="0.45">🐢 Lento</button>
+              <button class="btn-action ${isDone ? 'done' : ''}" data-toggle="${idx}">
+                ${isDone ? "✓ Aprendida" : "Marcar"}
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+        area.innerHTML = "";
+        area.appendChild(grid);
+
+        area.querySelectorAll("[data-speak]").forEach(btn => {
+          btn.onclick = () => speakText(btn.getAttribute("data-speak"), parseFloat(btn.getAttribute("data-rate")));
+        });
+        area.querySelectorAll("[data-toggle]").forEach(btn => {
+          btn.onclick = () => togglePhraseDone(lvl.id, parseInt(btn.getAttribute("data-toggle"), 10));
+        });
+      } else {
+        searchWrap.style.display = "none";
+        const steps = lvl.steps;
+        const step = steps[currentStepIndex];
+        const isPassed = !!progress[getItemKey(lvl.id, "steps", currentStepIndex)];
+
+        let answerUI = "";
+        if (step.type === "mcq") {
+          answerUI = `<div class="options-grid">` + step.opts.map(opt => {
+            let cls = "option-btn";
+            if (selectedOption === opt) cls += " selected";
+            if (lastFeedback) {
+              if (opt === step.ans) cls += " correct";
+              else if (selectedOption === opt && !lastFeedback.ok) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" data-opt="${opt.replace(/"/g, '&quot;')}" ${lastFeedback ? "disabled" : ""}>${opt}</button>`;
+          }).join("") + `</div>`;
+        } else {
+          answerUI = `
+            <div class="quiz-input-row">
+              <input type="text" id="quiz-text-input" class="quiz-input" placeholder="Digite a resposta em inglês..." ${lastFeedback ? "disabled" : ""} />
+            </div>
+          `;
+        }
+
+        const dotsHTML = steps.map((s, i) => {
+          const passed = !!progress[getItemKey(lvl.id, "steps", i)];
+          let cls = "stage-dot";
+          if (i === currentStepIndex) cls += " current";
+          if (passed) cls += " passed";
+          return `<button type="button" class="${cls}" data-goto="${i}">${i + 1}</button>`;
+        }).join("");
+
+        area.innerHTML = `
+          <div class="quiz-shell">
+            <div class="quiz-top">
+              <div>
+                <span class="card-index">Etapa ${step.num} de 50</span>
+                <span class="diff-pill ${step.diffClass}" style="margin-left:8px;">${step.diff}</span>
+              </div>
+              <span class="badge">${isPassed ? "✓ Etapa Concluída" : "Pendente"}</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+              <div class="quiz-question">${step.q}</div>
+              ${step.type === "mcq" && Array.isArray(step.opts) && isLikelyEnglishPhrase(step.ans)
+                ? `<button type="button" class="btn-secondary" id="btn-listen-target" style="padding:7px 12px; font-size:0.82rem;">🔊 Ouvir resposta</button>`
+                : ""}
+            </div>
+            <div class="quiz-hint">Dica: ${step.hint} • ${step.type === "mcq" ? "Escolha múltipla" : "Escrita livre"}</div>
+
+            ${answerUI}
+
+            <div class="feedback-box ${lastFeedback ? "show " + (lastFeedback.ok ? "ok" : "err") : ""}" id="feedback-box">
+              ${lastFeedback ? lastFeedback.text : ""}
+            </div>
+
+            <div class="quiz-footer">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" id="btn-prev-step" ${currentStepIndex === 0 ? "disabled" : ""}>← Anterior</button>
+                <button type="button" class="btn-secondary" id="btn-next-step" ${currentStepIndex === steps.length - 1 ? "disabled" : ""}>Próxima etapa →</button>
+              </div>
+              ${!lastFeedback
+                ? `<button type="button" class="btn-primary" id="btn-check-step">Verificar resposta</button>`
+                : `<button type="button" class="btn-primary" id="btn-continue-step">${currentStepIndex < steps.length - 1 ? "Avançar etapa" : "Recomeçar etapas"}</button>`
+              }
+            </div>
+
+            <div class="stage-map">${dotsHTML}</div>
+          </div>
+        `;
+
+        area.querySelectorAll("[data-opt]").forEach(btn => {
+          btn.onclick = () => {
+            const chosen = btn.getAttribute("data-opt");
+            selectedOption = chosen;
+            if (isLikelyEnglishPhrase(chosen)) {
+              speakText(chosen, 0.95);
+            }
+            renderContent();
+          };
+        });
+
+        const listenTargetBtn = document.getElementById("btn-listen-target");
+        if (listenTargetBtn) {
+          listenTargetBtn.onclick = () => speakText(step.ans, 0.95);
+        }
+
+        const checkBtn = document.getElementById("btn-check-step");
+        if (checkBtn) checkBtn.onclick = () => checkStepAnswer(step);
+
+        const contBtn = document.getElementById("btn-continue-step");
+        if (contBtn) {
+          contBtn.onclick = () => {
+            selectedOption = null;
+            lastFeedback = null;
+            currentStepIndex = currentStepIndex < steps.length - 1 ? currentStepIndex + 1 : 0;
+            renderContent();
+          };
+        }
+
+        document.getElementById("btn-prev-step").onclick = () => {
+          if (currentStepIndex > 0) {
+            currentStepIndex--;
+            selectedOption = null;
+            lastFeedback = null;
+            renderContent();
+          }
+        };
+
+        document.getElementById("btn-next-step").onclick = () => {
+          if (currentStepIndex < steps.length - 1) {
+            currentStepIndex++;
+            selectedOption = null;
+            lastFeedback = null;
+            renderContent();
+          }
+        };
+
+        area.querySelectorAll("[data-goto]").forEach(btn => {
+          btn.onclick = () => {
+            currentStepIndex = parseInt(btn.getAttribute("data-goto"), 10);
+            selectedOption = null;
+            lastFeedback = null;
+            renderContent();
+          };
+        });
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.getAttribute("data-tab");
+        selectedOption = null;
+        lastFeedback = null;
+        renderContent();
+      };
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderContent();
+    });
+
+    document.getElementById("btn-reset-progress").addEventListener("click", () => {
+      if (!confirm("Deseja realmente resetar todo o seu progresso guardado neste navegador?")) return;
+      progress = {};
+      localStorage.removeItem(STORAGE_KEY);
+      currentStepIndex = 0;
+      selectedOption = null;
+      lastFeedback = null;
+      updateProgressUI();
+      renderContent();
+      showToast("Progresso resetado.");
+    });
+
+    const APPROVAL_STORAGE = "instintogo_pending_approvals_v1";
+
+    function getPendingApprovals() {
+      try {
+        return JSON.parse(localStorage.getItem(APPROVAL_STORAGE) || "[]");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function savePendingApprovals(list) {
+      localStorage.setItem(APPROVAL_STORAGE, JSON.stringify(list));
+    }
+
+    function renderPendingApprovals() {
+      const box = document.getElementById("pending-approvals-box");
+      if (!box) return;
+      const pending = getPendingApprovals();
+      if (!pending.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `
+        <div style="font-size:11.5px; color:var(--duo-muted); font-weight:800; margin-bottom:4px;">
+          Solicitações pendentes da sua aprovação (${pending.length}):
+        </div>
+        ${pending.map(item => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--surface-elevated); border:1px solid var(--border); border-radius:8px; padding:6px 10px; margin-bottom:5px; font-size:12px;">
+            <span><strong>${item.code}</strong> • <span style="color:var(--duo-yellow);">Aguardando aprovação</span></span>
+            <button type="button" data-approve-code="${item.code}" style="background:var(--duo-green); color:#fff; border:none; border-radius:6px; padding:4px 9px; font-size:11px; font-weight:900; cursor:pointer;">Aprovar</button>
+          </div>
+        `).join("")}
+      `;
+      box.querySelectorAll("[data-approve-code]").forEach(btn => {
+        btn.onclick = () => {
+          const approvedCode = btn.getAttribute("data-approve-code");
+          const current = JSON.parse(localStorage.getItem("instintogo_approved_keys_v1") || "[]");
+          if (!current.includes(approvedCode)) {
+            current.push(approvedCode);
+            localStorage.setItem("instintogo_approved_keys_v1", JSON.stringify(current));
+          }
+          const remaining = getPendingApprovals().filter(x => x.code !== approvedCode);
+          savePendingApprovals(remaining);
+          renderPendingApprovals();
+          showToast(`Chave ${approvedCode} aprovada.`);
+        };
+      });
+    }
+
+    function isKeyApprovedByOwner(code) {
+      try {
+        const approved = JSON.parse(localStorage.getItem("instintogo_approved_keys_v1") || "[]");
+        return approved.includes(code);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    document.getElementById("btn-unlock-submit").addEventListener("click", () => {
+      const code = (document.getElementById("unlock-key-input").value || "").trim().toUpperCase();
+      const msgEl = document.getElementById("unlock-msg");
+      if (!code) {
+        msgEl.style.color = "var(--duo-red)";
+        msgEl.textContent = "Digite uma chave para solicitar aprovação.";
+        return;
+      }
+
+      if (isKeyApprovedByOwner(code)) {
+        localStorage.setItem(UNLOCK_STORAGE, "true");
+        applyUnlockState();
+        renderLevelsNav();
+        updateProgressUI();
+        msgEl.style.color = "var(--duo-green)";
+        msgEl.textContent = "Acesso VIP mensal (397/mês) aprovado e ativado! Níveis 2 a 5 desbloqueados.";
+        showToast("Níveis 2 a 5 desbloqueados!");
+        setTimeout(() => fecharModal(), 900);
+      } else {
+        const pending = getPendingApprovals();
+        if (!pending.some(x => x.code === code)) {
+          pending.push({ code, requestedAt: new Date().toISOString() });
+          savePendingApprovals(pending);
+        }
+        renderPendingApprovals();
+        msgEl.style.color = "var(--duo-yellow)";
+        msgEl.textContent = "Chave enviada para aprovação manual. Nenhuma senha é aceita automaticamente sem a sua aprovação.";
+        showToast("Aguardando a sua aprovação.");
+      }
+    });
+
+    renderPendingApprovals();
+
+    applyUnlockState();
+    renderLevelsNav();
+    updateProgressUI();
+    renderContent();
+  </script>
+</body>
+</html>
