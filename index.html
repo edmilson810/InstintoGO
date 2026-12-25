@@ -1717,26 +1717,9 @@
       showToast("Progresso resetado.");
     });
 
-    // Configuração do Supabase (substitua pelos valores do seu projeto em Project Settings -> API)
-    const SUPABASE_URL = window.INSTINTOGO_SUPABASE_URL || "https://SEU-PROJETO.supabase.co";
-    const SUPABASE_ANON_KEY = window.INSTINTOGO_SUPABASE_ANON_KEY || "SUA-CHAVE-ANON-PUBLICA";
-
+    // Banco de códigos aprovados pelo dono: { "CODIGO": "email@dominio.com" }
     const APPROVED_EMAIL_CODES_STORAGE = "instintogo_approved_email_codes_v1";
     const ACTIVE_VIP_SESSION_STORAGE = "instintogo_vip_session_v1";
-
-    let supabaseClient = null;
-    function getSupabaseClient() {
-      if (supabaseClient) return supabaseClient;
-      if (
-        window.supabase &&
-        typeof window.supabase.createClient === "function" &&
-        !SUPABASE_URL.includes("SEU-PROJETO") &&
-        !SUPABASE_ANON_KEY.includes("SUA-CHAVE-ANON-PUBLICA")
-      ) {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      }
-      return supabaseClient;
-    }
 
     function getApprovedCodeMap() {
       try {
@@ -1770,33 +1753,10 @@
       }
     }
 
-    async function verifyLicenseViaSupabaseRPC(email, code) {
-      const client = getSupabaseClient();
-      if (!client) {
-        // Fallback local apenas quando o Supabase ainda não foi configurado no HTML
-        const approvedMap = getApprovedCodeMap();
-        const boundEmail = normalizeEmail(approvedMap[code]);
-        if (!boundEmail) return { ok: false, reason: "not_found", source: "local" };
-        if (boundEmail !== email) return { ok: false, reason: "email_mismatch", source: "local" };
-        return { ok: true, source: "local" };
-      }
-
-      const { data, error } = await client.rpc("verify_vip_license", {
-        p_email: email,
-        p_code: code
-      });
-
-      if (error) {
-        return { ok: false, reason: "rpc_error", error };
-      }
-      return { ok: Boolean(data), reason: data ? "valid" : "invalid_or_mismatch", source: "supabase_rpc" };
-    }
-
-    document.getElementById("btn-unlock-submit").addEventListener("click", async () => {
+    document.getElementById("btn-unlock-submit").addEventListener("click", () => {
       const email = normalizeEmail(document.getElementById("unlock-email-input").value);
       const code = (document.getElementById("unlock-key-input").value || "").trim().toUpperCase();
       const msgEl = document.getElementById("unlock-msg");
-      const btn = document.getElementById("btn-unlock-submit");
 
       if (!email || !email.includes("@")) {
         msgEl.style.color = "var(--duo-red)";
@@ -1809,89 +1769,37 @@
         return;
       }
 
-      btn.disabled = true;
-      btn.textContent = "A validar...";
-      msgEl.style.color = "var(--duo-yellow)";
-      msgEl.textContent = "A verificar e-mail e código no Supabase...";
+      const approvedMap = getApprovedCodeMap();
+      const boundEmail = normalizeEmail(approvedMap[code]);
 
-      try {
-        const result = await verifyLicenseViaSupabaseRPC(email, code);
-
-        if (result.reason === "rpc_error") {
-          msgEl.style.color = "var(--duo-red)";
-          msgEl.textContent = "Erro ao consultar o Supabase (RPC). Verifique a função verify_vip_license e as chaves.";
-          showToast("Erro na validação Supabase.");
-          return;
-        }
-
-        if (!result.ok) {
-          localStorage.setItem(UNLOCK_STORAGE, "false");
-          localStorage.removeItem(ACTIVE_VIP_SESSION_STORAGE);
-          applyUnlockState();
-          renderLevelsNav();
-          updateProgressUI();
-          renderActiveSessionBox();
-          msgEl.style.color = "var(--duo-red)";
-          msgEl.textContent = result.reason === "email_mismatch"
-            ? "Este código pertence a outro e-mail e não pode ser usado nesta conta."
-            : "Código inválido, inexistente ou não vinculado a este e-mail.";
-          showToast("Acesso negado.");
-          return;
-        }
-
-        localStorage.setItem(UNLOCK_STORAGE, "true");
-        localStorage.setItem(ACTIVE_VIP_SESSION_STORAGE, JSON.stringify({
-          email,
-          code,
-          source: result.source,
-          activatedAt: new Date().toISOString()
-        }));
+      if (!boundEmail) {
+        localStorage.setItem(UNLOCK_STORAGE, "false");
         applyUnlockState();
         renderLevelsNav();
         updateProgressUI();
-        renderActiveSessionBox();
-        msgEl.style.color = "var(--duo-green)";
-        msgEl.textContent = `Acesso vitalício ativado para ${email}! Níveis 2 a 5 desbloqueados.`;
-        showToast("Níveis 2 a 5 desbloqueados!");
-        setTimeout(() => fecharModal(), 900);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Ativar";
+        msgEl.style.color = "var(--duo-red)";
+        msgEl.textContent = "Código não aprovado ou inexistente. Envie o comprovativo e aguarde o registro do seu e-mail + código.";
+        showToast("Código inválido ou não aprovado.");
+        return;
       }
-    });
 
-    window.InstintoGOAdmin = {
-      bindEmailCode(email, code) {
-        const cleanEmail = normalizeEmail(email);
-        const cleanCode = (code || "").trim().toUpperCase();
-        if (!cleanEmail || !cleanCode) return false;
-        const map = getApprovedCodeMap();
-        map[cleanCode] = cleanEmail;
-        localStorage.setItem(APPROVED_EMAIL_CODES_STORAGE, JSON.stringify(map));
-        renderActiveSessionBox();
-        return true;
-      },
-      revokeCode(code) {
-        const cleanCode = (code || "").trim().toUpperCase();
-        const map = getApprovedCodeMap();
-        delete map[cleanCode];
-        localStorage.setItem(APPROVED_EMAIL_CODES_STORAGE, JSON.stringify(map));
-        const session = getActiveVipSession();
-        if (session && session.code === cleanCode) {
-          localStorage.removeItem(ACTIVE_VIP_SESSION_STORAGE);
-          localStorage.setItem(UNLOCK_STORAGE, "false");
-          applyUnlockState();
-          renderLevelsNav();
-          updateProgressUI();
-        }
-        renderActiveSessionBox();
-      },
-      listBindings() {
-        return getApprovedCodeMap();
+      if (boundEmail !== email) {
+        localStorage.setItem(UNLOCK_STORAGE, "false");
+        applyUnlockState();
+        renderLevelsNav();
+        updateProgressUI();
+        msgEl.style.color = "var(--duo-red)";
+        msgEl.textContent = "Este código pertence a outro e-mail e não pode ser usado nesta conta.";
+        showToast("E-mail não corresponde ao código.");
+        return;
       }
-    };
 
-    renderActiveSessionBox();
+      localStorage.setItem(UNLOCK_STORAGE, "true");
+      localStorage.setItem(ACTIVE_VIP_SESSION_STORAGE, JSON.stringify({ email, code, activatedAt: new Date().toISOString() }));
+      applyUnlockState();
+      renderLevelsNav();
+      updateProgressUI();
+      renderActiveSessionBox();
       msgEl.style.color = "var(--duo-green)";
       msgEl.textContent = `Acesso vitalício ativado para ${email}! Níveis 2 a 5 desbloqueados.`;
       showToast("Níveis 2 a 5 desbloqueados!");
